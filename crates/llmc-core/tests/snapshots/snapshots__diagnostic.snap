@@ -1,0 +1,12 @@
+---
+source: crates/llmc-core/tests/snapshots.rs
+expression: "render(&d, false)"
+---
+error[LLMC104]
+
+  × Generated implementation imports "lucide-react", but the dependency is not permitted.
+  │ spec: spec/components/task-card.md
+  │ module: components/task-card
+  │ artifact: components/TaskCard.tsx:2
+  │ stage: artifact validation
+  help: Add it to [dependencies].allowed or change the specification.

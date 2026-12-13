@@ -1,0 +1,41 @@
+---
+source: crates/llmc-core/tests/snapshots.rs
+expression: "regex_free_mask(&f.read(\".llmc/manifest.json\"))"
+---
+{
+  "compilerVersion": "0.1.0",
+  "projectHash": "<hash>",
+  "complete": true,
+  "toolchainHash": "toolchain-a",
+  "backendHash": "<hash>",
+  "modules": {
+    "functions/progress": {
+      "sourceHash": "<hash>",
+      "inputHash": "<hash>",
+      "artifactHash": "<hash>",
+      "interfaceHash": "<hash>",
+      "output": "functions/progress.ts"
+    },
+    "models/task": {
+      "sourceHash": "<hash>",
+      "inputHash": "<hash>",
+      "artifactHash": "<hash>",
+      "interfaceHash": "<hash>",
+      "output": "models/task.ts"
+    },
+    "pages/home": {
+      "sourceHash": "<hash>",
+      "inputHash": "<hash>",
+      "artifactHash": "<hash>",
+      "interfaceHash": "<hash>",
+      "output": "pages/Home.tsx"
+    },
+    "styles/page": {
+      "sourceHash": "<hash>",
+      "inputHash": "<hash>",
+      "artifactHash": "<hash>",
+      "interfaceHash": "<hash>",
+      "output": "styles/page.module.css"
+    }
+  }
+}

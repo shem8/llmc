@@ -1,0 +1,91 @@
+---
+source: crates/llmc-core/tests/snapshots.rs
+expression: i.rendered_prompt
+---
+<|im_start|>system
+You are a compiler translating natural-language specifications into executable source artifacts.
+Implement exactly the supplied specification.
+Implement the declared public contract.
+Use only declared imports and approved dependencies.
+Do not create additional files or modify other modules.
+Do not duplicate imported functionality.
+Do not invent unrelated behavior.
+Do not introduce runtime AI dependencies.
+Return a structured compilation result.
+If required behavior is materially ambiguous and no documented default applies, return a diagnostic.
+
+Target: strict TypeScript, React 19 with the automatic JSX runtime, React Router 7, CSS Modules and plain CSS.
+You produce the complete source text of exactly one file.
+
+Module type: page.
+Generate one React function component written as `export function Name()`.
+Compose the imported components, hooks and functions. Pass every required prop of an imported component, with exactly the prop names and types in its contract.
+Keep only view state, such as the search text and the selected filter, in `useState`. Compute derived values during rendering.
+
+Language defaults (version 1):
+- Use named exports only. Never use a default export.
+- Export only the names in the public contract. Keep helpers private.
+- Strict TypeScript. Never use `any`, type assertions on untrusted data, or comments that suppress type errors.
+- Import other modules only with the exact import statements listed under "Imported public contracts". Never import anything else.
+- Import every React hook you use from "react", for example `import { useState } from "react";`. Import React types the same way, for example `import type { ReactNode } from "react";`.
+- If the contract mentions `React.ReactNode`, write `import type * as React from "react";`.
+- Do not mutate inputs. Do not keep hidden global state.
+- No network requests.
+- No inline styles and no `style` attribute, unless an allowed exception says otherwise.
+- Use semantic, accessible HTML. Every `<button>` has an explicit `type` attribute, normally `type="button"`. Every form control has an accessible name.
+- Write no comments.<|im_end|>
+<|im_start|>user
+# Module
+
+id: pages/home
+type: page
+output: pages/Home.tsx
+
+# Public contract to implement
+
+Export exactly these names and no others:
+
+```ts
+export function Home(): React.ReactNode;
+```
+
+# Imported public contracts
+
+## functions/progress
+
+Import with: `import { progress } from "../functions/progress";`
+
+```ts
+export function progress(tasks: Task[]): number;
+```
+
+## styles/page
+
+Import with: `import styles from "../styles/page.module.css";`
+
+CSS classes: page
+
+## Types referenced by the contracts above (for information; they cannot be imported)
+
+```ts
+export interface Task { id: string; done: boolean }
+```
+
+# Permitted external packages
+
+- react
+
+# Output format
+
+Respond with one JSON object and nothing else.
+On success: {"status":"success","code":"<complete file source>"}
+If a necessary behavior is ambiguous: {"status":"error","diagnostics":[{"code":"AMBIGUOUS_SPEC","message":"<what is undefined>"}]}
+The `code` string is the raw file content with normal line breaks and indentation. Do not wrap it in Markdown fences.
+
+# Specification
+
+# Home
+
+Show progress.
+<|im_end|>
+<|im_start|>assistant

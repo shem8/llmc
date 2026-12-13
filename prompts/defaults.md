@@ -1,0 +1,12 @@
+Language defaults (version 1):
+- Use named exports only. Never use a default export.
+- Export only the names in the public contract. Keep helpers private.
+- Strict TypeScript. Never use `any`, type assertions on untrusted data, or comments that suppress type errors.
+- Import other modules only with the exact import statements listed under "Imported public contracts". Never import anything else.
+- Import every React hook you use from "react", for example `import { useState } from "react";`. Import React types the same way, for example `import type { ReactNode } from "react";`.
+- If the contract mentions `React.ReactNode`, write `import type * as React from "react";`.
+- Do not mutate inputs. Do not keep hidden global state.
+- No network requests.
+- No inline styles and no `style` attribute, unless an allowed exception says otherwise.
+- Use semantic, accessible HTML. Every `<button>` has an explicit `type` attribute, normally `type="button"`. Every form control has an accessible name.
+- Write no comments.

@@ -1,0 +1,15 @@
+---
+source: crates/llmc-core/tests/snapshots.rs
+expression: g.to_dot()
+---
+digraph llmc {
+  rankdir=LR;
+  node [shape=box, fontname="monospace"];
+  "functions/progress" [label="functions/progress\n(function)"];
+  "models/task" [label="models/task\n(model)"];
+  "pages/home" [label="pages/home\n(page)"];
+  "styles/page" [label="styles/page\n(style)"];
+  "functions/progress" -> "models/task";
+  "pages/home" -> "functions/progress";
+  "pages/home" -> "styles/page";
+}

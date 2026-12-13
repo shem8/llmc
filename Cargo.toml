@@ -1,0 +1,33 @@
+[workspace]
+resolver = "3"
+members = ["crates/llmc-core", "crates/llmc-cli", "benchmarks/runner"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.88"
+
+[workspace.dependencies]
+llmc-core = { path = "crates/llmc-core" }
+async-trait = "0.1"
+clap = { version = "4", features = ["derive", "env"] }
+indexmap = { version = "2", features = ["serde"] }
+insta = { version = "1", features = ["json"] }
+miette = { version = "7", features = ["fancy-no-backtrace"] }
+notify = "8"
+petgraph = { version = "0.8", default-features = false, features = ["std", "graphmap"] }
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml_ng = "0.10"
+sha2 = "0.10"
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "signal", "sync"] }
+toml = "0.9"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+strip = true

@@ -1,0 +1,26 @@
+---
+source: crates/llmc-core/tests/snapshots.rs
+expression: f.compiler().plan(None).await.unwrap()
+---
+[
+  {
+    "module": "models/task",
+    "action": "REUSE",
+    "reason": "inputs unchanged since a validated compilation"
+  },
+  {
+    "module": "functions/progress",
+    "action": "REUSE",
+    "reason": "inputs unchanged since a validated compilation"
+  },
+  {
+    "module": "styles/page",
+    "action": "RECOMPILE",
+    "reason": "specification changed"
+  },
+  {
+    "module": "pages/home",
+    "action": "REUSE",
+    "reason": "inputs unchanged since a validated compilation"
+  }
+]

@@ -1,0 +1,57 @@
+---
+source: crates/llmc-core/tests/snapshots.rs
+expression: g.to_json()
+---
+{
+  "modules": [
+    {
+      "consumers": [
+        "functions/progress"
+      ],
+      "id": "models/task",
+      "imports": [],
+      "output": "models/task.ts",
+      "spec": "spec/task.md",
+      "type": "model"
+    },
+    {
+      "consumers": [
+        "pages/home"
+      ],
+      "id": "functions/progress",
+      "imports": [
+        "models/task"
+      ],
+      "output": "functions/progress.ts",
+      "spec": "spec/progress.md",
+      "type": "function"
+    },
+    {
+      "consumers": [
+        "pages/home"
+      ],
+      "id": "styles/page",
+      "imports": [],
+      "output": "styles/page.module.css",
+      "spec": "spec/style.md",
+      "type": "style"
+    },
+    {
+      "consumers": [],
+      "id": "pages/home",
+      "imports": [
+        "functions/progress",
+        "styles/page"
+      ],
+      "output": "pages/Home.tsx",
+      "spec": "spec/home.md",
+      "type": "page"
+    }
+  ],
+  "order": [
+    "models/task",
+    "functions/progress",
+    "styles/page",
+    "pages/home"
+  ]
+}

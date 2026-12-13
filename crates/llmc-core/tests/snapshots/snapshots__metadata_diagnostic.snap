@@ -1,0 +1,17 @@
+---
+source: crates/llmc-core/tests/snapshots.rs
+expression: "render(&e[0], false)"
+---
+error[LLMC002]
+
+  × Invalid metadata: type: unknown variant `widget`, expected one of `model`, `function`,
+  │ `state`, `component`, `page`, `style`, `app`, `test` at line 2 column 7
+  │ spec: spec/a.md
+  │ stage: metadata
+   ╭─[spec/a.md:3:7]
+ 2 │ id: a
+ 3 │ type: widget
+   ·       ▲
+   ·       ╰── here
+ 4 │ output: a.ts
+   ╰────
