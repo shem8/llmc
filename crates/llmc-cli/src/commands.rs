@@ -226,9 +226,17 @@ async fn test(cli: &Cli, no_browser: bool) -> Result<()> {
 async fn dev(cli: &Cli, port: u16) -> Result<()> {
     use notify::{EventKind, RecursiveMode, Watcher};
     let c = compiler(cli)?;
-    compile(cli, &c, &CompileArgs::default()).await?;
-    let mut server =
-        Host::prepare(c.project(), &c.check()?)?.vite_dev(port).spawn().map_err(CompileError::io("cannot start vite"))?;
+    // The server starts after the first successful compilation, so a mistake
+    // in the first build can be fixed without restarting the command.
+    let serve = async |server: &mut Option<std::process::Child>| -> Result<()> {
+        compile(cli, &c, &CompileArgs::default()).await?;
+        if server.is_none() {
+            let mut vite = Host::prepare(c.project(), &c.check()?)?.vite_dev(port);
+            *server = Some(vite.spawn().map_err(CompileError::io("cannot start vite"))?);
+        }
+        Ok(())
+    };
+    let mut server = None;
 
     let (tx, mut rx) = tokio::sync::mpsc::unbounded_channel();
     let watch_error = |e: notify::Error| CompileError::from(Diagnostic::error("LLMC505", "watch", e.to_string()));
@@ -239,6 +247,9 @@ async fn dev(cli: &Cli, port: u16) -> Result<()> {
     })
     .map_err(watch_error)?;
     watcher.watch(&c.project().spec_dir(), RecursiveMode::Recursive).map_err(watch_error)?;
+    if let Err(e) = serve(&mut server).await {
+        print_diagnostics(&e.into_diagnostics());
+    }
     eprintln!("watching {}", c.project().config.project.spec_dir);
 
     loop {
@@ -248,20 +259,22 @@ async fn dev(cli: &Cli, port: u16) -> Result<()> {
                 // Editors write in bursts; wait until the tree is quiet.
                 while tokio::time::timeout(Duration::from_millis(300), rx.recv()).await.is_ok_and(|e| e.is_some()) {}
                 eprintln!("\nspecifications changed");
-                if let Err(e) = compile(cli, &c, &CompileArgs::default()).await {
+                if let Err(e) = serve(&mut server).await {
                     print_diagnostics(&e.into_diagnostics());
                 }
             }
             _ = tokio::signal::ctrl_c() => break,
             _ = tokio::time::sleep(Duration::from_secs(1)) => {
-                if let Ok(Some(status)) = server.try_wait() {
+                if let Some(Ok(Some(status))) = server.as_mut().map(|s| s.try_wait()) {
                     return Err(Diagnostic::error("LLMC505", "target tooling", format!("The vite server stopped ({status}).")).into());
                 }
             }
         }
     }
-    let _ = server.kill();
-    let _ = server.wait();
+    if let Some(mut server) = server {
+        let _ = server.kill();
+        let _ = server.wait();
+    }
     Ok(())
 }
 
@@ -325,6 +338,7 @@ fn init(cli: &Cli) -> Result<()> {
     let starter = [
         (CONFIG_FILE, config.as_str()),
         ("spec/app.md", include_str!("../templates/app.md")),
+        ("spec/styles/theme.md", include_str!("../templates/theme.md")),
         ("spec/styles/global.md", include_str!("../templates/global.md")),
         (".gitignore", "node_modules\n.llmc/\ndist/\n"),
     ];
