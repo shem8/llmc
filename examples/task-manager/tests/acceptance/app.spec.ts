@@ -110,7 +110,10 @@ test("shares state with the statistics page", async ({ page }) => {
   for (const [label, value] of [["Total tasks", "3"], ["Completed tasks", "1"], ["Pending tasks", "2"], ["Completion rate", "33%"]]) {
     await expect(page.getByText(label!, { exact: true }).locator("..")).toContainText(value!);
   }
-  await expect(page.getByRole("progressbar", { name: "Overall progress" })).toHaveAttribute("value", "33");
+  const progress = page.getByRole("progressbar", { name: "Overall progress" });
+  await expect(progress).toHaveAttribute("value", "33");
+  const [bar, main] = [await progress.boundingBox(), await page.locator("main").boundingBox()];
+  expect(bar!.width).toBeGreaterThan(main!.width * 0.8);
   await expect(page.getByRole("link", { name: "Statistics" })).toHaveAttribute("aria-current", "page");
   await page.getByRole("link", { name: "Dashboard" }).click();
   await expect(cards(page)).toHaveCount(3);

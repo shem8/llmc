@@ -12,7 +12,8 @@ exports:
 # Statistics Styling
 
 - page: vertical grid with a gap of --space-lg, maximum width 760px, centered horizontally,
-  padding of --space-xl vertically and --space-md horizontally.
+  padding of --space-xl vertically and --space-md horizontally. Its single column has a
+  minimum width of zero.
 - grid: grid with four equal columns and a gap of --space-md.
-- On screens up to 700px wide, grid has two equal columns.
-- On screens up to 600px wide, page has a vertical padding of --space-lg.
+- On screens up to 700px wide, page has a vertical padding of --space-lg and grid has two
+  equal columns.
