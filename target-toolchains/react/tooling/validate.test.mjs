@@ -77,6 +77,21 @@ test("component props and inline styles", () => {
   assert.equal(module(styled, exports, { ...at, allow: ["inline-styles"] }).ok, true);
 });
 
+test("a declared stylesheet must be used", () => {
+  const exports = [{ name: "Row", kind: "component", props: {} }];
+  const at = { output: "components/Row.tsx" };
+  fs.mkdirSync(path.join(root, "styles"), { recursive: true });
+  fs.writeFileSync(path.join(root, "styles/row.module.css.d.ts"), "declare const styles: { readonly row: string };\nexport default styles;\n");
+  const css = { module: "styles/row", specifier: "../styles/row.module.css", css: true, names: ["row"], types: [] };
+  const row = (value) => run({
+    op: "module", root, imports: [css], externals: ["react"], cssVariables: [], module: { id: "m", exports, ...at },
+    code: `import styles from "../styles/row.module.css";\nexport function Row() { return <p className={${value}}>x</p>; }`,
+  });
+  assert.deepEqual(row("styles.row").diagnostics, []);
+  assert.deepEqual(codes(row("`$styles.row`")), ["LLMC206"]);
+  assert.deepEqual(codes(row("styles.nope")), ["LLMC204"]);
+});
+
 test("type interfaces are extracted without implementation", () => {
   const r = module("type Id = string;\n/** doc */\nexport interface Item { id: Id }\n", [{ name: "Item", kind: "type" }], { output: "models/item.ts" });
   assert.equal(r.types.Item, "type Id = string;\nexport interface Item {\n    id: Id;\n}");

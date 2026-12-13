@@ -36,7 +36,8 @@ Display and manage the user's tasks.
 - List of matching tasks.
 
 ## Behavior
-- Read tasks and operations from the imported store.
+- Read tasks and operations from the imported store with the useTasks hook. The
+  application already renders TaskProvider, so this page must not render it.
 - Add tasks through the form.
 - Toggle and delete tasks through the task list.
 - Keep the search text, status filter and sort direction as view state. They start as an

@@ -1,4 +1,6 @@
 Module type: component.
 Generate one React function component written as `export function Name(props)`, destructuring exactly the props in the contract with an inline props type.
 Render only what the specification describes. Use the `styles` object of the imported CSS Module for class names.
-To combine several class names, join them with a template literal.
+Write one class as `className={styles.name}`.
+Write several classes as `className={`${styles.first} ${styles.second}`}`.
+Write a class selected by a variable as `className={styles[variable]}`.

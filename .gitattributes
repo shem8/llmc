@@ -1,0 +1,2 @@
+examples/*/generated/** linguist-generated=true
+examples/*/recordings/** linguist-generated=true

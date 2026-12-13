@@ -1,0 +1,7 @@
+{
+  "content": "{\n  \"code\": \"import styles from \\\"../styles/statistics-card.module.css\\\";\\n\\nexport function StatisticsCard(props: { label: string; value: string }): React.ReactNode {\\n  return (\\n    <div className={styles.card}>\\n      <p className={styles.label}>{props.label}</p>\\n      <p className={styles.value}>{props.value}</p>\\n    </div>\\n  );\\n}\"\n  , \"status\": \"success\"\n}",
+  "prompt_tokens": 697,
+  "output_tokens": 102,
+  "duration_ms": 15755,
+  "retries": 0
+}

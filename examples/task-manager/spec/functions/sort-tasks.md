@@ -14,8 +14,8 @@ exports:
 # Sort Tasks
 
 Return a new array of tasks ordered by createdAt.
-- "newest" puts the most recent createdAt first.
-- "oldest" puts the earliest createdAt first.
+- "newest" is descending order: a task created in 2026 comes before a task created in 2025.
+- "oldest" is ascending order: a task created in 2025 comes before a task created in 2026.
 - Compare the ISO 8601 strings directly with localeCompare.
 - Tasks with equal timestamps keep their relative order.
 - Do not mutate the input.

@@ -46,6 +46,17 @@ test("rejects empty and whitespace-only titles", async ({ page }) => {
   await expect(page.getByRole("alert")).toHaveCount(0);
 });
 
+test("controls are styled by their modules", async ({ page }) => {
+  await add(page, "Styled");
+  const submit = page.getByRole("button", { name: "Add task" });
+  await page.mouse.move(0, 0);
+  await expect(submit).toHaveCSS("background-color", "rgb(52, 84, 209)");
+  await expect(submit).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(page.getByRole("button", { name: "All" })).toHaveCSS("background-color", "rgb(52, 84, 209)");
+  await expect(page.getByRole("button", { name: "Delete Styled" })).toHaveCSS("color", "rgb(179, 38, 30)");
+  await expect(cards(page)).toHaveCSS("border-radius", "8px");
+});
+
 test("completes, uncompletes and deletes", async ({ page }) => {
   await add(page, "One");
   await add(page, "Two");

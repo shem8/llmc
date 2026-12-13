@@ -140,6 +140,18 @@ function checkSyntaxTree(sf, req) {
     ts.forEachChild(node, visit);
   };
   visit(sf);
+  // Organizing imports would silently drop an unused stylesheet, hiding that
+  // the module renders without its declared styling.
+  for (const i of req.imports.filter((i) => i.css && i.specifier.endsWith(".module.css"))) {
+    const name = sf.statements.find((s) => ts.isImportDeclaration(s) && s.moduleSpecifier.text === i.specifier)?.importClause?.name?.text;
+    let uses = 0;
+    const count = (node) => {
+      if (ts.isIdentifier(node) && node.text === name && !ts.isImportClause(node.parent)) uses++;
+      ts.forEachChild(node, count);
+    };
+    if (name) count(sf);
+    if (uses === 0) out.push(diag("LLMC206", `The declared stylesheet ${i.module} is never used.`, null, "Use its classes, or remove it from `imports`."));
+  }
   if (/@ts-(ignore|expect-error|nocheck)/.test(sf.text))
     out.push(diag("LLMC102", "Type-checker suppression comments are not permitted."));
   return out;

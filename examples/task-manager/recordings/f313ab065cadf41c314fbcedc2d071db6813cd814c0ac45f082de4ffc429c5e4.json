@@ -1,0 +1,7 @@
+{
+  "content": "{\n  \"code\": \"import { type Task } from \\\"../models/task\\\";\\nimport styles from \\\"../styles/task-card.module.css\\\";\\n\\nexport function TaskCard(props: { task: Task; onToggle: (id: string) => void; onDelete: (id: string) => void }): React.ReactNode {\\n  const { task, onToggle, onDelete } = props;\\n\\n  return (\\n    <article className={styles.card}>\\n      <input\\n        type=\\\"checkbox\\\"\\n        className={styles.checkbox}\\n        checked={task.status === \\\"completed\\\"}\\n        onChange={() => onToggle(task.id)}\\n        aria-label={`Mark ${task.title} as completed`}\\n      />\\n      <div className={styles.content}>\\n        <h3 className={`${styles.title} ${task.status === \\\"completed\\\" ? styles.completed : \\\"\\\"}`}>{task.title}</h3>\\n        {task.description && <p className={styles.description}>{task.description}</p>}\\n      </div>\\n      <button\\n        type=\\\"button\\\"\\n        className={styles.deleteButton}\\n        onClick={() => onDelete(task.id)}\\n        aria-label={`Delete ${task.title}`}\\n      >\\n        Delete\\n      </button>\\n    </article>\\n  );\\n}\\n\"\n  , \"status\": \"success\"\n}",
+  "prompt_tokens": 981,
+  "output_tokens": 292,
+  "duration_ms": 36939,
+  "retries": 0
+}

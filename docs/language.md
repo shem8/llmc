@@ -84,6 +84,7 @@ enforced by the validator.
 | No direct use of `fetch`, `XMLHttpRequest`, `WebSocket` or `EventSource` | ✔ |
 | No inline styles; every `<button>` has an explicit `type` | ✔ |
 | CSS Modules define exactly the declared classes and never leak globally | ✔ |
+| A declared CSS Module is actually used | ✔ |
 | Stylesheets use only custom properties from their imports | ✔ |
 | Accessible controls, no mutation, no hidden global state | prompt only |
 

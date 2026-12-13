@@ -27,6 +27,7 @@ Summarize the user's progress.
 - Below the grid, a progress bar with the label "Overall progress".
 
 ## Behavior
-- Read tasks from the imported store.
+- Read tasks from the imported store with the useTasks hook. The
+  application already renders TaskProvider, so this page must not render it.
 - Compute all figures with the imported calculateStatistics function.
 - Convert numbers to strings for the cards.

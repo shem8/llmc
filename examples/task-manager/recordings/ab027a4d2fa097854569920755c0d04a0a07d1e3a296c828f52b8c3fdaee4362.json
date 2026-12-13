@@ -1,0 +1,7 @@
+{
+  "content": "{\n  \"code\": \"import { type Task, type TaskStatus } from \\\"../models/task\\\";\\nimport { type StatusFilter } from \\\"../models/taskView\\\";\\n\\nexport function filterTasks(tasks: Task[], filter: StatusFilter): Task[] {\\n  if (filter === \\\"all\\\") {\\n    return [...tasks];\\n  }\\n\\n  return tasks.filter(task => task.status === filter);\\n}\"\n  , \"status\": \"success\"\n}",
+  "prompt_tokens": 745,
+  "output_tokens": 100,
+  "duration_ms": 16121,
+  "retries": 0
+}

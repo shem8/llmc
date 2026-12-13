@@ -1,0 +1,18 @@
+.empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-xl);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.title {
+  font-weight: 600;
+  font-family: var(--font-family);
+}
+
+.message {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family);
+}
