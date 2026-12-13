@@ -46,13 +46,14 @@ measured with the 14B model. The model is a setting in `compiler.toml`.
 ## Start a project
 
 ```bash
+cargo install --path crates/llmc-cli
 llmc -p my-app init --target react
 pnpm install --frozen-lockfile --dir my-app/toolchain
 llmc -p my-app lock
 llmc -p my-app dev
 ```
 
-Edit a file in `my-app/spec/` and save. LLMC recompiles the affected modules.
+Edit a file in `my-app/spec/` and save. LLMC recompiles the affected modules and the open page updates.
 
 ## Commands
 
