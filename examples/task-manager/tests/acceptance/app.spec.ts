@@ -24,7 +24,11 @@ test.afterEach(() => { expect(errors).toEqual([]); });
 
 test("empty dashboard", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "My Tasks" })).toBeVisible();
-  await expect(page.getByText("No tasks yet")).toBeVisible();
+  const title = page.getByText("No tasks yet");
+  await expect(title).toBeVisible();
+  const message = page.getByText("Add your first task to get started.");
+  const [above, below] = [await title.boundingBox(), await message.boundingBox()];
+  expect(below!.y).toBeGreaterThanOrEqual(above!.y + above!.height);
   await expect(page.getByText("0 of 0 tasks completed")).toBeVisible();
 });
 
