@@ -37,16 +37,23 @@ const compile = (...args) => {
 const artifacts = (log) => new Map(log.modules.map((m) => [m.module, m.artifact_hash]));
 
 const results = [];
-let previous = artifacts(compile().log);
-function scenario(name, change, expected, { exact = true } = {}) {
+const original = artifacts(compile().log);
+let previous = original;
+// `restored` modules return to their first version, which must come from the
+// cache with its original bytes. Every other module that is not sent to the
+// model must keep the bytes it had before the edit.
+function scenario(name, change, expected, { restored = [] } = {}) {
   change();
   const r = compile();
   const now = artifacts(r.log);
   const missing = expected.filter((m) => !r.sent.includes(m));
   const extra = r.sent.filter((m) => !expected.includes(m));
-  const disturbed = [...now].filter(([m, h]) => previous.has(m) && !r.sent.includes(m) && previous.get(m) !== h).map(([m]) => m);
-  const pass = r.ok && missing.length === 0 && (!exact || extra.length === 0) && disturbed.length === 0;
-  results.push({ name, pass, requests: r.log.inference_requests, total: r.log.modules.length, sent: r.sent, disturbed, tree: r.log.tree_hash });
+  const before = (m) => (restored.includes(m) ? original : previous).get(m);
+  const skipped = r.log.modules.filter((m) => m.action === "skipped").map((m) => m.module);
+  const rejected = r.log.modules.filter((m) => m.action === "failed").map((m) => m.module);
+  const disturbed = [...now.keys()].filter((m) => before(m) && !r.sent.includes(m) && !skipped.includes(m) && before(m) !== now.get(m));
+  const pass = r.ok && missing.length === 0 && extra.length === 0 && disturbed.length === 0;
+  results.push({ name, pass, rejected, skipped, requests: r.log.inference_requests, total: r.log.modules.length, sent: r.sent, disturbed, tree: r.log.tree_hash });
   console.log(`${pass ? "pass" : "FAIL"}  ${name}: ${r.log.inference_requests} of ${r.log.modules.length} modules sent: ${r.sent.join(", ") || "none"}`);
   if (!pass) console.log({ missing, extra, disturbed }, r.ok ? "" : r.out);
   if (r.ok) previous = now;
@@ -67,7 +74,7 @@ scenario("Component internal layout",
   () => edit("components/statistics-card", "- A paragraph with the label class that shows the label.\n- A paragraph with the value class that shows the value.", "- First a paragraph with the value class that shows the value.\n- Then a paragraph with the label class that shows the label."),
   ["components/statistics-card"]);
 scenario("Private function behavior", () => edit("functions/calculate-progress", "- Round to the nearest integer.", "- Round down to an integer."), ["functions/calculate-progress"]);
-scenario("Reverted specification", () => fs.writeFileSync(file("styles/task-card"), card), []);
+scenario("Reverted specification", () => fs.writeFileSync(file("styles/task-card"), card), [], { restored: ["styles/task-card"] });
 scenario("Required component prop", () => {
   edit("components/empty-state", "      message: 'string'", "      message: 'string'\n      hint: 'string'");
   edit("components/empty-state", "- A paragraph with the message class that shows the message.", "- A paragraph with the message class that shows the message.\n- A second paragraph with the message class that shows the hint.");
@@ -81,9 +88,9 @@ scenario("New page", () => {
   edit("app", "- /statistics shows the Statistics page\n", "- /statistics shows the Statistics page\n- /about shows the About page\n");
 }, ["app", "pages/about"]);
 rejected("Deleted module that is still imported", () => fs.rmSync(file("pages/about")), "LLMC005");
-scenario("Deleted module", () => fs.writeFileSync(file("app"), app), []);
+scenario("Deleted module", () => fs.writeFileSync(file("app"), app), [], { restored: ["app"] });
 // The feature from demo 6: every module that can see Task is re-evaluated,
-// and nothing else.
+// and nothing else. The application sees it through the contract of the store.
 scenario("Public data model with a new required property", () => {
   edit("models/task", "- createdAt: string", '- priority: TaskPriority\n- createdAt: string');
   edit("models/task", 'TaskStatus is one of "pending" or "completed".', 'TaskStatus is one of "pending" or "completed".\nTaskPriority is one of "low", "normal" or "high".');
@@ -93,7 +100,14 @@ scenario("Public data model with a new required property", () => {
   edit("components/task-card", "- Omit the description", '- Below the description, a paragraph shows "Priority: " followed by the priority.\n- Omit the description');
 }, ["models/task", "functions/calculate-progress", "functions/calculate-statistics", "functions/create-task", "functions/filter-tasks", "functions/search-tasks",
   "functions/sort-tasks", "functions/toggle-task", "state/task-store", "components/task-card", "components/task-list", "pages/dashboard", "pages/statistics",
-  "tests/calculate-progress", "tests/filter-tasks", "tests/task-card"]);
+  "app", "tests/calculate-progress", "tests/filter-tasks", "tests/task-card"]);
+// With the model used here, the previous step is rejected: it imports
+// SortDirection from the wrong module and forgets the type of a button, both
+// against explicit instructions. A user has to say it again in the source.
+scenario("The same change after clarifying two specifications", () => {
+  edit("functions/sort-tasks", "- Do not mutate the input.", "- Do not mutate the input.\n- The file has two import statements: Task comes from ../models/task and SortDirection comes\n  from ../models/taskView.");
+  edit("components/task-card", "- Delete button with the deleteButton class", '- Delete button with type="button" and the deleteButton class');
+}, ["functions/sort-tasks", "components/task-card", "components/task-list", "pages/dashboard", "app", "tests/task-card"]);
 
 console.log("clean build without cache");
 const incremental = results.at(-1).tree;
