@@ -3,157 +3,117 @@
 <head>
 <meta charset="utf-8">
 <title>LLMC</title>
-<meta name="claude:search" content="Marketing site for LLMC, which compiles plain-language definitions into React apps. Visitors change one sentence and see the code and the running app change side by side, compare prompting with defining, see one definition compiled into two different implementations, and use a compiled task manager. Cobalt blue and white with a yellow highlighter.">
-<meta name="description" content="Write down what your app should do, once. LLMC compiles your definitions into working React code.">
+<meta name="claude:search" content="Site for LLMC, a compiler that builds code from English. An animation turns English rules into code sentence by sentence. Visitors see how the meaning of a rule fades over several pull requests, and compare reviewing one change as code and as English. Deep wine red and white, with large serif English set against small monospaced code.">
+<meta name="description" content="AI writes the code now, but we still review and maintain code. LLMC makes plain English the source, so you edit and review what the software means.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f35d6'/%3E%3Cpath d='M3 5h7v2H3z' fill='%23fff'/%3E%3Cpath d='M3 9h10v3H3z' fill='%23ffe04a'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2331091b'/%3E%3Cpath d='M3 4h10v2H3zM3 7.5h7v2H3z' fill='%23fff'/%3E%3Cpath d='M3 11h4v1.5H3z' fill='%2391d5ff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,350..700&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="field top">
-  <a class="brand" href="#main">LLMC</a>
-  <nav aria-label="Main">
-    <a href="#difference">What’s different</a>
-    <a href="#how">How it works</a>
-    <a href="#questions">Questions</a>
-  </nav>
-</header>
-
 <main id="main">
-<section class="field hero">
-  <div class="pitch">
-    <h1>Stop explaining your app to AI again and again</h1>
+<section class="deep hero">
+  <p class="brand">LLMC</p>
+  <h1>Edit the meaning. <br>Let the code follow.</h1>
+  <p class="lead">AI writes more and more of our code. We still read it, review it and fix it line by line. LLMC compiles plain English into code, so the thing you work on is what you meant.</p>
+
+  <div class="stage" id="stage">
+    <div class="english" id="english"><h2></h2><p class="what"></p><ol></ol></div>
+    <div class="core" id="core">
+      <p data-at="read"><b>Compiler</b>hands over one definition</p>
+      <p class="llm" data-at="write"><b>LLM</b>writes the code</p>
+      <p data-at="check"><b>Compiler</b>checks that it fits</p>
+    </div>
+    <pre class="out" id="out"></pre>
+  </div>
+  <div class="controls">
+    <div id="rules" role="group" aria-label="Definition to compile"></div>
+    <button type="button" id="play">Pause</button>
+    <p>Real definitions and the code they compiled to, shown one sentence at a time. Pause to match any sentence with its code.</p>
+  </div>
+</section>
+
+<section class="rose">
+  <h2>Every pull request, a little less meaning</h2>
+  <p class="intro">You explain a rule in a prompt. The prompt disappears, and the code stays. Then the code is edited, moved and cleaned up by people and models who never saw the explanation.</p>
+  <ol class="fade" id="fade">
+    <li><p class="pr">The prompt</p><code>(not saved)</code><p class="sense"><span>Over $500,</span> <span>a manager decides,</span> <span>because of the fraud in March.</span></p></li>
+    <li><p class="pr">Add refund approval</p><code>if (refund.amount &gt; 500) askManager(refund)</code><p class="sense"><span>Over $500,</span> <span>a manager decides,</span> <span class="gone">because of the fraud in March.</span></p></li>
+    <li><p class="pr">Move limits to config</p><code>if (refund.amount &gt; cfg.limits.t2) askManager(refund)</code><p class="sense"><span class="gone">Over $500,</span> <span>a manager decides,</span> <span class="gone">because of the fraud in March.</span></p></li>
+    <li><p class="pr">Unify approval steps</p><code>if (needsStep(refund, cfg)) enqueue(refund, "L2")</code><p class="sense"><span class="gone">Over $500,</span> <span class="gone">a manager decides,</span> <span class="gone">because of the fraud in March.</span></p></li>
+  </ol>
+  <p class="turn">Nobody made a mistake. Each change was reasonable, and each passed review. Now someone asks why a customer is still waiting for $520, and the answer isn’t written anywhere.</p>
+  <p class="note">An illustration of how this happens.</p>
+</section>
+
+<section class="plain" id="review">
+  <h2>Review the decision</h2>
+  <p class="intro">One business decision: loyal customers who return something late get store credit. Here is that same change as two pull requests.</p>
+  <div class="prs">
+    <article class="today">
+      <header><h3>In code</h3><p id="code-count"></p></header>
+      <div class="diff" id="code-diff" tabindex="0" aria-label="Code changes"></div>
+      <footer>One line holds the decision. You still have to read the rest to be sure, because some of it is only the model rearranging tests.</footer>
+    </article>
+    <article class="meaning">
+      <header><h3>In English</h3><p id="word-count"></p></header>
+      <div class="diff" id="word-diff" tabindex="0" aria-label="Changes to the English"></div>
+      <footer>The questions worth asking are in plain sight. Why two years? Should a $2,000 order get credit too?</footer>
+    </article>
+  </div>
+  <p class="note">Both are real and complete. LLMC compiled the English on the right into the code on the left.</p>
+</section>
+
+<section class="sky">
+  <div class="split">
     <div>
-      <p>Write down what your app should do, once. LLMC compiles your definitions into working React code. To change the app, change the sentence.</p>
-      <a class="cta" href="#demo">Change a sentence</a>
+      <h2>This is the source code</h2>
+      <p>You keep it in your repository, beside the code it produces. It has a history, so each sentence can answer for itself: who decided this, when, and why.</p>
+      <p>A product manager can read it. So can a new colleague, and so can the next model.</p>
+    </div>
+    <div class="editor">
+      <h3>Refunds</h3>
+      <ol>
+        <li><p><i>If the item arrived damaged,</i> <b>always approve.</b></p><small>First version</small></li>
+        <li><p><i>If it was delivered more than 30 days ago,</i> <b>offer store credit</b> to customers of <u>2 years</u> or more, and <b>reject</b> everyone else.</p><small>Changed today: keep loyal customers</small></li>
+        <li><p><i>If the refund is over</i> <u>$500</u>, <b>ask a manager.</b></p><small>Added in April: fraud in March</small></li>
+        <li><p><i>Otherwise,</i> <b>approve.</b></p><small>First version</small></li>
+      </ol>
+      <p class="key"><i>when</i><u>how much</u><b>what happens</b></p>
     </div>
   </div>
-
-  <div class="demo" id="demo">
-    <div class="bar">
-      <div class="seg" id="edits" role="group" aria-label="Change to make"></div>
-      <div class="seg" id="sides" role="group" aria-label="Version shown">
-        <button type="button" data-side="before">Before</button>
-        <button type="button" data-side="after">After</button>
-      </div>
-    </div>
-    <div class="panes">
-      <section class="def"><h2>You write the definition</h2><p class="file" id="spec-file"></p><div class="scroll" id="spec" tabindex="0" aria-label="Definition"></div></section>
-      <section class="code"><h2>LLMC writes the code</h2><p class="file" id="code-file"></p><pre class="scroll" id="code" tabindex="0" aria-label="Generated code"></pre></section>
-      <section class="live"><h2>The app changes</h2><p class="file try">Running here, so try it</p><iframe id="frame" title="The compiled app"></iframe></section>
-    </div>
-    <p class="result" id="result" aria-live="polite"></p>
-  </div>
+  <p class="note">The definition is real. Its history is made up for this example.</p>
 </section>
 
-<section class="band problem">
-  <div class="words">
-    <h2>With a chat, you are the memory</h2>
-    <p>AI writes code fast. But what your app is supposed to do ends up scattered across old chats, a rules file and your head. Each new session knows only what you remembered to repeat.</p>
-    <p>The one thing you keep is the code, and code doesn’t say which parts were a decision and which were a guess.</p>
-  </div>
-  <div class="versus">
-    <div class="chat">
-      <h3>Prompting</h3>
-      <p class="when">Monday</p>
-      <p class="msg"><mark>Only completed tasks can be deleted.</mark></p>
-      <p class="when">Wednesday, new chat</p>
-      <p class="msg">Add search. And remember, <mark>only completed tasks can be deleted.</mark></p>
-      <p class="when">Friday, new chat</p>
-      <p class="msg">The delete button is back on every task. Again: <mark>only completed tasks can be deleted.</mark></p>
-    </div>
-    <div class="once">
-      <h3>Defining</h3>
-      <p class="when">components/task-card.md</p>
-      <p class="line"><mark>Show the delete button only if the task is completed.</mark></p>
-      <p class="after">Written once. Read every time this part of the app is built.</p>
-    </div>
-    <p class="note">The chat is an illustration. The definition is the real one from the example above.</p>
-  </div>
-</section>
-
-<section class="band" id="difference">
-  <h2>Your words become the source code</h2>
-  <p class="intro">AI coding tools help you edit code. LLMC moves the part you own up a level: you maintain the definitions, and the code is what comes out of the build.</p>
-  <table>
-    <thead><tr><th scope="col"><span class="hide">Moment</span></th><th scope="col">Coding with a chat</th><th scope="col">Building with LLMC</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">You want a change</th><td data-l="With a chat">Write a prompt and add the context back</td><td data-l="With LLMC">Edit one sentence where that part is defined</td></tr>
-      <tr><th scope="row">The code changes</th><td data-l="With a chat">In whichever files the assistant decides to edit</td><td data-l="With LLMC">In that part, and in parts that rely on it if what it offers them changed</td></tr>
-      <tr><th scope="row">You review it</th><td data-l="With a chat">Read a code diff and work out the intent</td><td data-l="With LLMC">Read the changed sentence, with the code diff beside it</td></tr>
-      <tr><th scope="row">A colleague joins</th><td data-l="With a chat">They get the code, without the conversations</td><td data-l="With LLMC">They read what the app does, in plain language</td></tr>
-      <tr><th scope="row">A better model comes out</th><td data-l="With a chat">Your past prompts don’t carry over</td><td data-l="With LLMC">Compile the same definitions with it, then run your tests</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section class="sun">
-  <div class="words">
-    <h2>The code can change. The meaning has to stay.</h2>
-    <p>There are many correct ways to write the same thing. We compiled this definition with two different models and got two different implementations. Both passed the same tests.</p>
-  </div>
-  <div class="twice">
-    <div class="one"><h3>One definition</h3><div id="twice-spec"></div></div>
-    <div class="two">
-      <figure><figcaption>Written by one model</figcaption><pre id="code-a" tabindex="0"></pre></figure>
-      <figure><figcaption>Written by another</figcaption><pre id="code-b" tabindex="0"></pre></figure>
-    </div>
-  </div>
-  <p class="note">qwen2.5-coder 14B and 7B. Beyond the tests, we ran both versions on 200,000 random searches and the results always matched. This is one definition: the smaller model couldn’t compile the whole example app.</p>
-</section>
-
-<section class="band" id="how">
-  <h2>How a sentence becomes an app</h2>
-  <ol class="steps">
-    <li>
-      <h3>Define</h3>
-      <div class="draw define" aria-hidden="true"><i></i><i></i><i class="hit"></i><i></i></div>
-      <p>Each part of the app has its own short file. It says what the part does, and lists what it offers to the other parts.</p>
-    </li>
-    <li>
-      <h3>Compile</h3>
-      <div class="draw grid" id="grid" aria-hidden="true"></div>
-      <p>AI translates one definition at a time, and only those affected by your change. If a result doesn’t fit the other parts, the last working version stays.</p>
-    </li>
-    <li>
-      <h3>Run</h3>
-      <div class="draw run" aria-hidden="true"><span></span><b></b><u class="done"></u><u></u><u></u></div>
-      <p>You get ordinary React and TypeScript that you can read, test and host anywhere. The finished app contains no AI.</p>
-    </li>
+<section class="deep">
+  <h2>We have done this before</h2>
+  <p class="intro">Programming has kept moving toward the way people think. Each time, we stopped reading the layer below and trusted a compiler with it.</p>
+  <ol class="ladder">
+    <li><p>Machine code</p><code>1e612000 1a9fd7e0 d65f03c0</code></li>
+    <li><p>Assembly</p><code>fcmp d0, d1<br>cset w0, gt<br>ret</code></li>
+    <li><p>Programming language</p><code>return amount &gt; 500;</code></li>
+    <li><p>Meaning</p><strong>If the refund is over $500, ask a manager.</strong></li>
   </ol>
 </section>
 
-<section class="field whole">
-  <div class="words">
-    <h2>This app was written in plain language</h2>
-    <p>It has 46 definitions behind it, and nobody edited the generated code by hand. Add a task, search for one, or open Statistics.</p>
-  </div>
-  <iframe src="app/index.html" title="Task manager compiled by LLMC" loading="lazy"></iframe>
-</section>
-
-<section class="band" id="questions">
-  <h2>Before you ask</h2>
+<section class="plain">
+  <h2>Where this stands</h2>
   <div class="faq">
-    <div><h3>Can I write anything I want?</h3><p>You write plain sentences, but precise ones, the way you would brief a careful colleague. “Make it nice” leaves the model guessing. Each file also starts with a short list of what it uses and offers.</p></div>
-    <div><h3>Will I get the same code every time?</h3><p>With the same model on the same computer, we did: five full builds of the example app came out identical. Another computer or model may write it differently, so you keep the generated code with your project.</p></div>
-    <div><h3>What if the AI gets it wrong?</h3><p>Code that doesn’t fit its definition’s inputs and outputs is rejected, and your last working version stays. A mistake in the logic can still get through, so you test the app as you would any other.</p></div>
-    <div><h3>Does my project leave my computer?</h3><p>The model runs locally, so your definitions and code aren’t sent to an AI service.</p></div>
-    <div><h3>How long does a change take?</h3><p>The three changes at the top of this page took between <span id="range">24 and 43 seconds</span> each on a 2021 laptop. A change that affects many parts takes longer.</p></div>
-    <div><h3>Can I use it today?</h3><p>LLMC is an early version that builds React apps. It has been proven on one small application, and it isn’t publicly available yet.</p></div>
+    <div><h3>Is English precise enough?</h3><p>It has to be written with care. “Refund good customers” leaves the model to guess, and “customers of 2 years or more” doesn’t. The hard part of programming was always deciding this.</p></div>
+    <div><h3>Can I trust the compiler?</h3><p>Not yet the way you trust one for C. LLMC rejects code that doesn’t fit the rest of the program, but a mistake in logic can get through. Tests still matter, and you can write those in English too.</p></div>
+    <div><h3>What if the code comes out different?</h3><p>That’s allowed. Another model may write a rule another way. The definition says what has to stay true, and only the definitions affected by a change are compiled again.</p></div>
+    <div><h3>How far along is it?</h3><p>It’s an early experiment that runs with a model on your own computer and writes TypeScript. It has compiled small projects, and it isn’t publicly available yet.</p></div>
   </div>
 </section>
 
-<section class="field end">
-  <h2>Say it once</h2>
-  <a class="cta" href="#demo">Change a sentence</a>
+<section class="deep end">
+  <p>What if the pull request said what you meant?</p>
+  <a href="#stage">Watch it compile again</a>
 </section>
 </main>
-
-<footer class="field"><p>LLMC compiles plain language into React apps.</p></footer>
 <script src="data.js"></script>
 <script src="main.js"></script>
 </body>

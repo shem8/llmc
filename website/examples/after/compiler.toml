@@ -1,0 +1,38 @@
+[project]
+name = "Store Rules"
+spec_dir = "spec"
+generated_dir = "generated"
+cache_dir = ".llmc/cache"
+
+[target]
+language = "typescript"
+framework = "react"
+strict = true
+styling = "css-modules"
+toolchain = "../../../target-toolchains/react"
+
+[inference]
+backend = "ollama"
+base_url = "http://localhost:11434"
+model = "qwen2.5-coder:14b"
+prompt_template = "chatml"
+isolate_prompt_cache = true
+temperature = 0.0
+seed = 42
+top_k = 1
+top_p = 1.0
+repeat_penalty = 1.0
+num_ctx = 8192
+num_predict = 4096
+parallelism = 1
+
+[compiler]
+ambiguity_policy = "error"
+allow_cycles = false
+incremental = true
+
+[dependencies]
+allowed = ["react", "react-dom", "react-router-dom"]
+
+[test_dependencies]
+allowed = ["vitest", "react", "@testing-library/react", "@testing-library/user-event"]
