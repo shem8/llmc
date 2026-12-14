@@ -1,0 +1,68 @@
+{
+  "modules": 13,
+  "correct": 11,
+  "results": {
+    "components/rating": {
+      "passed": 1,
+      "failed": []
+    },
+    "components/book-row": {
+      "passed": 1,
+      "failed": []
+    },
+    "components/shelf-column": {
+      "passed": 1,
+      "failed": []
+    },
+    "components/add-book": {
+      "passed": 0,
+      "failed": [
+        {
+          "check": "validates, submits trimmed values and clears",
+          "message": "Error: rejected by the compiler"
+        }
+      ]
+    },
+    "state/library": {
+      "passed": 1,
+      "failed": []
+    },
+    "pages/library": {
+      "passed": 0,
+      "failed": [
+        {
+          "check": "adds a book to the wishlist column",
+          "message": "Error: rejected by the compiler"
+        }
+      ]
+    },
+    "pages/summary": {
+      "passed": 1,
+      "failed": []
+    },
+    "functions/total-pages": {
+      "passed": 1,
+      "failed": []
+    },
+    "functions/average-rating": {
+      "passed": 1,
+      "failed": []
+    },
+    "functions/group-by-shelf": {
+      "passed": 1,
+      "failed": []
+    },
+    "functions/parse-pages": {
+      "passed": 1,
+      "failed": []
+    },
+    "functions/summarize": {
+      "passed": 1,
+      "failed": []
+    },
+    "generated averageRating.test.ts": {
+      "passed": 3,
+      "failed": []
+    }
+  }
+}
