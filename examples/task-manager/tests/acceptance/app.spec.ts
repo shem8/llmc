@@ -134,6 +134,7 @@ for (const [name, stored] of Object.entries({
   "incomplete element": '[{"id":"1","title":"x"}]',
   "valid and invalid elements": '[{"id":"1","title":"Good","description":"","status":"pending","createdAt":"2026-01-01T00:00:00.000Z","completedAt":null},{"id":"2"}]',
   "null element": "[null]",
+  "completed task without a title": '[{"id":"1","description":"","status":"completed","createdAt":"2026-01-01T00:00:00.000Z","completedAt":null}]',
   "invalid status": '[{"id":"1","title":"x","description":"","status":"later","createdAt":"2026-01-01T00:00:00.000Z","completedAt":null}]',
 })) {
   test(`recovers from malformed storage: ${name}`, async ({ page }) => {

@@ -5,6 +5,7 @@ import { calculateProgress } from "@generated/functions/calculateProgress";
 import { calculateStatistics } from "@generated/functions/calculateStatistics";
 import { createTask } from "@generated/functions/createTask";
 import { filterTasks } from "@generated/functions/filterTasks";
+import { parseTasks } from "@generated/functions/parseTasks";
 import { searchTasks } from "@generated/functions/searchTasks";
 import { sortTasks } from "@generated/functions/sortTasks";
 import { toggleTask } from "@generated/functions/toggleTask";
@@ -80,4 +81,24 @@ it("toggleTask", () => {
   const t = Object.freeze(task());
   expect(toggleTask(t, now)).toEqual({ ...t, status: "completed", completedAt: now });
   expect(toggleTask(done(), now)).toEqual(task());
+});
+
+describe("parseTasks", () => {
+  it("keeps valid tasks in order", () => {
+    const tasks = [task(), done({ id: "2" })];
+    expect(parseTasks(JSON.stringify(tasks))).toEqual(tasks);
+    expect(parseTasks("[]")).toEqual([]);
+  });
+  it.each([null, "", "{oops", "null", "1", '{"a":1}', "[null]", "[1]"])("rejects %j", (stored) => {
+    expect(parseTasks(stored)).toEqual([]);
+  });
+  // Every field matters for both statuses: damage one at a time.
+  for (const valid of [task(), done()]) {
+    for (const key of Object.keys(valid)) {
+      it(`rejects a ${valid.status} task with a damaged ${key}`, () => {
+        expect(parseTasks(JSON.stringify([task(), { ...valid, [key]: 7 }]))).toEqual([]);
+        expect(parseTasks(JSON.stringify([{ ...valid, [key]: undefined }]))).toEqual([]);
+      });
+    }
+  }
 });

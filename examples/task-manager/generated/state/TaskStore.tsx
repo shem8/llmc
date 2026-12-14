@@ -1,6 +1,7 @@
 import type * as React from "react";
 import { createContext, useContext, useEffect, useState } from "react";
 import { createTask } from "../functions/createTask";
+import { parseTasks } from "../functions/parseTasks";
 import { toggleTask as toggleTaskStatus } from "../functions/toggleTask";
 import { type Task } from "../models/task";
 
@@ -20,17 +21,7 @@ export function TaskProvider({
 }): React.ReactNode {
   const [tasks, setTasks] = useState<Task[]>(() => {
     const stored = localStorage.getItem("llmc.tasks.v1");
-    if (stored) {
-      try {
-        const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed) && parsed.every(isTask)) {
-          return parsed;
-        }
-      } catch {
-        // Silently handle invalid JSON
-      }
-    }
-    return [];
+    return parseTasks(stored);
   });
 
   useEffect(() => {
@@ -48,11 +39,14 @@ export function TaskProvider({
   };
 
   const toggleTask = (id: string): void => {
-    setTasks((prevTasks) =>
-      prevTasks.map((task) =>
-        task.id === id ? toggleTaskStatus(task, new Date().toISOString()) : task,
-      ),
-    );
+    setTasks((prevTasks) => {
+      return prevTasks.map((task) => {
+        if (task.id === id) {
+          return toggleTaskStatus(task, new Date().toISOString());
+        }
+        return task;
+      });
+    });
   };
 
   const deleteTask = (id: string): void => {
@@ -75,20 +69,4 @@ export function useTasks(): TaskStore {
     throw new Error("useTasks must be used within a TaskProvider");
   }
   return context;
-}
-
-function isTask(obj: unknown): obj is Task {
-  return (
-    (typeof obj === "object" &&
-      obj !== null &&
-      typeof (obj as Task).id === "string" &&
-      typeof (obj as Task).title === "string" &&
-      typeof (obj as Task).description === "string" &&
-      typeof (obj as Task).status === "string" &&
-      (obj as Task).status === "pending") ||
-    ((obj as Task).status === "completed" &&
-      typeof (obj as Task).createdAt === "string" &&
-      (typeof (obj as Task).completedAt === "string" ||
-        (obj as Task).completedAt === null))
-  );
 }

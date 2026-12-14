@@ -1,8 +1,8 @@
-import { EmptyState } from "../components/EmptyState";
+import { useState } from "react";
+import { DashboardHeader } from "../components/DashboardHeader";
 import { FilterBar } from "../components/FilterBar";
-import { ProgressBar } from "../components/ProgressBar";
 import { TaskForm } from "../components/TaskForm";
-import { TaskList } from "../components/TaskList";
+import { TaskResults } from "../components/TaskResults";
 import { calculateStatistics } from "../functions/calculateStatistics";
 import { filterTasks } from "../functions/filterTasks";
 import { searchTasks } from "../functions/searchTasks";
@@ -10,8 +10,6 @@ import { sortTasks } from "../functions/sortTasks";
 import { type SortDirection, type StatusFilter } from "../models/taskView";
 import { useTasks } from "../state/TaskStore";
 import styles from "../styles/dashboard.module.css";
-
-import { useState } from "react";
 
 export function Dashboard(): React.ReactNode {
   const { tasks, addTask, toggleTask, deleteTask } = useTasks();
@@ -25,16 +23,9 @@ export function Dashboard(): React.ReactNode {
 
   const statistics = calculateStatistics(tasks);
 
-  const hasTasks = tasks.length > 0;
-  const hasMatchingTasks = sortedTasks.length > 0;
-
   return (
     <main className={styles.page}>
-      <h1>My Tasks</h1>
-      <p
-        className={styles.summary}
-      >{`${statistics.completed} of ${statistics.total} tasks completed`}</p>
-      <ProgressBar value={statistics.completionPercentage} label="Completion" />
+      <DashboardHeader statistics={statistics} />
       <TaskForm onAdd={addTask} />
       <FilterBar
         search={search}
@@ -44,21 +35,12 @@ export function Dashboard(): React.ReactNode {
         direction={direction}
         onDirectionChange={setDirection}
       />
-      {hasTasks ? (
-        hasMatchingTasks ? (
-          <TaskList tasks={sortedTasks} onToggle={toggleTask} onDelete={deleteTask} />
-        ) : (
-          <EmptyState
-            title="No matching tasks"
-            message="Try a different search or filter."
-          />
-        )
-      ) : (
-        <EmptyState
-          title="No tasks yet"
-          message="Add your first task to get started."
-        />
-      )}
+      <TaskResults
+        tasks={sortedTasks}
+        total={tasks.length}
+        onToggle={toggleTask}
+        onDelete={deleteTask}
+      />
     </main>
   );
 }

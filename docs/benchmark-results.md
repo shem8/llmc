@@ -113,7 +113,7 @@ All 10 accepted modules that have such a check behave correctly.
 
 ### The demo
 
-The demo passes 26 unit tests and 38 browser tests, with no manual edits to
+The demo passes 47 unit tests and 40 browser tests, with no manual edits to
 generated code. Unlike the fixtures, its specifications *were* reworded during
 development until the output was right, so it is not evidence of first-attempt
 quality.
@@ -125,6 +125,42 @@ These problems passed the type checker and were found another way:
 - Newest and oldest sorting were swapped. An acceptance test found it.
 - The empty-state text ran together on one line and the statistics progress bar
   was squashed. Only looking at the page showed it. Browser tests now cover both.
+- The check for saved tasks combined `&&` and `||` wrongly and accepted a damaged
+  completed task. It was found by reading the code. The check is now a module of
+  its own, with tests that damage each field.
+
+## Compile time of one edit
+
+A module is always written in full, so the length of the *generated* file decides
+how long an edit takes. Writing runs at about 10 tokens per second here; reading
+the prompt runs at about 100. On 14 December the three largest application
+modules were therefore split into seven, which makes 46 modules. The measurements
+above were made before that, with 42.
+
+| Edit | Before | After |
+|---|---|---|
+| Dashboard heading or progress | 76 s | 24 s |
+| Empty-state messages | 76 s | 33 s |
+| Status filter buttons | 68 s | 44 s |
+| Validation of saved tasks | 84 s | 33 s |
+| Composition of the dashboard | 76 s | 68 s |
+
+All seven were accepted on the first attempt. The edits in
+`benchmarks/scenarios.mjs` were adapted to the new modules but have not been run
+again.
+
+## A smaller model
+
+`qwen2.5-coder:7b` takes about half the time and makes more mistakes:
+
+| First attempts | 14B | 7B |
+|---|---|---|
+| Fixtures, not tuned for either model | 17 of 19 accepted | 14 of 18 accepted |
+| Demo, reworded for the 14B model | 46 of 46 accepted | 28 of 35 accepted, 11 skipped |
+
+Most rejections were a type that was used but not imported, or a button without
+`type`. The 7B build of the demo produced no application. The accepted modules
+were not checked for correct behavior.
 
 ## Limitations
 

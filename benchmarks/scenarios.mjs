@@ -81,9 +81,9 @@ scenario("Reverted specification", () => fs.writeFileSync(file("styles/task-card
 scenario("Required component prop", () => {
   edit("components/empty-state", "      message: 'string'", "      message: 'string'\n      hint: 'string'");
   edit("components/empty-state", "- A paragraph with the message class that shows the message.", "- A paragraph with the message class that shows the message.\n- A second paragraph with the message class that shows the hint.");
-  edit("pages/dashboard", '"Add your first task to get started." instead', '"Add your first task to get started." and the hint "Use the form above." instead');
-  edit("pages/dashboard", '"Try a different search or filter." instead', '"Try a different search or filter." and the hint "Clear the search to see all tasks." instead');
-}, ["components/empty-state", "pages/dashboard"]);
+  edit("components/task-results", '"Add your first task to get started."', '"Add your first task to get started." and the hint "Use the form above."');
+  edit("components/task-results", '"Try a different search or filter."', '"Try a different search or filter." and the hint "Clear the search to see all tasks."');
+}, ["components/empty-state", "components/task-results"]);
 scenario("Renamed output", () => edit("functions/search-tasks", "output: functions/searchTasks.ts", "output: functions/findTasks.ts"), ["functions/search-tasks", "pages/dashboard"]);
 scenario("New page", () => {
   fs.writeFileSync(file("pages/about"), "---\nid: pages/about\ntype: page\noutput: pages/About.tsx\nimports: []\nexports:\n  - name: About\n    kind: component\n    props: {}\n---\n\n# About Page\n\nA main element with the level-one heading \"About\" and the paragraph \"Compiled from Markdown.\"\n");
@@ -99,10 +99,10 @@ scenario("Public data model with a new required property", () => {
   edit("models/task", 'TaskStatus is one of "pending" or "completed".', 'TaskStatus is one of "pending" or "completed".\nTaskPriority is one of "low", "normal" or "high".');
   edit("models/task", "  - name: TaskStatus\n    kind: type", "  - name: TaskStatus\n    kind: type\n  - name: TaskPriority\n    kind: type");
   edit("functions/create-task", "- The status is pending and completedAt is null.", '- The status is pending, the priority is "normal" and completedAt is null.');
-  edit("state/task-store", 'description, a status of "pending" or "completed",', 'description, a status of "pending" or "completed", a priority of "low", "normal" or "high",');
+  edit("functions/parse-tasks", '- status is "pending" or "completed".', '- status is "pending" or "completed".\n- priority is "low", "normal" or "high".');
   edit("components/task-card", "- Omit the description", '- Below the description, a paragraph shows "Priority: " followed by the priority.\n- Omit the description');
-}, ["models/task", "functions/calculate-progress", "functions/calculate-statistics", "functions/create-task", "functions/filter-tasks", "functions/search-tasks",
-  "functions/sort-tasks", "functions/toggle-task", "state/task-store", "components/task-card", "components/task-list", "pages/dashboard", "pages/statistics",
+}, ["models/task", "functions/calculate-progress", "functions/calculate-statistics", "functions/create-task", "functions/filter-tasks", "functions/parse-tasks", "functions/search-tasks",
+  "functions/sort-tasks", "functions/toggle-task", "state/task-store", "components/task-card", "components/task-list", "components/task-results", "pages/dashboard", "pages/statistics",
   "app", "tests/calculate-progress", "tests/filter-tasks", "tests/task-card"]);
 // With the model used here, the previous step is rejected: it imports
 // SortDirection from the wrong module and forgets the type of a button, both
@@ -110,7 +110,7 @@ scenario("Public data model with a new required property", () => {
 scenario("The same change after clarifying two specifications", () => {
   edit("functions/sort-tasks", "- Do not mutate the input.", "- Do not mutate the input.\n- The file has two import statements: Task comes from ../models/task and SortDirection comes\n  from ../models/taskView.");
   edit("components/task-card", "- Delete button with the deleteButton class", '- Delete button with type="button" and the deleteButton class');
-}, ["functions/sort-tasks", "components/task-card", "components/task-list", "pages/dashboard", "app", "tests/task-card"]);
+}, ["functions/sort-tasks", "components/task-card", "components/task-list", "components/task-results", "pages/dashboard", "app", "tests/task-card"]);
 
 console.log("clean build without cache");
 const incremental = results.at(-1).tree;

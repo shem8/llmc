@@ -79,7 +79,7 @@ Global options: `--project DIR`, `--locked`, `--base-url URL`, `--record DIR`, `
 | `crates/llmc-core`, `crates/llmc-cli` | Compiler library and command line |
 | `prompts/` | Versioned prompt resources |
 | `target-toolchains/react/` | Pinned Node packages, validator, host templates |
-| `examples/task-manager/` | Demo: 42 specifications and independent acceptance tests |
+| `examples/task-manager/` | Demo: 46 specifications and independent acceptance tests |
 | `benchmarks/` | Fixed fixtures, reproducibility runner, incremental scenarios |
 | `docs/` | [Language](docs/language.md), [architecture](docs/architecture.md), [reproducibility](docs/reproducibility.md), [results](docs/benchmark-results.md) |
 | `website/` | Project website |
