@@ -1,232 +1,197 @@
 {
-  const $ = (q, root = document) => root.querySelector(q);
-  const all = (q, root = document) => [...root.querySelectorAll(q)];
-  const el = (tag, text = "", className = "") => Object.assign(document.createElement(tag), { textContent: text, className });
+  const $ = (q) => document.querySelector(q);
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const { store, code, words } = LLMC;
+  const pen = "#ffe14f", deep = "#0f2a21";
 
-  // Two towers of the same ten parts. [layer, first column, width], of 14 columns.
-  const places = [[0, 0, 4], [0, 4, 4], [0, 8, 6], [1, 0, 4], [1, 4, 4], [1, 8, 3], [1, 11, 3], [2, 1, 6], [3, 2, 5], [4, 2, 5]];
-  const build = (box, shapes) => places.map(([layer, col, width], i) => {
-    const b = el("div", "", "block");
-    b.dataset.l = layer;
-    b.style.cssText = `left:${col / 0.14}%;width:${width / 0.14}%;bottom:calc(12px + ${layer} * 100% / 5.3);z-index:${layer * 20 + col + 1}`;
-    b.append(el("span", store.titles[i]), el("div", "", "lines"));
-    box.append(b);
-    paint(b, shapes[i]);
-    return b;
-  });
-  const paint = (b, shape) => $(".lines", b).replaceChildren(...shape.slice(0, 7).map(([indent, length]) => {
-    const i = el("i");
-    i.style.marginLeft = `${indent * 3}%`;
-    i.style.width = `${Math.min(100 - indent * 3, 10 + length * 1.3)}%`;
-    return i;
-  }));
-  const left = build($("#again"), store.again), right = build($("#llmc"), store.llmc);
-  const at = (id) => store.parts.indexOf(id);
-  const names = (ids) => ids.map((id) => store.titles[at(id)]).join(", ").replace(/, ([^,]*)$/, " and $1");
-  const mark = (b, text) => { $(".tag", b)?.remove(); if (text) b.append(el("span", text, "tag")); };
+  // The opening: characters of code gather into words, and go back to being code.
+  const canvas = $("#field"), ctx = canvas.getContext("2d");
+  const phrases = [["what", "you meant"], ["why you", "chose it"], ["how it", "should work"]];
+  const source = Object.values(COFFEE).map((c) => c.code).join("\n").split("\n").filter((l) => l.trim());
+  const ease = (t) => (t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t));
+  let width, height, ink, glyphs = [], shapes = [], size, small;
 
-  const say = (e, done) => {
-    const title = store.titles[at(e.part)], box = $("#say");
-    box.replaceChildren(el("b", `${title}:`));
-    if (!e.before) return done ? box.append("add ", el("ins", "a country")) : box.append("name and years");
-    const [a, b] = [e.before, e.after].map((s) => s.split(" "));
-    a.forEach((w, i) => {
-      if (!done || w === b[i]) return box.append(`${w} `);
-      const [old, now] = [w, b[i]].map((s) => s.replace(/[,.]$/, ""));
-      box.append(el("del", old), " ", el("ins", now), `${w.slice(old.length)} `);
+  const layout = () => {
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ink = getComputedStyle(canvas).color;
+    const narrow = width < 700;
+    size = narrow ? 8 : 11;
+    small = narrow ? 4.2 : 7.5;
+    const advance = size * 0.62, row = size * 1.5;
+    // Columns of real generated code fill the whole width.
+    glyphs = [];
+    for (let y = 0, n = 0; y * row < height; y++) {
+      for (let x = (y % 2) * -9; x * advance < width; n++) {
+        const line = source[(n * 7 + y * 3) % source.length];
+        for (const c of line) {
+          if (c !== " ") glyphs.push({ c, x: x * advance, y: (y + 0.8) * row, late: Math.random() });
+          x++;
+        }
+        x += 3;
+      }
+    }
+    // Sample each phrase as a grid of points, with the same number of characters at most.
+    shapes = phrases.map((words) => {
+      const lines = narrow ? words : [words.join(" ")];
+      const off = new OffscreenCanvas(width, height), o = off.getContext("2d", { willReadFrequently: true });
+      const edge = Math.max(20, width * 0.05, (width - 1240) / 2);
+      const font = (px) => `700 ${px}px "Host Grotesk", system-ui, sans-serif`;
+      o.font = font(100);
+      o.letterSpacing = "-2px";
+      const widest = Math.max(...lines.map((l) => o.measureText(l).width));
+      const px = Math.min((height - 50) / (narrow ? 2.25 : 1.15), ((width - edge * 2) * 0.985 / widest) * 100);
+      o.font = font(px);
+      o.letterSpacing = `${-px / 50}px`;
+      const bars = lines.map((l, i) => ({ x: edge - px * 0.1, y: height / 2 - (lines.length * px * 1.1) / 2 + i * px * 1.1, w: o.measureText(l).width + px * 0.2, h: px * 1.06 }));
+      lines.forEach((l, i) => o.fillText(l, edge, bars[i].y + px * 0.79));
+      const { data } = o.getImageData(0, 0, width, height);
+      let points, step = small * 0.66;
+      do {
+        points = [];
+        for (let y = 0; y < height; y += step * 1.35) for (let x = 0; x < width; x += step) if (data[((y | 0) * width + (x | 0)) * 4 + 3] > 120) points.push([x - small * 0.31, y + small * 0.35]);
+        step *= 1.06;
+      } while (points.length > glyphs.length * 0.85);
+      // Nearby characters go to nearby places, so the movement reads as a drift.
+      const chosen = glyphs.map((g, i) => [i, g.late]).sort((a, b) => a[1] - b[1]).slice(0, points.length).map(([i]) => i).sort((a, b) => glyphs[a].x - glyphs[b].x);
+      points.sort((a, b) => a[0] - b[0]);
+      const to = new Map(chosen.map((g, i) => [g, points[i]]));
+      return { bars, to, lines, font: o.font, spacing: o.letterSpacing, edge, px };
     });
   };
-  const verdict = (e) => {
-    const n = store.parts.length, extra = e.again.filter((id) => id !== e.part);
-    $("#again-says").replaceChildren(el("b", `${e.again.length} of ${n} parts changed`), extra.length < 5 ? `${names(extra)} ${extra.length > 1 ? "were" : "was"} not part of the request.` : `${extra.length} of them were not part of the request.`);
-    $("#llmc-says").replaceChildren(el("b", `${e.llmc.length} of ${n} parts changed`), e.rebuilt.length ? `${e.rebuilt.length} parts that use it were built again and came out identical.` : `The other ${n - 1} weren’t touched.`);
-  };
-  const before = () => {
-    left.forEach((b, i) => { b.classList.remove("hot"); mark(b); paint(b, store.again[i]); });
-    right.forEach((b, i) => { b.classList.remove("hot"); mark(b); paint(b, store.llmc[i]); });
-  };
-  const redo = (e, i) => {
-    const hit = e.again.includes(store.parts[i]);
-    paint(left[i], e.againShape[i]);
-    left[i].classList.toggle("hot", hit);
-  };
-  const swap = (e) => { const i = at(e.part); paint(right[i], e.llmcShape[i]); right[i].classList.add("hot"); };
-  const after = (e) => { before(); say(e, true); verdict(e); left.forEach((_, i) => redo(e, i)); swap(e); e.rebuilt.forEach((id) => mark(right[at(id)], "same")); };
 
-  const stage = $("#stage"), play = $("#play");
-  let current = 0, run = 0, active = false, playing = false, moves = new Set();
-  const label = { policy: "Refund limit", loyal: "Loyalty", customer: "Customer" };
-  const picks = store.edits.map((e, i) => {
-    const b = Object.assign(el("button", label[e.key]), { type: "button" });
-    b.addEventListener("click", () => start(i));
-    $("#edits").append(b);
-    return b;
-  });
-  // Also ends animations that have finished but still hold their last frame.
-  const settle = (b) => b.getAnimations().forEach((m) => m.cancel());
-  const stop = () => {
-    run++;
-    active = playing = false;
-    [...left, ...right].forEach(settle);
-    right.forEach((b, i) => (b.style.zIndex = places[i][0] * 20 + places[i][1] + 1));
-    moves.clear();
-    stage.classList.remove("waiting");
-    play.textContent = "Play";
-  };
-  const choose = (i) => { current = i; picks.forEach((b, n) => b.setAttribute("aria-pressed", String(n === i))); };
-
-  const start = async (i) => {
-    stop();
-    choose(i);
-    const e = store.edits[i];
-    if (still) return after(e);
-    const id = ++run;
-    active = playing = true;
-    play.textContent = "Pause";
-    const move = (node, frames, options) => {
-      const m = node.animate(frames, { fill: "backwards", ...options });
-      moves.add(m);
-      m.finished.then(() => moves.delete(m), () => {});
-      if (!playing) m.pause();
-      return m;
-    };
-    // Time spent off screen does not count.
-    const wait = async (ms) => {
-      for (let t = 0; t < ms; ) {
-        await new Promise((r) => setTimeout(r, 30));
-        if (id !== run) throw 0;
-        if (playing) t += 30;
+  const pointer = { x: -999, y: 0, power: 0, goal: 0 };
+  const draw = (n, gather, marker) => {
+    const { bars, to, lines, font, spacing, edge, px } = shapes[n], solid = ease(marker);
+    ctx.clearRect(0, 0, width, height);
+    const place = (g, p) => {
+      let x = g.x, y = g.y;
+      if (p) {
+        const t = ease(gather * 1.7 - g.late * 0.7), bend = Math.sin(t * Math.PI) * 46 * (g.late - 0.5);
+        x += (p[0] - x) * t + bend;
+        y += (p[1] - y) * t - bend;
       }
-    };
-    const again = async () => {
-      // Everything goes up in the air...
-      left.forEach((b, n) => {
-        const x = (places[n][1] + places[n][2] / 2 - 7) * 13, turn = (n % 2 ? 1 : -1) * (12 + (n * 7) % 20);
-        b.up = move(b, [{ transform: "none", opacity: 1 }, { transform: `translate(${x}px,${-40 - (n * 37) % 70}px) rotate(${turn}deg)`, opacity: 1, offset: 0.6 }, { transform: `translate(${x * 1.4}px,-130px) rotate(${turn * 2}deg)`, opacity: 0 }],
-          { duration: 900, delay: (9 - n) * 35, easing: "cubic-bezier(.4,0,.7,1)", fill: "both" });
-      });
-      await wait(1350);
-      // ...and is stacked again from the bottom, not quite as it was.
-      for (const [n, b] of left.entries()) {
-        redo(e, n);
-        b.up.cancel();
-        move(b, [{ transform: `translateY(-260px) rotate(${n % 2 ? 7 : -7}deg)`, opacity: 0, easing: "cubic-bezier(.5,0,.9,.6)" }, { opacity: 1, offset: 0.3 }, { transform: "none", offset: 0.62, easing: "ease-out" }, { transform: "translateY(-9px)", offset: 0.8, easing: "ease-in" }, { transform: "none" }],
-          { duration: 620 });
-        left.slice(n + 1).forEach((x) => (x.style.opacity = 0));
-        b.style.opacity = "";
-        await wait(190);
+      if (pointer.power > 0.01) {
+        const dx = x - pointer.x, dy = y - pointer.y, d = Math.hypot(dx, dy) || 1;
+        if (d < 110) { const push = (1 - d / 110) ** 2 * 46 * pointer.power; x += (dx / d) * push; y += (dy / d) * push; }
       }
+      ctx.fillText(g.c, x, y);
     };
-    const compile = async () => {
-      const n = at(e.part), b = right[n], out = places[n][1] < 6 ? -1 : 1;
-      const away = `translate(${out * 34}px,0) scale(1.06)`;
-      b.style.zIndex = 200;
-      move(b, [{ transform: "none" }, { transform: away }], { duration: 420, easing: "cubic-bezier(.3,0,.2,1)", fill: "both" });
-      await wait(460);
-      move(b, [{ transform: away }, { transform: `${away} rotateX(90deg)` }], { duration: 240, easing: "ease-in", fill: "both" });
-      await wait(260);
-      swap(e);
-      move(b, [{ transform: `${away} rotateX(-90deg)` }, { transform: away }], { duration: 300, easing: "ease-out", fill: "both" });
-      await wait(650);
-      settle(b);
-      move(b, [{ transform: away }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(.3,0,.2,1.35)" });
-      await wait(420);
-      b.style.zIndex = places[n][0] * 20 + places[n][1] + 1;
-      for (const id of e.rebuilt) {
-        const up = right[at(id)];
-        move(up, [{ transform: "none" }, { transform: "translateY(-12px)" }, { transform: "none" }], { duration: 420, easing: "ease-in-out" });
-        await wait(230);
-        mark(up, "same");
-        await wait(160);
-      }
-    };
-    try {
-      before();
-      verdict(e);
-      stage.classList.add("waiting");
-      say(e, false);
-      await wait(1100);
-      say(e, true);
-      move($("#say ins"), [{ transform: "scale(.4)", opacity: 0 }, { transform: "scale(1.12)", opacity: 1, offset: 0.7 }, { transform: "none" }], { duration: 380, easing: "ease-out" });
-      await wait(700);
-      const sides = [again(), compile()];
-      sides.forEach((s) => s.catch(() => {}));
-      await Promise.all(sides);
-      await wait(350);
-      stage.classList.remove("waiting");
-      await wait(6000);
-      start((i + 1) % store.edits.length);
-    } catch (reason) {
-      if (reason !== 0) throw reason;
-    } finally {
-      if (id !== run) left.forEach((b) => (b.style.opacity = ""));
-    }
+    ctx.font = `500 ${size}px Recursive, monospace`;
+    ctx.fillStyle = ink;
+    ctx.globalAlpha = 0.34 - 0.2 * ease(gather);
+    glyphs.forEach((g, i) => to.has(i) || place(g));
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = pen;
+    bars.forEach((b, i) => {
+      const t = ease(marker * 1.5 - i * 0.5);
+      if (t > 0) { ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w * t, b.h, Math.min(14, (b.w * t) / 2)); ctx.fill(); }
+    });
+    ctx.fillStyle = ink;
+    ctx.globalAlpha = (0.34 + 0.66 * ease(gather)) * (1 - solid);
+    ctx.font = `800 ${size + (small - size) * ease(gather)}px Recursive, monospace`;
+    if (solid < 1) glyphs.forEach((g, i) => to.has(i) && place(g, to.get(i)));
+    // Once marked, the characters settle into plain, solid letters.
+    ctx.globalAlpha = solid;
+    ctx.fillStyle = deep;
+    ctx.font = font;
+    ctx.letterSpacing = spacing;
+    if (solid) lines.forEach((l, i) => ctx.fillText(l, edge, bars[i].y + px * 0.79));
+    ctx.letterSpacing = "0px";
+    ctx.globalAlpha = 1;
   };
-  play.addEventListener("click", () => {
-    if (!active) return start(current);
-    stop();
-    left.forEach((b) => (b.style.opacity = ""));
-    after(store.edits[current]);
+
+  // One phrase: code, gather, mark, hold, let go.
+  const times = [700, 1500, 600, 2600, 350, 1100], total = times.reduce((a, b) => a + b);
+  const at = (t) => {
+    const n = Math.floor(t / total) % phrases.length;
+    let r = t % total;
+    const part = times.findIndex((d) => r < d || ((r -= d), false)), p = r / times[part];
+    return [n, [0, p, 1, 1, 1, 1 - p][part], [0, 0, p, 1, 1 - p, 0][part]];
+  };
+  let clock = 0, last = 0, paused = still, visible = false, frame = 0, shown = "";
+  const tick = (now) => {
+    frame = 0;
+    if (!visible || !shapes.length) return;
+    if (!paused) clock += Math.max(0, Math.min(50, now - last));
+    last = now;
+    pointer.power += (pointer.goal - pointer.power) * 0.12;
+    const moving = Math.abs(pointer.goal - pointer.power) > 0.01 || pointer.power > 0.01;
+    const state = paused ? [at(clock)[0], 1, 1] : at(clock);
+    const key = state.join();
+    if (key !== shown || moving) draw(...state);
+    shown = key;
+    if (!paused || moving) wake();
+  };
+  const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
+  const refresh = () => { layout(); shown = ""; last = performance.now(); wake(); };
+  canvas.addEventListener("pointermove", (e) => {
+    if (still) return;
+    Object.assign(pointer, { x: e.offsetX, y: e.offsetY, goal: 1 });
+    wake();
   });
-  choose(0);
-  after(store.edits[0]);
-  if (still) play.hidden = true;
-  else new IntersectionObserver(([x]) => {
-    if (!run && x.isIntersecting) return start(0);
-    playing = active && x.isIntersecting;
-    moves.forEach((m) => (playing ? m.play() : m.pause()));
-  }, { threshold: 0.2 }).observe(stage);
-
-  $("#ship-a").textContent = store.shipping[0];
-  $("#ship-b").textContent = store.shipping[1];
-
-  // Repeated builds, one bar for every line.
-  const bars = (box, runs) => runs.forEach((lines, n) => {
-    const row = el("div", "", "build"), strip = el("div", "", "bars");
-    strip.append(...lines.map(([length, differs]) => { const i = el("i", "", differs ? "d" : ""); i.style.height = `${Math.min(100, 6 + length * 1.35)}%`; return i; }));
-    row.append(el("span", `Build ${n + 1}`), strip);
-    box.append(row);
+  canvas.addEventListener("pointerleave", () => { pointer.goal = 0; wake(); });
+  const pause = $("#pause");
+  pause.hidden = still;
+  pause.addEventListener("click", () => {
+    paused = !paused;
+    // Continue from the finished words that were on screen.
+    if (!paused) clock = Math.floor(clock / total) * total + times[0] + times[1] + times[2];
+    pause.textContent = paused ? "Play" : "Pause";
+    last = performance.now();
+    wake();
   });
-  const one = store.llmc.flat().map(([, length]) => [length, 0]);
-  bars($("#stable"), Array(5).fill(one));
-  bars($("#loose"), store.runs);
+  let seen = 0;
+  new ResizeObserver(() => { if (canvas.clientWidth !== seen) { seen = canvas.clientWidth; refresh(); } }).observe(canvas);
+  new IntersectionObserver(([x]) => { visible = x.isIntersecting; last = performance.now(); if (visible) wake(); }).observe(canvas);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", refresh);
+  new MutationObserver(refresh).observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  Promise.all([document.fonts.load('700 100px "Host Grotesk"'), document.fonts.load("500 11px Recursive")]).then(refresh, () => {});
 
-  // One change, reviewed twice.
-  $("#code-count").textContent = `${code.files.length} files, ${code.added + code.removed} changed lines`;
-  $("#word-count").textContent = `${words.files.length} short edits`;
-  const codeBox = el("div");
-  for (const f of code.files) {
-    codeBox.append(el("h4", f.file), ...f.lines.filter((l, i) => l !== "@@" || i).map((l) => {
-      if (l === "@@") return el("span", "…");
-      const key = l.startsWith("+") && l.includes("customerYears >= 2");
-      return el("span", l, key ? "key" : { "+": "a", "-": "r" }[l[0]] ?? "");
+  // The coffee card, running the code LLMC compiled.
+  const price = 4, nth = $("#nth"), deal = $("#deal"), cups = $("#cups"), paid = $("#paid");
+  const size10 = { tenth: 10, eighth: 8, fifth: 5 };
+  let bought = 0, before = [];
+  const card = () => COFFEE[`${nth.value}-${deal.value}`];
+  const stamps = () => {
+    const n = size10[nth.value], on = bought && ((bought - 1) % n) + 1;
+    cups.replaceChildren(...Array.from({ length: n }, (_, i) => {
+      const cup = document.createElement("i");
+      cup.textContent = i === n - 1 ? (card().run(n, price) ? "½" : "Free") : i + 1;
+      cup.className = i < on ? "on" : "";
+      return cup;
     }));
-  }
-  $("#code-diff").append(codeBox);
-  const called = { "functions/decide-refund.md": "Refunds", "functions/refund-message.md": "Refund message", "models/refund.md": "Possible decisions", "tests/decide-refund.md": "Refund tests" };
-  for (const f of words.files) {
-    // Join wrapped lines back into sentences.
-    const sentences = [];
-    for (const l of f.lines) {
-      if (l === "@@" || !l.slice(1).trim()) continue;
-      const text = l.slice(1);
-      if (text.startsWith("  ") && sentences.length) sentences.at(-1)[1] += ` ${text.trim()}`;
-      else sentences.push([l[0], text.replace(/^- /, "")]);
-    }
-    $("#word-diff").append(el("h4", called[f.file]), ...sentences.map(([sign, text]) =>
-      el("p", text, `${{ "+": "a", "-": "r" }[sign] ?? ""}${sign === "+" && text.includes("offer store credit") ? " key" : ""}`)));
-  }
+    return cups.children[on - 1];
+  };
+  const change = () => {
+    const lines = card().code.split("\n");
+    $("#code").replaceChildren(...lines.map((l, i) => {
+      const row = document.createElement("span");
+      row.textContent = l;
+      if (before.length && l !== before[i]) row.animate([{ background: pen, color: deep }, { background: pen, color: deep, offset: 0.6 }, {}], { duration: 2200 });
+      return row;
+    }));
+    before = lines;
+    bought = 0;
+    paid.textContent = "";
+    stamps();
+  };
+  nth.addEventListener("change", change);
+  deal.addEventListener("change", change);
+  $("#buy").addEventListener("click", () => {
+    const cost = card().run(++bought, price), cup = stamps();
+    if (!still) cup.animate([{ transform: "scale(1.5)", opacity: 0 }, { transform: "scale(.92)", opacity: 1, offset: 0.7 }, { transform: "none" }], { duration: 260, easing: "ease-out" });
+    paid.textContent = cost === price ? `Coffee ${bought}: $${cost}` : cost ? `Coffee ${bought}: only $${cost}. Thank you!` : `Coffee ${bought} is on us. Thank you!`;
+  });
+  change();
 
-  // The meaning fades once, when each line comes into view.
-  if (!still) {
-    const fading = new IntersectionObserver((entries) => {
-      for (const x of entries) if (x.isIntersecting) {
-        fading.unobserve(x.target);
-        all(".gone", x.target).forEach((s, i) => s.animate([{ opacity: 1 }, { opacity: 0.16 }], { duration: 1400, delay: 500 + i * 250, easing: "ease-in-out", fill: "backwards" }));
-      }
-    }, { threshold: 0.8 });
-    all("#fade li").forEach((li) => fading.observe(li));
-  }
+  $("#same").append(...Array.from({ length: 5 }, (_, i) => {
+    const row = document.createElement("p"), code = document.createElement("code");
+    code.textContent = "4c2fd597e152";
+    row.append(`Build ${i + 1}`, code);
+    return row;
+  }));
 }
