@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>LLMC</title>
-<meta name="claude:search" content="Site for LLMC, a local compiler for plain English. Explains why keeping the words behind software matters more than keeping the code: what goes wrong today, how it works instead, a coffee card whose rule you can change to see the compiled code change, and six benefits such as readable reviews, reasons that stay, and the same code every time. White and deep green with yellow highlighter; the opening animation pulls words out of a field of code.">
+<meta name="claude:search" content="Site for LLMC, a local compiler for plain English. Explains why keeping the words behind software matters more than keeping the code: what goes wrong today, how it works instead, a coffee card whose rule you can change to see the compiled code change, and five benefits such as readable reviews, reasons that stay, and the same code every time. White and deep green with yellow highlighter; the opening animation pulls words out of a field of code.">
 <meta name="description" content="LLMC is a compiler for plain English. Describe what your software should do, keep that description, and get the same code from it every time.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect y='3' width='16' height='10' rx='3' fill='%23ffe14f'/%3E%3Cpath d='M4 8h8' stroke='%230f2a21' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -67,17 +67,15 @@
       <div class="change"><p>Every tenth coffee is free. <mark>It is our small thank-you for coming back.</mark></p></div></article>
     <article class="wide tint"><div><h3>Small changes stay small</h3><p>Change one description, and only that part and what depends on it are built again. Everything else stays as you left it.</p></div>
       <ul class="parts"><li>Opening hours</li><li>Menu</li><li class="on"><mark>Coffee card</mark></li><li>Gift cards</li><li>Birthday treat</li></ul></article>
-    <article class="half dark"><div><h3>Same words, same code</h3><p>However often you build it, what you tested is what you get.</p></div>
+    <article class="full dark"><div><h3>Same words, same code</h3><p>However often you build it, what you tested is what you get.</p></div>
       <div class="same" id="same" aria-label="Five builds of the coffee card, all identical"></div></article>
-    <article class="half tint"><div><h3>It all stays with you</h3><p>The model runs on your own computer. Nobody can swap it overnight, and your ideas don’t have to leave the room.</p></div>
-      <svg viewBox="0 0 320 130" aria-hidden="true"><path d="M70 104V34a12 12 0 0 1 12-12h156a12 12 0 0 1 12 12v70M40 104h240a0 0 0 0 1 0 0 14 14 0 0 1-14 14H54a14 14 0 0 1-14-14Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><rect x="104" y="52" width="112" height="24" rx="6" fill="#ffe14f"/><path d="M116 64h88" stroke="#0f2a21" stroke-width="3" stroke-linecap="round"/></svg></article>
   </div>
 </section>
 
 <section class="trust">
   <h2>Trust it the way you trust a compiler</h2>
   <div>
-    <p class="lead">You rarely read what a compiler produces. You rely on it because it behaves the same way every time, and your tests catch the rest.</p>
+    <p class="lead">You rarely read what a compiler produces. You rely on it because it behaves the same way every time, and your tests catch the rest. LLMC works the same way, with a model that runs on your own computer, so it changes only when you change it.</p>
     <p>We built a small store from scratch five times, and <mark>all ten files came out identical</mark> every time. When we changed one sentence, <mark>one file changed</mark>. Without LLMC, the same model wrote the store again after each edit and changed three to seven.</p>
     <p>LLMC is early research, measured so far on small projects and one computer. It can misread a sentence, and it will misread it the same way each time. So you can find it, fix the words and add a test, like in any software. The code will improve as local models do. The stability is here now.</p>
   </div>

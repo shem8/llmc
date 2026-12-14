@@ -6,9 +6,8 @@
   // The opening: characters of code gather into words, and go back to being code.
   const canvas = $("#field"), ctx = canvas.getContext("2d");
   const phrases = [["what", "you meant"], ["why you", "chose it"], ["how it", "should work"]];
-  const source = Object.values(COFFEE).map((c) => c.code).join("\n").split("\n").filter((l) => l.trim());
   const ease = (t) => (t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t));
-  let width, height, ink, glyphs = [], shapes = [], size, small;
+  let width, height, ink, scenes = [], shapes = [], size, small;
 
   const layout = () => {
     const ratio = Math.min(devicePixelRatio || 1, 2);
@@ -22,20 +21,21 @@
     size = narrow ? 8 : 11;
     small = narrow ? 4.2 : 7.5;
     const advance = size * 0.62, row = size * 1.5;
-    // Columns of real generated code fill the whole width.
-    glyphs = [];
-    for (let y = 0, n = 0; y * row < height; y++) {
-      for (let x = (y % 2) * -9; x * advance < width; n++) {
-        const line = source[(n * 7 + y * 3) % source.length];
-        for (const c of line) {
-          if (c !== " ") glyphs.push({ c, x: x * advance, y: (y + 0.8) * row, late: Math.random() });
-          x++;
-        }
-        x += 3;
+    // Each phrase has its own code, flowing through columns like pages.
+    const kinds = /("[^"]*"|`[^`]*`|\b\d+\b)|\b(export|function|const|return|if|else|for|of|new|type|interface|null|true|false|string|number|boolean)\b/g;
+    const column = narrow ? 40 : 54, rows = Math.ceil(height / row);
+    ctx.font = `500 ${size}px Recursive, monospace`;
+    scenes = FIELD.map((text) => {
+      const lines = text.split("\n"), glyphs = [];
+      for (let c = 0; c * column * advance < width; c++) for (let r = 0; r < rows; r++) {
+        const line = lines[(c * rows + r) % lines.length].slice(0, column - 3), kind = Array(line.length).fill(0);
+        for (const m of line.matchAll(kinds)) kind.fill(m[1] ? 2 : 1, m.index, m.index + m[0].length);
+        for (let i = 0, x = (c * column + 1) * advance; i < line.length; x += line[i] === " " ? advance : ctx.measureText(line[i]).width, i++) if (line[i] !== " ") glyphs.push({ c: line[i], kind: kind[i], x, y: (r + 0.8) * row, turn: (r + i / column) / rows, late: Math.random() });
       }
-    }
+      return glyphs;
+    });
     // Sample each phrase as a grid of points, with the same number of characters at most.
-    shapes = phrases.map((words) => {
+    shapes = phrases.map((words, n) => {
       const lines = narrow ? words : [words.join(" ")];
       const off = new OffscreenCanvas(width, height), o = off.getContext("2d", { willReadFrequently: true });
       const edge = Math.max(20, width * 0.05, (width - 1240) / 2);
@@ -54,25 +54,25 @@
         points = [];
         for (let y = 0; y < height; y += step * 1.35) for (let x = 0; x < width; x += step) if (data[((y | 0) * width + (x | 0)) * 4 + 3] > 120) points.push([x - small * 0.31, y + small * 0.35]);
         step *= 1.06;
-      } while (points.length > glyphs.length * 0.85);
+      } while (points.length > 2600);
       // Nearby characters go to nearby places, so the movement reads as a drift.
-      const chosen = glyphs.map((g, i) => [i, g.late]).sort((a, b) => a[1] - b[1]).slice(0, points.length).map(([i]) => i).sort((a, b) => glyphs[a].x - glyphs[b].x);
+      const from = points.map(() => scenes[n][Math.floor(Math.random() * scenes[n].length)]).sort((a, b) => a.x - b.x);
       points.sort((a, b) => a[0] - b[0]);
-      const to = new Map(chosen.map((g, i) => [g, points[i]]));
-      return { bars, to, lines, font: o.font, spacing: o.letterSpacing, edge, px };
+      const flying = from.map((g, i) => ({ ...g, to: points[i], late: Math.random() }));
+      return { bars, flying, lines, font: o.font, spacing: o.letterSpacing, edge, px };
     });
   };
 
   const pointer = { x: -999, y: 0, power: 0, goal: 0 };
-  const draw = (n, gather, marker) => {
-    const { bars, to, lines, font, spacing, edge, px } = shapes[n], solid = ease(marker);
+  const draw = (n, gather, marker, written) => {
+    const { bars, flying, lines, font, spacing, edge, px } = shapes[n], solid = ease(marker);
     ctx.clearRect(0, 0, width, height);
-    const place = (g, p) => {
+    const place = (g) => {
       let x = g.x, y = g.y;
-      if (p) {
+      if (g.to) {
         const t = ease(gather * 1.7 - g.late * 0.7), bend = Math.sin(t * Math.PI) * 46 * (g.late - 0.5);
-        x += (p[0] - x) * t + bend;
-        y += (p[1] - y) * t - bend;
+        x += (g.to[0] - x) * t + bend;
+        y += (g.to[1] - y) * t - bend;
       }
       if (pointer.power > 0.01) {
         const dx = x - pointer.x, dy = y - pointer.y, d = Math.hypot(dx, dy) || 1;
@@ -81,9 +81,14 @@
       ctx.fillText(g.c, x, y);
     };
     ctx.font = `500 ${size}px Recursive, monospace`;
-    ctx.fillStyle = ink;
-    ctx.globalAlpha = 0.34 - 0.2 * ease(gather);
-    glyphs.forEach((g, i) => to.has(i) || place(g));
+    // The code stays where it is. A new phrase writes its own code over the last one's.
+    const old = written < 1 && clock > total ? scenes[(n + scenes.length - 1) % scenes.length] : [];
+    [ink, "#2b9a72", "#b58500"].forEach((color, kind) => {
+      ctx.fillStyle = color;
+      ctx.globalAlpha = (kind ? 0.85 : 0.5) * (1 - 0.68 * ease(gather));
+      for (const g of scenes[n]) if (g.kind === kind && g.turn <= written) place(g);
+      for (const g of old) if (g.kind === kind && g.turn > written + 0.06) place(g);
+    });
     ctx.globalAlpha = 1;
     ctx.fillStyle = pen;
     bars.forEach((b, i) => {
@@ -91,9 +96,9 @@
       if (t > 0) { ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w * t, b.h, Math.min(14, (b.w * t) / 2)); ctx.fill(); }
     });
     ctx.fillStyle = ink;
-    ctx.globalAlpha = (0.34 + 0.66 * ease(gather)) * (1 - solid);
+    ctx.globalAlpha = Math.min(1, gather * 4) * (1 - solid);
     ctx.font = `800 ${size + (small - size) * ease(gather)}px Recursive, monospace`;
-    if (solid < 1) glyphs.forEach((g, i) => to.has(i) && place(g, to.get(i)));
+    if (gather && solid < 1) flying.forEach(place);
     // Once marked, the characters settle into plain, solid letters.
     ctx.globalAlpha = solid;
     ctx.fillStyle = deep;
@@ -104,13 +109,13 @@
     ctx.globalAlpha = 1;
   };
 
-  // One phrase: code, gather, mark, hold, let go.
-  const times = [700, 1500, 600, 2600, 350, 1100], total = times.reduce((a, b) => a + b);
+  // One phrase: write code, gather, mark, hold, let go.
+  const times = [1300, 1500, 600, 2600, 350, 1100], total = times.reduce((a, b) => a + b);
   const at = (t) => {
     const n = Math.floor(t / total) % phrases.length;
     let r = t % total;
     const part = times.findIndex((d) => r < d || ((r -= d), false)), p = r / times[part];
-    return [n, [0, p, 1, 1, 1, 1 - p][part], [0, 0, p, 1, 1 - p, 0][part]];
+    return [n, [0, p, 1, 1, 1, 1 - p][part], [0, 0, p, 1, 1 - p, 0][part], part ? 1 : p];
   };
   let clock = 0, last = 0, paused = still, visible = false, frame = 0, shown = "";
   const tick = (now) => {
@@ -120,7 +125,7 @@
     last = now;
     pointer.power += (pointer.goal - pointer.power) * 0.12;
     const moving = Math.abs(pointer.goal - pointer.power) > 0.01 || pointer.power > 0.01;
-    const state = paused ? [at(clock)[0], 1, 1] : at(clock);
+    const state = paused ? [at(clock)[0], 1, 1, 1] : at(clock);
     const key = state.join();
     if (key !== shown || moving) draw(...state);
     shown = key;
