@@ -1,0 +1,838 @@
+{
+  "artifacts": {
+    "functions/discount": [
+      "sha256:40c5d1a64c291bb93de350a807c3a96707b0a5297d1a54d9d27b162ce4a84e52"
+    ],
+    "functions/loyalty": [
+      "sha256:623586edbab6c213861424b731fd03622c466e8771f86ebe04c5052ddff6f622"
+    ],
+    "functions/order-total": [
+      "sha256:344fbfce0325c400e4e0632c79ffcfa8d3267cd5f4ca0513d16b6b003e09ddad"
+    ],
+    "functions/receipt": [
+      "sha256:a9414780bc98e09d43b0174dcae56bbf1bd26bbc0d3d4ce318189751fe979863"
+    ],
+    "functions/refund-email": [
+      "sha256:bcc86baa4b936f42e134aeacd15b586249438d991a26ccd33bad8e7c48e3aedd"
+    ],
+    "functions/refund-policy": [
+      "sha256:2d54648bd2bd73076d34738dbf400587574b93c36375bb4a0f707d93a837982c"
+    ],
+    "functions/shipping": [
+      "sha256:bc46657f581900983920b7c8f96b33b010d90da642822e9baa2d1e564754a55f"
+    ],
+    "models/customer": [
+      "sha256:eaf6ee3e5673515cce079a33ba8babe7e7451c992b4db9bae5a443977e2cf396"
+    ],
+    "models/order": [
+      "sha256:2667bc9340d5940754414b034ad3e32d7bb81828b1375984e671c79394c2b128"
+    ],
+    "models/refund": [
+      "sha256:4ac4283a8ac93f2d95db25f9f4a8ab63207a8bf611b23d117854439fcc45aa65"
+    ]
+  },
+  "rawOutputs": {
+    "functions/discount": [
+      "sha256:4b211f012388e1f5067245e07035a2fd8edeb9f8e049dac051e6656bef813bce"
+    ],
+    "functions/loyalty": [
+      "sha256:4897c0de08de81819986e22304ac18dd19db9c135fbdde1955652975a3a21d50"
+    ],
+    "functions/order-total": [
+      "sha256:6e71926d171e321374126bd4ac40c9c07e90d52525576075d807b00f31f67bc5"
+    ],
+    "functions/receipt": [
+      "sha256:322e7b5794d7d34aee76d90fa276cda216f682df93a8b4805133b0c5a42bccd9"
+    ],
+    "functions/refund-email": [
+      "sha256:3b8259821ef8a3a59a7ca6b991cf67c76b2e2dfd7f5c0cb03de95047080603ba"
+    ],
+    "functions/refund-policy": [
+      "sha256:dffde6a936b93d8e5beeda0be888cb5752528a8ba3f05acb80be2a26fc316f86"
+    ],
+    "functions/shipping": [
+      "sha256:4449fae2aacfcd4376af34a60b5822a0f71e70496c754f0e45427b3a8992de88"
+    ],
+    "models/customer": [
+      "sha256:b98512b724ea4f5b59c50eea6023d356f10befafe710be180d2bb1c940d79f6c"
+    ],
+    "models/order": [
+      "sha256:3930afd84ea507e8a5c69b632467229939032816e0af931ac5ffc500ca17ccc3"
+    ],
+    "models/refund": [
+      "sha256:2a4d4fcbf92f7e4d7b57133cc06549fa6d74a66eb2c2fee2eb2dc5442a45ab3f"
+    ]
+  },
+  "reports": [
+    {
+      "diagnostics": [],
+      "inference_requests": 10,
+      "modules": [
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:eaf6ee3e5673515cce079a33ba8babe7e7451c992b4db9bae5a443977e2cf396",
+          "inference_ms": 8395,
+          "input_hash": "sha256:d2ecb07ec5b942f5d2cfae3754784a03e76e0bbf4f4d2d727881ed6a6f9f0855",
+          "interface_hash": "sha256:304ef852346fe00e822ad839af3f8e5e1c48b8d4422b886497e67df734757ec3",
+          "module": "models/customer",
+          "output_tokens": 36,
+          "prompt_tokens": 592,
+          "raw_hash": "sha256:b98512b724ea4f5b59c50eea6023d356f10befafe710be180d2bb1c940d79f6c",
+          "retries": 0,
+          "validation_ms": 948
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:623586edbab6c213861424b731fd03622c466e8771f86ebe04c5052ddff6f622",
+          "inference_ms": 9891,
+          "input_hash": "sha256:7c82b604eb4adeef7ba96777869b2a32541aa9bf42d74ef4abef7b2c39081aa5",
+          "interface_hash": "sha256:659362cca50615291074ed5422d4cf9e722aa3d57f52af3fc7990359272f8107",
+          "module": "functions/loyalty",
+          "output_tokens": 52,
+          "prompt_tokens": 605,
+          "raw_hash": "sha256:4897c0de08de81819986e22304ac18dd19db9c135fbdde1955652975a3a21d50",
+          "retries": 0,
+          "validation_ms": 814
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:2667bc9340d5940754414b034ad3e32d7bb81828b1375984e671c79394c2b128",
+          "inference_ms": 8928,
+          "input_hash": "sha256:9e28b6d40815fa9ca04326c6c694932df7f9cc186dd7cd387815346c811c8626",
+          "interface_hash": "sha256:ae93d1f71b0d5433210cfc2da949e3e006fe8dd1d0e4eb7474fd0d17e06964f4",
+          "module": "models/order",
+          "output_tokens": 42,
+          "prompt_tokens": 592,
+          "raw_hash": "sha256:3930afd84ea507e8a5c69b632467229939032816e0af931ac5ffc500ca17ccc3",
+          "retries": 0,
+          "validation_ms": 966
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:40c5d1a64c291bb93de350a807c3a96707b0a5297d1a54d9d27b162ce4a84e52",
+          "inference_ms": 15256,
+          "input_hash": "sha256:90aae9d9b86020aae83aa51313d861b99d210e849f64be78a9d2d8529536c258",
+          "interface_hash": "sha256:63d6f58e573cf3cb2ad010506c038ba0f0d3b2b6f43255d22a671c351effad77",
+          "module": "functions/discount",
+          "output_tokens": 101,
+          "prompt_tokens": 696,
+          "raw_hash": "sha256:4b211f012388e1f5067245e07035a2fd8edeb9f8e049dac051e6656bef813bce",
+          "retries": 0,
+          "validation_ms": 818
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:bc46657f581900983920b7c8f96b33b010d90da642822e9baa2d1e564754a55f",
+          "inference_ms": 15897,
+          "input_hash": "sha256:707034de07d7626b785aaf9cbecd01e49576333910a1119d44119147b21d3397",
+          "interface_hash": "sha256:9ae8feee9b62840e9d91ab59b9c0d7a140f54819da01b90351324547c31a43dc",
+          "module": "functions/shipping",
+          "output_tokens": 111,
+          "prompt_tokens": 643,
+          "raw_hash": "sha256:4449fae2aacfcd4376af34a60b5822a0f71e70496c754f0e45427b3a8992de88",
+          "retries": 0,
+          "validation_ms": 842
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:344fbfce0325c400e4e0632c79ffcfa8d3267cd5f4ca0513d16b6b003e09ddad",
+          "inference_ms": 16771,
+          "input_hash": "sha256:18282c42d21a28c775afdb35fd327f5d4d0fd3e1c1c8cca4a596cf36e07eaf88",
+          "interface_hash": "sha256:80d5ee117482548023545b421b6c56fea4242531d389043c2788ec1b8b4e7857",
+          "module": "functions/order-total",
+          "output_tokens": 114,
+          "prompt_tokens": 722,
+          "raw_hash": "sha256:6e71926d171e321374126bd4ac40c9c07e90d52525576075d807b00f31f67bc5",
+          "retries": 0,
+          "validation_ms": 835
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:a9414780bc98e09d43b0174dcae56bbf1bd26bbc0d3d4ce318189751fe979863",
+          "inference_ms": 15931,
+          "input_hash": "sha256:22b0fdacc93ef2fa043af2c1930cc209065ff3f408dd485ebc1777273a52456c",
+          "interface_hash": "sha256:326cc0f2c37a4773bc9927ba645fa2b54921e0b93f520b4ce0327cfe4aa3b233",
+          "module": "functions/receipt",
+          "output_tokens": 105,
+          "prompt_tokens": 716,
+          "raw_hash": "sha256:322e7b5794d7d34aee76d90fa276cda216f682df93a8b4805133b0c5a42bccd9",
+          "retries": 0,
+          "validation_ms": 838
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:4ac4283a8ac93f2d95db25f9f4a8ab63207a8bf611b23d117854439fcc45aa65",
+          "inference_ms": 11075,
+          "input_hash": "sha256:6d5a7246a63055435e245390fa1d3afd2ebc357ba13f530a0709bf7d7f1a8f13",
+          "interface_hash": "sha256:6d2e7424e789d0329c75321da5b99bea200f59654cdfe380ce9f23e811007a9a",
+          "module": "models/refund",
+          "output_tokens": 62,
+          "prompt_tokens": 626,
+          "raw_hash": "sha256:2a4d4fcbf92f7e4d7b57133cc06549fa6d74a66eb2c2fee2eb2dc5442a45ab3f",
+          "retries": 0,
+          "validation_ms": 965
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:bcc86baa4b936f42e134aeacd15b586249438d991a26ccd33bad8e7c48e3aedd",
+          "inference_ms": 19427,
+          "input_hash": "sha256:34271f3d63bf28c2b605f09507bc79392238621dee5ca8fd5a9264f27b48c901",
+          "interface_hash": "sha256:23c864983acfbff9499f38395dbd0494e631f647ef40df64133eac7539d708fc",
+          "module": "functions/refund-email",
+          "output_tokens": 146,
+          "prompt_tokens": 678,
+          "raw_hash": "sha256:3b8259821ef8a3a59a7ca6b991cf67c76b2e2dfd7f5c0cb03de95047080603ba",
+          "retries": 0,
+          "validation_ms": 822
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:2d54648bd2bd73076d34738dbf400587574b93c36375bb4a0f707d93a837982c",
+          "inference_ms": 17364,
+          "input_hash": "sha256:7c8a4a51580e74bf133df4426adc805041cc7cb67cf13d8f3d0ac8e70c497b99",
+          "interface_hash": "sha256:6b46283dc9c11331638c97d003e7541d7871efd7b80b491b4134e651c4035425",
+          "module": "functions/refund-policy",
+          "output_tokens": 124,
+          "prompt_tokens": 675,
+          "raw_hash": "sha256:dffde6a936b93d8e5beeda0be888cb5752528a8ba3f05acb80be2a26fc316f86",
+          "retries": 0,
+          "validation_ms": 816
+        }
+      ],
+      "project_validation_ms": 567,
+      "published": false,
+      "success": true,
+      "total_ms": 150367,
+      "tree": {
+        "functions/discount.ts": "sha256:75187c2c5b1f6802e0874370be9a4f7e9003acac3222f0fa32ed48c521b3894d",
+        "functions/loyalty.ts": "sha256:4d9c9d2e44d48f2d403b682cf55e9b4f42ec9c32f38b54c32744475c40328651",
+        "functions/orderTotal.ts": "sha256:4c499c2d08926c043be0ab6188e2524427ea041d9bb504ac7606853f63a8d242",
+        "functions/receipt.ts": "sha256:ce16b446a3230eb958df971b59bcd37f377d9caf62a00bf6f3ae4c7d5ce42895",
+        "functions/refundEmail.ts": "sha256:9633946445c6ae624033437d0958ad0d89d2acfa5081611a498ceb06e0de3360",
+        "functions/refundPolicy.ts": "sha256:c8740d0ad6acbc2264521436f8bad1958a51e5c21d8021b089101fe4018f2489",
+        "functions/shipping.ts": "sha256:bacb1ca2c90bd53c00e78a7614d6f8f8ec4d4efbec86ea2d65962d815fd244a0",
+        "models/customer.ts": "sha256:1fae578fb10092c1b1d221fa05e031400198bec28efcbe8beb78ae9a23f69ce9",
+        "models/order.ts": "sha256:e814ca3c78c9dac8ce427e54f09345e9b8786b5bd9fac2f0afcbd2eb7adc0ed7",
+        "models/refund.ts": "sha256:16511e37c4219644b936feb622b1b2e75cebd04775b416e185593616b36e9451"
+      },
+      "tree_hash": "sha256:a0da91007606a6d5405a8cfed532abfa60a85d28e0038c6af0759c3f3ba4a611"
+    },
+    {
+      "diagnostics": [],
+      "inference_requests": 10,
+      "modules": [
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:eaf6ee3e5673515cce079a33ba8babe7e7451c992b4db9bae5a443977e2cf396",
+          "inference_ms": 8380,
+          "input_hash": "sha256:d2ecb07ec5b942f5d2cfae3754784a03e76e0bbf4f4d2d727881ed6a6f9f0855",
+          "interface_hash": "sha256:304ef852346fe00e822ad839af3f8e5e1c48b8d4422b886497e67df734757ec3",
+          "module": "models/customer",
+          "output_tokens": 36,
+          "prompt_tokens": 592,
+          "raw_hash": "sha256:b98512b724ea4f5b59c50eea6023d356f10befafe710be180d2bb1c940d79f6c",
+          "retries": 0,
+          "validation_ms": 948
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:623586edbab6c213861424b731fd03622c466e8771f86ebe04c5052ddff6f622",
+          "inference_ms": 9889,
+          "input_hash": "sha256:7c82b604eb4adeef7ba96777869b2a32541aa9bf42d74ef4abef7b2c39081aa5",
+          "interface_hash": "sha256:659362cca50615291074ed5422d4cf9e722aa3d57f52af3fc7990359272f8107",
+          "module": "functions/loyalty",
+          "output_tokens": 52,
+          "prompt_tokens": 605,
+          "raw_hash": "sha256:4897c0de08de81819986e22304ac18dd19db9c135fbdde1955652975a3a21d50",
+          "retries": 0,
+          "validation_ms": 818
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:2667bc9340d5940754414b034ad3e32d7bb81828b1375984e671c79394c2b128",
+          "inference_ms": 8937,
+          "input_hash": "sha256:9e28b6d40815fa9ca04326c6c694932df7f9cc186dd7cd387815346c811c8626",
+          "interface_hash": "sha256:ae93d1f71b0d5433210cfc2da949e3e006fe8dd1d0e4eb7474fd0d17e06964f4",
+          "module": "models/order",
+          "output_tokens": 42,
+          "prompt_tokens": 592,
+          "raw_hash": "sha256:3930afd84ea507e8a5c69b632467229939032816e0af931ac5ffc500ca17ccc3",
+          "retries": 0,
+          "validation_ms": 972
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:40c5d1a64c291bb93de350a807c3a96707b0a5297d1a54d9d27b162ce4a84e52",
+          "inference_ms": 15260,
+          "input_hash": "sha256:90aae9d9b86020aae83aa51313d861b99d210e849f64be78a9d2d8529536c258",
+          "interface_hash": "sha256:63d6f58e573cf3cb2ad010506c038ba0f0d3b2b6f43255d22a671c351effad77",
+          "module": "functions/discount",
+          "output_tokens": 101,
+          "prompt_tokens": 696,
+          "raw_hash": "sha256:4b211f012388e1f5067245e07035a2fd8edeb9f8e049dac051e6656bef813bce",
+          "retries": 0,
+          "validation_ms": 816
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:bc46657f581900983920b7c8f96b33b010d90da642822e9baa2d1e564754a55f",
+          "inference_ms": 15899,
+          "input_hash": "sha256:707034de07d7626b785aaf9cbecd01e49576333910a1119d44119147b21d3397",
+          "interface_hash": "sha256:9ae8feee9b62840e9d91ab59b9c0d7a140f54819da01b90351324547c31a43dc",
+          "module": "functions/shipping",
+          "output_tokens": 111,
+          "prompt_tokens": 643,
+          "raw_hash": "sha256:4449fae2aacfcd4376af34a60b5822a0f71e70496c754f0e45427b3a8992de88",
+          "retries": 0,
+          "validation_ms": 818
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:344fbfce0325c400e4e0632c79ffcfa8d3267cd5f4ca0513d16b6b003e09ddad",
+          "inference_ms": 16741,
+          "input_hash": "sha256:18282c42d21a28c775afdb35fd327f5d4d0fd3e1c1c8cca4a596cf36e07eaf88",
+          "interface_hash": "sha256:80d5ee117482548023545b421b6c56fea4242531d389043c2788ec1b8b4e7857",
+          "module": "functions/order-total",
+          "output_tokens": 114,
+          "prompt_tokens": 722,
+          "raw_hash": "sha256:6e71926d171e321374126bd4ac40c9c07e90d52525576075d807b00f31f67bc5",
+          "retries": 0,
+          "validation_ms": 865
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:a9414780bc98e09d43b0174dcae56bbf1bd26bbc0d3d4ce318189751fe979863",
+          "inference_ms": 15883,
+          "input_hash": "sha256:22b0fdacc93ef2fa043af2c1930cc209065ff3f408dd485ebc1777273a52456c",
+          "interface_hash": "sha256:326cc0f2c37a4773bc9927ba645fa2b54921e0b93f520b4ce0327cfe4aa3b233",
+          "module": "functions/receipt",
+          "output_tokens": 105,
+          "prompt_tokens": 716,
+          "raw_hash": "sha256:322e7b5794d7d34aee76d90fa276cda216f682df93a8b4805133b0c5a42bccd9",
+          "retries": 0,
+          "validation_ms": 863
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:4ac4283a8ac93f2d95db25f9f4a8ab63207a8bf611b23d117854439fcc45aa65",
+          "inference_ms": 11051,
+          "input_hash": "sha256:6d5a7246a63055435e245390fa1d3afd2ebc357ba13f530a0709bf7d7f1a8f13",
+          "interface_hash": "sha256:6d2e7424e789d0329c75321da5b99bea200f59654cdfe380ce9f23e811007a9a",
+          "module": "models/refund",
+          "output_tokens": 62,
+          "prompt_tokens": 626,
+          "raw_hash": "sha256:2a4d4fcbf92f7e4d7b57133cc06549fa6d74a66eb2c2fee2eb2dc5442a45ab3f",
+          "retries": 0,
+          "validation_ms": 959
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:bcc86baa4b936f42e134aeacd15b586249438d991a26ccd33bad8e7c48e3aedd",
+          "inference_ms": 19390,
+          "input_hash": "sha256:34271f3d63bf28c2b605f09507bc79392238621dee5ca8fd5a9264f27b48c901",
+          "interface_hash": "sha256:23c864983acfbff9499f38395dbd0494e631f647ef40df64133eac7539d708fc",
+          "module": "functions/refund-email",
+          "output_tokens": 146,
+          "prompt_tokens": 678,
+          "raw_hash": "sha256:3b8259821ef8a3a59a7ca6b991cf67c76b2e2dfd7f5c0cb03de95047080603ba",
+          "retries": 0,
+          "validation_ms": 858
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:2d54648bd2bd73076d34738dbf400587574b93c36375bb4a0f707d93a837982c",
+          "inference_ms": 17394,
+          "input_hash": "sha256:7c8a4a51580e74bf133df4426adc805041cc7cb67cf13d8f3d0ac8e70c497b99",
+          "interface_hash": "sha256:6b46283dc9c11331638c97d003e7541d7871efd7b80b491b4134e651c4035425",
+          "module": "functions/refund-policy",
+          "output_tokens": 124,
+          "prompt_tokens": 675,
+          "raw_hash": "sha256:dffde6a936b93d8e5beeda0be888cb5752528a8ba3f05acb80be2a26fc316f86",
+          "retries": 0,
+          "validation_ms": 863
+        }
+      ],
+      "project_validation_ms": 565,
+      "published": false,
+      "success": true,
+      "total_ms": 150541,
+      "tree": {
+        "functions/discount.ts": "sha256:75187c2c5b1f6802e0874370be9a4f7e9003acac3222f0fa32ed48c521b3894d",
+        "functions/loyalty.ts": "sha256:4d9c9d2e44d48f2d403b682cf55e9b4f42ec9c32f38b54c32744475c40328651",
+        "functions/orderTotal.ts": "sha256:4c499c2d08926c043be0ab6188e2524427ea041d9bb504ac7606853f63a8d242",
+        "functions/receipt.ts": "sha256:ce16b446a3230eb958df971b59bcd37f377d9caf62a00bf6f3ae4c7d5ce42895",
+        "functions/refundEmail.ts": "sha256:9633946445c6ae624033437d0958ad0d89d2acfa5081611a498ceb06e0de3360",
+        "functions/refundPolicy.ts": "sha256:c8740d0ad6acbc2264521436f8bad1958a51e5c21d8021b089101fe4018f2489",
+        "functions/shipping.ts": "sha256:bacb1ca2c90bd53c00e78a7614d6f8f8ec4d4efbec86ea2d65962d815fd244a0",
+        "models/customer.ts": "sha256:1fae578fb10092c1b1d221fa05e031400198bec28efcbe8beb78ae9a23f69ce9",
+        "models/order.ts": "sha256:e814ca3c78c9dac8ce427e54f09345e9b8786b5bd9fac2f0afcbd2eb7adc0ed7",
+        "models/refund.ts": "sha256:16511e37c4219644b936feb622b1b2e75cebd04775b416e185593616b36e9451"
+      },
+      "tree_hash": "sha256:a0da91007606a6d5405a8cfed532abfa60a85d28e0038c6af0759c3f3ba4a611"
+    },
+    {
+      "diagnostics": [],
+      "inference_requests": 10,
+      "modules": [
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:eaf6ee3e5673515cce079a33ba8babe7e7451c992b4db9bae5a443977e2cf396",
+          "inference_ms": 8388,
+          "input_hash": "sha256:d2ecb07ec5b942f5d2cfae3754784a03e76e0bbf4f4d2d727881ed6a6f9f0855",
+          "interface_hash": "sha256:304ef852346fe00e822ad839af3f8e5e1c48b8d4422b886497e67df734757ec3",
+          "module": "models/customer",
+          "output_tokens": 36,
+          "prompt_tokens": 592,
+          "raw_hash": "sha256:b98512b724ea4f5b59c50eea6023d356f10befafe710be180d2bb1c940d79f6c",
+          "retries": 0,
+          "validation_ms": 985
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:623586edbab6c213861424b731fd03622c466e8771f86ebe04c5052ddff6f622",
+          "inference_ms": 9906,
+          "input_hash": "sha256:7c82b604eb4adeef7ba96777869b2a32541aa9bf42d74ef4abef7b2c39081aa5",
+          "interface_hash": "sha256:659362cca50615291074ed5422d4cf9e722aa3d57f52af3fc7990359272f8107",
+          "module": "functions/loyalty",
+          "output_tokens": 52,
+          "prompt_tokens": 605,
+          "raw_hash": "sha256:4897c0de08de81819986e22304ac18dd19db9c135fbdde1955652975a3a21d50",
+          "retries": 0,
+          "validation_ms": 820
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:2667bc9340d5940754414b034ad3e32d7bb81828b1375984e671c79394c2b128",
+          "inference_ms": 8940,
+          "input_hash": "sha256:9e28b6d40815fa9ca04326c6c694932df7f9cc186dd7cd387815346c811c8626",
+          "interface_hash": "sha256:ae93d1f71b0d5433210cfc2da949e3e006fe8dd1d0e4eb7474fd0d17e06964f4",
+          "module": "models/order",
+          "output_tokens": 42,
+          "prompt_tokens": 592,
+          "raw_hash": "sha256:3930afd84ea507e8a5c69b632467229939032816e0af931ac5ffc500ca17ccc3",
+          "retries": 0,
+          "validation_ms": 952
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:40c5d1a64c291bb93de350a807c3a96707b0a5297d1a54d9d27b162ce4a84e52",
+          "inference_ms": 15262,
+          "input_hash": "sha256:90aae9d9b86020aae83aa51313d861b99d210e849f64be78a9d2d8529536c258",
+          "interface_hash": "sha256:63d6f58e573cf3cb2ad010506c038ba0f0d3b2b6f43255d22a671c351effad77",
+          "module": "functions/discount",
+          "output_tokens": 101,
+          "prompt_tokens": 696,
+          "raw_hash": "sha256:4b211f012388e1f5067245e07035a2fd8edeb9f8e049dac051e6656bef813bce",
+          "retries": 0,
+          "validation_ms": 822
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:bc46657f581900983920b7c8f96b33b010d90da642822e9baa2d1e564754a55f",
+          "inference_ms": 15949,
+          "input_hash": "sha256:707034de07d7626b785aaf9cbecd01e49576333910a1119d44119147b21d3397",
+          "interface_hash": "sha256:9ae8feee9b62840e9d91ab59b9c0d7a140f54819da01b90351324547c31a43dc",
+          "module": "functions/shipping",
+          "output_tokens": 111,
+          "prompt_tokens": 643,
+          "raw_hash": "sha256:4449fae2aacfcd4376af34a60b5822a0f71e70496c754f0e45427b3a8992de88",
+          "retries": 0,
+          "validation_ms": 843
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:344fbfce0325c400e4e0632c79ffcfa8d3267cd5f4ca0513d16b6b003e09ddad",
+          "inference_ms": 16708,
+          "input_hash": "sha256:18282c42d21a28c775afdb35fd327f5d4d0fd3e1c1c8cca4a596cf36e07eaf88",
+          "interface_hash": "sha256:80d5ee117482548023545b421b6c56fea4242531d389043c2788ec1b8b4e7857",
+          "module": "functions/order-total",
+          "output_tokens": 114,
+          "prompt_tokens": 722,
+          "raw_hash": "sha256:6e71926d171e321374126bd4ac40c9c07e90d52525576075d807b00f31f67bc5",
+          "retries": 0,
+          "validation_ms": 845
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:a9414780bc98e09d43b0174dcae56bbf1bd26bbc0d3d4ce318189751fe979863",
+          "inference_ms": 15911,
+          "input_hash": "sha256:22b0fdacc93ef2fa043af2c1930cc209065ff3f408dd485ebc1777273a52456c",
+          "interface_hash": "sha256:326cc0f2c37a4773bc9927ba645fa2b54921e0b93f520b4ce0327cfe4aa3b233",
+          "module": "functions/receipt",
+          "output_tokens": 105,
+          "prompt_tokens": 716,
+          "raw_hash": "sha256:322e7b5794d7d34aee76d90fa276cda216f682df93a8b4805133b0c5a42bccd9",
+          "retries": 0,
+          "validation_ms": 808
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:4ac4283a8ac93f2d95db25f9f4a8ab63207a8bf611b23d117854439fcc45aa65",
+          "inference_ms": 11070,
+          "input_hash": "sha256:6d5a7246a63055435e245390fa1d3afd2ebc357ba13f530a0709bf7d7f1a8f13",
+          "interface_hash": "sha256:6d2e7424e789d0329c75321da5b99bea200f59654cdfe380ce9f23e811007a9a",
+          "module": "models/refund",
+          "output_tokens": 62,
+          "prompt_tokens": 626,
+          "raw_hash": "sha256:2a4d4fcbf92f7e4d7b57133cc06549fa6d74a66eb2c2fee2eb2dc5442a45ab3f",
+          "retries": 0,
+          "validation_ms": 957
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:bcc86baa4b936f42e134aeacd15b586249438d991a26ccd33bad8e7c48e3aedd",
+          "inference_ms": 19435,
+          "input_hash": "sha256:34271f3d63bf28c2b605f09507bc79392238621dee5ca8fd5a9264f27b48c901",
+          "interface_hash": "sha256:23c864983acfbff9499f38395dbd0494e631f647ef40df64133eac7539d708fc",
+          "module": "functions/refund-email",
+          "output_tokens": 146,
+          "prompt_tokens": 678,
+          "raw_hash": "sha256:3b8259821ef8a3a59a7ca6b991cf67c76b2e2dfd7f5c0cb03de95047080603ba",
+          "retries": 0,
+          "validation_ms": 817
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:2d54648bd2bd73076d34738dbf400587574b93c36375bb4a0f707d93a837982c",
+          "inference_ms": 17388,
+          "input_hash": "sha256:7c8a4a51580e74bf133df4426adc805041cc7cb67cf13d8f3d0ac8e70c497b99",
+          "interface_hash": "sha256:6b46283dc9c11331638c97d003e7541d7871efd7b80b491b4134e651c4035425",
+          "module": "functions/refund-policy",
+          "output_tokens": 124,
+          "prompt_tokens": 675,
+          "raw_hash": "sha256:dffde6a936b93d8e5beeda0be888cb5752528a8ba3f05acb80be2a26fc316f86",
+          "retries": 0,
+          "validation_ms": 824
+        }
+      ],
+      "project_validation_ms": 564,
+      "published": false,
+      "success": true,
+      "total_ms": 150382,
+      "tree": {
+        "functions/discount.ts": "sha256:75187c2c5b1f6802e0874370be9a4f7e9003acac3222f0fa32ed48c521b3894d",
+        "functions/loyalty.ts": "sha256:4d9c9d2e44d48f2d403b682cf55e9b4f42ec9c32f38b54c32744475c40328651",
+        "functions/orderTotal.ts": "sha256:4c499c2d08926c043be0ab6188e2524427ea041d9bb504ac7606853f63a8d242",
+        "functions/receipt.ts": "sha256:ce16b446a3230eb958df971b59bcd37f377d9caf62a00bf6f3ae4c7d5ce42895",
+        "functions/refundEmail.ts": "sha256:9633946445c6ae624033437d0958ad0d89d2acfa5081611a498ceb06e0de3360",
+        "functions/refundPolicy.ts": "sha256:c8740d0ad6acbc2264521436f8bad1958a51e5c21d8021b089101fe4018f2489",
+        "functions/shipping.ts": "sha256:bacb1ca2c90bd53c00e78a7614d6f8f8ec4d4efbec86ea2d65962d815fd244a0",
+        "models/customer.ts": "sha256:1fae578fb10092c1b1d221fa05e031400198bec28efcbe8beb78ae9a23f69ce9",
+        "models/order.ts": "sha256:e814ca3c78c9dac8ce427e54f09345e9b8786b5bd9fac2f0afcbd2eb7adc0ed7",
+        "models/refund.ts": "sha256:16511e37c4219644b936feb622b1b2e75cebd04775b416e185593616b36e9451"
+      },
+      "tree_hash": "sha256:a0da91007606a6d5405a8cfed532abfa60a85d28e0038c6af0759c3f3ba4a611"
+    },
+    {
+      "diagnostics": [],
+      "inference_requests": 10,
+      "modules": [
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:eaf6ee3e5673515cce079a33ba8babe7e7451c992b4db9bae5a443977e2cf396",
+          "inference_ms": 8390,
+          "input_hash": "sha256:d2ecb07ec5b942f5d2cfae3754784a03e76e0bbf4f4d2d727881ed6a6f9f0855",
+          "interface_hash": "sha256:304ef852346fe00e822ad839af3f8e5e1c48b8d4422b886497e67df734757ec3",
+          "module": "models/customer",
+          "output_tokens": 36,
+          "prompt_tokens": 592,
+          "raw_hash": "sha256:b98512b724ea4f5b59c50eea6023d356f10befafe710be180d2bb1c940d79f6c",
+          "retries": 0,
+          "validation_ms": 964
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:623586edbab6c213861424b731fd03622c466e8771f86ebe04c5052ddff6f622",
+          "inference_ms": 9890,
+          "input_hash": "sha256:7c82b604eb4adeef7ba96777869b2a32541aa9bf42d74ef4abef7b2c39081aa5",
+          "interface_hash": "sha256:659362cca50615291074ed5422d4cf9e722aa3d57f52af3fc7990359272f8107",
+          "module": "functions/loyalty",
+          "output_tokens": 52,
+          "prompt_tokens": 605,
+          "raw_hash": "sha256:4897c0de08de81819986e22304ac18dd19db9c135fbdde1955652975a3a21d50",
+          "retries": 0,
+          "validation_ms": 819
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:2667bc9340d5940754414b034ad3e32d7bb81828b1375984e671c79394c2b128",
+          "inference_ms": 8938,
+          "input_hash": "sha256:9e28b6d40815fa9ca04326c6c694932df7f9cc186dd7cd387815346c811c8626",
+          "interface_hash": "sha256:ae93d1f71b0d5433210cfc2da949e3e006fe8dd1d0e4eb7474fd0d17e06964f4",
+          "module": "models/order",
+          "output_tokens": 42,
+          "prompt_tokens": 592,
+          "raw_hash": "sha256:3930afd84ea507e8a5c69b632467229939032816e0af931ac5ffc500ca17ccc3",
+          "retries": 0,
+          "validation_ms": 971
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:40c5d1a64c291bb93de350a807c3a96707b0a5297d1a54d9d27b162ce4a84e52",
+          "inference_ms": 15239,
+          "input_hash": "sha256:90aae9d9b86020aae83aa51313d861b99d210e849f64be78a9d2d8529536c258",
+          "interface_hash": "sha256:63d6f58e573cf3cb2ad010506c038ba0f0d3b2b6f43255d22a671c351effad77",
+          "module": "functions/discount",
+          "output_tokens": 101,
+          "prompt_tokens": 696,
+          "raw_hash": "sha256:4b211f012388e1f5067245e07035a2fd8edeb9f8e049dac051e6656bef813bce",
+          "retries": 0,
+          "validation_ms": 829
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:bc46657f581900983920b7c8f96b33b010d90da642822e9baa2d1e564754a55f",
+          "inference_ms": 15916,
+          "input_hash": "sha256:707034de07d7626b785aaf9cbecd01e49576333910a1119d44119147b21d3397",
+          "interface_hash": "sha256:9ae8feee9b62840e9d91ab59b9c0d7a140f54819da01b90351324547c31a43dc",
+          "module": "functions/shipping",
+          "output_tokens": 111,
+          "prompt_tokens": 643,
+          "raw_hash": "sha256:4449fae2aacfcd4376af34a60b5822a0f71e70496c754f0e45427b3a8992de88",
+          "retries": 0,
+          "validation_ms": 861
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:344fbfce0325c400e4e0632c79ffcfa8d3267cd5f4ca0513d16b6b003e09ddad",
+          "inference_ms": 16781,
+          "input_hash": "sha256:18282c42d21a28c775afdb35fd327f5d4d0fd3e1c1c8cca4a596cf36e07eaf88",
+          "interface_hash": "sha256:80d5ee117482548023545b421b6c56fea4242531d389043c2788ec1b8b4e7857",
+          "module": "functions/order-total",
+          "output_tokens": 114,
+          "prompt_tokens": 722,
+          "raw_hash": "sha256:6e71926d171e321374126bd4ac40c9c07e90d52525576075d807b00f31f67bc5",
+          "retries": 0,
+          "validation_ms": 826
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:a9414780bc98e09d43b0174dcae56bbf1bd26bbc0d3d4ce318189751fe979863",
+          "inference_ms": 15901,
+          "input_hash": "sha256:22b0fdacc93ef2fa043af2c1930cc209065ff3f408dd485ebc1777273a52456c",
+          "interface_hash": "sha256:326cc0f2c37a4773bc9927ba645fa2b54921e0b93f520b4ce0327cfe4aa3b233",
+          "module": "functions/receipt",
+          "output_tokens": 105,
+          "prompt_tokens": 716,
+          "raw_hash": "sha256:322e7b5794d7d34aee76d90fa276cda216f682df93a8b4805133b0c5a42bccd9",
+          "retries": 0,
+          "validation_ms": 861
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:4ac4283a8ac93f2d95db25f9f4a8ab63207a8bf611b23d117854439fcc45aa65",
+          "inference_ms": 11045,
+          "input_hash": "sha256:6d5a7246a63055435e245390fa1d3afd2ebc357ba13f530a0709bf7d7f1a8f13",
+          "interface_hash": "sha256:6d2e7424e789d0329c75321da5b99bea200f59654cdfe380ce9f23e811007a9a",
+          "module": "models/refund",
+          "output_tokens": 62,
+          "prompt_tokens": 626,
+          "raw_hash": "sha256:2a4d4fcbf92f7e4d7b57133cc06549fa6d74a66eb2c2fee2eb2dc5442a45ab3f",
+          "retries": 0,
+          "validation_ms": 939
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:bcc86baa4b936f42e134aeacd15b586249438d991a26ccd33bad8e7c48e3aedd",
+          "inference_ms": 19401,
+          "input_hash": "sha256:34271f3d63bf28c2b605f09507bc79392238621dee5ca8fd5a9264f27b48c901",
+          "interface_hash": "sha256:23c864983acfbff9499f38395dbd0494e631f647ef40df64133eac7539d708fc",
+          "module": "functions/refund-email",
+          "output_tokens": 146,
+          "prompt_tokens": 678,
+          "raw_hash": "sha256:3b8259821ef8a3a59a7ca6b991cf67c76b2e2dfd7f5c0cb03de95047080603ba",
+          "retries": 0,
+          "validation_ms": 852
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:2d54648bd2bd73076d34738dbf400587574b93c36375bb4a0f707d93a837982c",
+          "inference_ms": 17386,
+          "input_hash": "sha256:7c8a4a51580e74bf133df4426adc805041cc7cb67cf13d8f3d0ac8e70c497b99",
+          "interface_hash": "sha256:6b46283dc9c11331638c97d003e7541d7871efd7b80b491b4134e651c4035425",
+          "module": "functions/refund-policy",
+          "output_tokens": 124,
+          "prompt_tokens": 675,
+          "raw_hash": "sha256:dffde6a936b93d8e5beeda0be888cb5752528a8ba3f05acb80be2a26fc316f86",
+          "retries": 0,
+          "validation_ms": 824
+        }
+      ],
+      "project_validation_ms": 597,
+      "published": false,
+      "success": true,
+      "total_ms": 150442,
+      "tree": {
+        "functions/discount.ts": "sha256:75187c2c5b1f6802e0874370be9a4f7e9003acac3222f0fa32ed48c521b3894d",
+        "functions/loyalty.ts": "sha256:4d9c9d2e44d48f2d403b682cf55e9b4f42ec9c32f38b54c32744475c40328651",
+        "functions/orderTotal.ts": "sha256:4c499c2d08926c043be0ab6188e2524427ea041d9bb504ac7606853f63a8d242",
+        "functions/receipt.ts": "sha256:ce16b446a3230eb958df971b59bcd37f377d9caf62a00bf6f3ae4c7d5ce42895",
+        "functions/refundEmail.ts": "sha256:9633946445c6ae624033437d0958ad0d89d2acfa5081611a498ceb06e0de3360",
+        "functions/refundPolicy.ts": "sha256:c8740d0ad6acbc2264521436f8bad1958a51e5c21d8021b089101fe4018f2489",
+        "functions/shipping.ts": "sha256:bacb1ca2c90bd53c00e78a7614d6f8f8ec4d4efbec86ea2d65962d815fd244a0",
+        "models/customer.ts": "sha256:1fae578fb10092c1b1d221fa05e031400198bec28efcbe8beb78ae9a23f69ce9",
+        "models/order.ts": "sha256:e814ca3c78c9dac8ce427e54f09345e9b8786b5bd9fac2f0afcbd2eb7adc0ed7",
+        "models/refund.ts": "sha256:16511e37c4219644b936feb622b1b2e75cebd04775b416e185593616b36e9451"
+      },
+      "tree_hash": "sha256:a0da91007606a6d5405a8cfed532abfa60a85d28e0038c6af0759c3f3ba4a611"
+    },
+    {
+      "diagnostics": [],
+      "inference_requests": 10,
+      "modules": [
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:eaf6ee3e5673515cce079a33ba8babe7e7451c992b4db9bae5a443977e2cf396",
+          "inference_ms": 8397,
+          "input_hash": "sha256:d2ecb07ec5b942f5d2cfae3754784a03e76e0bbf4f4d2d727881ed6a6f9f0855",
+          "interface_hash": "sha256:304ef852346fe00e822ad839af3f8e5e1c48b8d4422b886497e67df734757ec3",
+          "module": "models/customer",
+          "output_tokens": 36,
+          "prompt_tokens": 592,
+          "raw_hash": "sha256:b98512b724ea4f5b59c50eea6023d356f10befafe710be180d2bb1c940d79f6c",
+          "retries": 0,
+          "validation_ms": 957
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:623586edbab6c213861424b731fd03622c466e8771f86ebe04c5052ddff6f622",
+          "inference_ms": 9900,
+          "input_hash": "sha256:7c82b604eb4adeef7ba96777869b2a32541aa9bf42d74ef4abef7b2c39081aa5",
+          "interface_hash": "sha256:659362cca50615291074ed5422d4cf9e722aa3d57f52af3fc7990359272f8107",
+          "module": "functions/loyalty",
+          "output_tokens": 52,
+          "prompt_tokens": 605,
+          "raw_hash": "sha256:4897c0de08de81819986e22304ac18dd19db9c135fbdde1955652975a3a21d50",
+          "retries": 0,
+          "validation_ms": 852
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:2667bc9340d5940754414b034ad3e32d7bb81828b1375984e671c79394c2b128",
+          "inference_ms": 8944,
+          "input_hash": "sha256:9e28b6d40815fa9ca04326c6c694932df7f9cc186dd7cd387815346c811c8626",
+          "interface_hash": "sha256:ae93d1f71b0d5433210cfc2da949e3e006fe8dd1d0e4eb7474fd0d17e06964f4",
+          "module": "models/order",
+          "output_tokens": 42,
+          "prompt_tokens": 592,
+          "raw_hash": "sha256:3930afd84ea507e8a5c69b632467229939032816e0af931ac5ffc500ca17ccc3",
+          "retries": 0,
+          "validation_ms": 948
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:40c5d1a64c291bb93de350a807c3a96707b0a5297d1a54d9d27b162ce4a84e52",
+          "inference_ms": 15265,
+          "input_hash": "sha256:90aae9d9b86020aae83aa51313d861b99d210e849f64be78a9d2d8529536c258",
+          "interface_hash": "sha256:63d6f58e573cf3cb2ad010506c038ba0f0d3b2b6f43255d22a671c351effad77",
+          "module": "functions/discount",
+          "output_tokens": 101,
+          "prompt_tokens": 696,
+          "raw_hash": "sha256:4b211f012388e1f5067245e07035a2fd8edeb9f8e049dac051e6656bef813bce",
+          "retries": 0,
+          "validation_ms": 832
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:bc46657f581900983920b7c8f96b33b010d90da642822e9baa2d1e564754a55f",
+          "inference_ms": 15887,
+          "input_hash": "sha256:707034de07d7626b785aaf9cbecd01e49576333910a1119d44119147b21d3397",
+          "interface_hash": "sha256:9ae8feee9b62840e9d91ab59b9c0d7a140f54819da01b90351324547c31a43dc",
+          "module": "functions/shipping",
+          "output_tokens": 111,
+          "prompt_tokens": 643,
+          "raw_hash": "sha256:4449fae2aacfcd4376af34a60b5822a0f71e70496c754f0e45427b3a8992de88",
+          "retries": 0,
+          "validation_ms": 823
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:344fbfce0325c400e4e0632c79ffcfa8d3267cd5f4ca0513d16b6b003e09ddad",
+          "inference_ms": 16732,
+          "input_hash": "sha256:18282c42d21a28c775afdb35fd327f5d4d0fd3e1c1c8cca4a596cf36e07eaf88",
+          "interface_hash": "sha256:80d5ee117482548023545b421b6c56fea4242531d389043c2788ec1b8b4e7857",
+          "module": "functions/order-total",
+          "output_tokens": 114,
+          "prompt_tokens": 722,
+          "raw_hash": "sha256:6e71926d171e321374126bd4ac40c9c07e90d52525576075d807b00f31f67bc5",
+          "retries": 0,
+          "validation_ms": 855
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:a9414780bc98e09d43b0174dcae56bbf1bd26bbc0d3d4ce318189751fe979863",
+          "inference_ms": 15913,
+          "input_hash": "sha256:22b0fdacc93ef2fa043af2c1930cc209065ff3f408dd485ebc1777273a52456c",
+          "interface_hash": "sha256:326cc0f2c37a4773bc9927ba645fa2b54921e0b93f520b4ce0327cfe4aa3b233",
+          "module": "functions/receipt",
+          "output_tokens": 105,
+          "prompt_tokens": 716,
+          "raw_hash": "sha256:322e7b5794d7d34aee76d90fa276cda216f682df93a8b4805133b0c5a42bccd9",
+          "retries": 0,
+          "validation_ms": 825
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:4ac4283a8ac93f2d95db25f9f4a8ab63207a8bf611b23d117854439fcc45aa65",
+          "inference_ms": 11076,
+          "input_hash": "sha256:6d5a7246a63055435e245390fa1d3afd2ebc357ba13f530a0709bf7d7f1a8f13",
+          "interface_hash": "sha256:6d2e7424e789d0329c75321da5b99bea200f59654cdfe380ce9f23e811007a9a",
+          "module": "models/refund",
+          "output_tokens": 62,
+          "prompt_tokens": 626,
+          "raw_hash": "sha256:2a4d4fcbf92f7e4d7b57133cc06549fa6d74a66eb2c2fee2eb2dc5442a45ab3f",
+          "retries": 0,
+          "validation_ms": 951
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:bcc86baa4b936f42e134aeacd15b586249438d991a26ccd33bad8e7c48e3aedd",
+          "inference_ms": 19445,
+          "input_hash": "sha256:34271f3d63bf28c2b605f09507bc79392238621dee5ca8fd5a9264f27b48c901",
+          "interface_hash": "sha256:23c864983acfbff9499f38395dbd0494e631f647ef40df64133eac7539d708fc",
+          "module": "functions/refund-email",
+          "output_tokens": 146,
+          "prompt_tokens": 678,
+          "raw_hash": "sha256:3b8259821ef8a3a59a7ca6b991cf67c76b2e2dfd7f5c0cb03de95047080603ba",
+          "retries": 0,
+          "validation_ms": 819
+        },
+        {
+          "action": "compiled",
+          "artifact_hash": "sha256:2d54648bd2bd73076d34738dbf400587574b93c36375bb4a0f707d93a837982c",
+          "inference_ms": 17376,
+          "input_hash": "sha256:7c8a4a51580e74bf133df4426adc805041cc7cb67cf13d8f3d0ac8e70c497b99",
+          "interface_hash": "sha256:6b46283dc9c11331638c97d003e7541d7871efd7b80b491b4134e651c4035425",
+          "module": "functions/refund-policy",
+          "output_tokens": 124,
+          "prompt_tokens": 675,
+          "raw_hash": "sha256:dffde6a936b93d8e5beeda0be888cb5752528a8ba3f05acb80be2a26fc316f86",
+          "retries": 0,
+          "validation_ms": 821
+        }
+      ],
+      "project_validation_ms": 556,
+      "published": false,
+      "success": true,
+      "total_ms": 150347,
+      "tree": {
+        "functions/discount.ts": "sha256:75187c2c5b1f6802e0874370be9a4f7e9003acac3222f0fa32ed48c521b3894d",
+        "functions/loyalty.ts": "sha256:4d9c9d2e44d48f2d403b682cf55e9b4f42ec9c32f38b54c32744475c40328651",
+        "functions/orderTotal.ts": "sha256:4c499c2d08926c043be0ab6188e2524427ea041d9bb504ac7606853f63a8d242",
+        "functions/receipt.ts": "sha256:ce16b446a3230eb958df971b59bcd37f377d9caf62a00bf6f3ae4c7d5ce42895",
+        "functions/refundEmail.ts": "sha256:9633946445c6ae624033437d0958ad0d89d2acfa5081611a498ceb06e0de3360",
+        "functions/refundPolicy.ts": "sha256:c8740d0ad6acbc2264521436f8bad1958a51e5c21d8021b089101fe4018f2489",
+        "functions/shipping.ts": "sha256:bacb1ca2c90bd53c00e78a7614d6f8f8ec4d4efbec86ea2d65962d815fd244a0",
+        "models/customer.ts": "sha256:1fae578fb10092c1b1d221fa05e031400198bec28efcbe8beb78ae9a23f69ce9",
+        "models/order.ts": "sha256:e814ca3c78c9dac8ce427e54f09345e9b8786b5bd9fac2f0afcbd2eb7adc0ed7",
+        "models/refund.ts": "sha256:16511e37c4219644b936feb622b1b2e75cebd04775b416e185593616b36e9451"
+      },
+      "tree_hash": "sha256:a0da91007606a6d5405a8cfed532abfa60a85d28e0038c6af0759c3f3ba4a611"
+    }
+  ],
+  "reproducible": true,
+  "runs": 5,
+  "trees": [
+    "sha256:a0da91007606a6d5405a8cfed532abfa60a85d28e0038c6af0759c3f3ba4a611"
+  ]
+}

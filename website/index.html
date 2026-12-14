@@ -3,115 +3,104 @@
 <head>
 <meta charset="utf-8">
 <title>LLMC</title>
-<meta name="claude:search" content="Site for LLMC, a compiler that builds code from English. An animation turns English rules into code sentence by sentence. Visitors see how the meaning of a rule fades over several pull requests, and compare reviewing one change as code and as English. Deep wine red and white, with large serif English set against small monospaced code.">
-<meta name="description" content="AI writes the code now, but we still review and maintain code. LLMC makes plain English the source, so you edit and review what the software means.">
+<meta name="claude:search" content="Site for LLMC, a local compiler that turns plain English into code and gives the same result every time. An animation changes one sentence in two towers of blocks: one is written again from scratch, in the other a single block is swapped. Also compares repeated builds and shows one change reviewed as code and as English. Sky blue and navy, with coral marking every change.">
+<meta name="description" content="Ask AI for one change and other things move too. LLMC builds software in layers from plain English, rebuilds only what your change reaches, and gives the same code every time.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2331091b'/%3E%3Cpath d='M3 4h10v2H3zM3 7.5h7v2H3z' fill='%23fff'/%3E%3Cpath d='M3 11h4v1.5H3z' fill='%2391d5ff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect y='11' width='16' height='5' fill='%2314245c'/%3E%3Crect x='1' y='5.5' width='7' height='5' fill='%233263ea'/%3E%3Crect x='8.5' y='5.5' width='7' height='5' fill='%23ff5533'/%3E%3Crect x='4' width='8' height='5' fill='%2386aaff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,350..700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500..800&amp;family=Funnel+Sans:wght@400..700&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <main id="main">
-<section class="deep hero">
+<section class="sky hero">
   <p class="brand">LLMC</p>
-  <h1>Edit the meaning. <br>Let the code follow.</h1>
-  <p class="lead">AI writes more and more of our code. We still read it, review it and fix it line by line. LLMC compiles plain English into code, so the thing you work on is what you meant.</p>
+  <div class="pitch">
+    <h1>Change one thing. <br>Keep everything else.</h1>
+    <p>Ask AI for a small change and other things can move too. LLMC builds software in layers from plain English, and rebuilds only what your change reaches.</p>
+  </div>
 
   <div class="stage" id="stage">
-    <div class="english" id="english"><h2></h2><p class="what"></p><ol></ol></div>
-    <div class="core" id="core">
-      <p data-at="read"><b>Compiler</b>hands over one definition</p>
-      <p class="llm" data-at="write"><b>LLM</b>writes the code</p>
-      <p data-at="check"><b>Compiler</b>checks that it fits</p>
+    <div class="edit">
+      <p class="say" id="say"></p>
+      <div class="controls"><div id="edits" role="group" aria-label="Change to make"></div><button type="button" id="play">Pause</button></div>
     </div>
-    <pre class="out" id="out"></pre>
+    <div class="side"><h2>Writing it again with AI</h2><div class="tower" id="again"></div><p class="verdict" id="again-says"></p></div>
+    <div class="side"><h2>Compiling it with LLMC</h2><div class="tower" id="llmc"></div><p class="verdict" id="llmc-says"></p></div>
   </div>
-  <div class="controls">
-    <div id="rules" role="group" aria-label="Definition to compile"></div>
-    <button type="button" id="play">Pause</button>
-    <p>Real definitions and the code they compiled to, shown one sentence at a time. Pause to match any sentence with its code.</p>
+  <p class="note">Real results from one model, qwen2.5-coder 14B. On the left it wrote all ten parts again from the edited English, with its usual settings. Differences in layout don’t count.</p>
+</section>
+
+<section class="plain">
+  <h2>We changed the refund limit. Shipping changed too.</h2>
+  <p class="intro">This is from the first change above. Nobody asked about shipping, and the new code looks perfectly reasonable in a review.</p>
+  <div class="drift">
+    <figure><figcaption>Shipping, before</figcaption><pre id="ship-a"></pre><p><b>$3</b> to ship something fragile in an $80 order</p></figure>
+    <figure class="hot"><figcaption>Shipping, after changing refunds</figcaption><pre id="ship-b"></pre><p><b>$0</b> for the same order</p></figure>
+  </div>
+  <p class="big">The definition says fragile items always add $3. With LLMC, the shipping code was never touched, so it still does.</p>
+</section>
+
+<section class="navy">
+  <h2>The same English gives the same code. Every time.</h2>
+  <p class="intro">We deleted everything and built the store again, five times. All ten files came out identical, down to the last character.</p>
+  <div class="builds">
+    <div><h3>LLMC</h3><div id="stable"></div></div>
+    <div><h3>The same model, prompted directly</h3><div id="loose"></div></div>
+  </div>
+  <p class="note">Each bar is one line of generated code. Coral lines differ from the first build. Builds were repeated on one computer with the same version of the model.</p>
+</section>
+
+<section class="plain">
+  <h2>That’s how you come to trust a compiler</h2>
+  <p class="intro">You don’t read what your compiler produces, and you can’t be sure it understood you. You trust it because it behaves the same way every time, and because your tests tell you when something is wrong. A compiler with an LLM inside can earn trust the same way.</p>
+  <div class="why">
+    <div><div class="pic one" aria-hidden="true"><i></i><i></i><i></i></div><h3>What you checked stays checked</h3><p>If a definition and the things it uses haven’t changed, its code is exactly the code you already tested. You only have to look at what moved.</p></div>
+    <div><div class="pic two" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><h3>Layers carry each other</h3><p>Change something at the bottom, and only what stands on it is built again. When we added a country to Customer, the four parts above it came out identical.</p></div>
+    <div><div class="pic three" aria-hidden="true"><i></i></div><h3>Nothing shifts under you</h3><p>The model runs on your own computer. Nobody can update it overnight, and your definitions don’t have to leave the building.</p></div>
   </div>
 </section>
 
-<section class="rose">
-  <h2>Every pull request, a little less meaning</h2>
-  <p class="intro">You explain a rule in a prompt. The prompt disappears, and the code stays. Then the code is edited, moved and cleaned up by people and models who never saw the explanation.</p>
+<section class="sky" id="review">
+  <h2>Now you can review the decision</h2>
+  <p class="intro">When the code is stable, the English becomes the thing worth reading. One business decision, loyal customers get store credit for late returns, as two pull requests.</p>
+  <div class="prs">
+    <article class="today">
+      <header><h3>In code</h3><p id="code-count"></p></header>
+      <div class="diff" id="code-diff" tabindex="0" aria-label="Code changes"></div>
+      <footer>One line holds the decision. The rest still has to be read.</footer>
+    </article>
+    <article class="meaning">
+      <header><h3>In English</h3><p id="word-count"></p></header>
+      <div class="diff" id="word-diff" tabindex="0" aria-label="Changes to the English"></div>
+      <footer>The real questions are in plain sight. Why two years? Should a $2,000 order get credit too?</footer>
+    </article>
+  </div>
+  <p class="note">Both are real and complete. LLMC compiled the English on the right into the code on the left.</p>
+</section>
+
+<section class="plain">
+  <h2>And the reason doesn’t get lost</h2>
+  <p class="intro">Prompts disappear and code stays, so every pull request keeps a little less of what you meant. A definition stays in the repository and keeps saying it.</p>
   <ol class="fade" id="fade">
     <li><p class="pr">The prompt</p><code>(not saved)</code><p class="sense"><span>Over $500,</span> <span>a manager decides,</span> <span>because of the fraud in March.</span></p></li>
     <li><p class="pr">Add refund approval</p><code>if (refund.amount &gt; 500) askManager(refund)</code><p class="sense"><span>Over $500,</span> <span>a manager decides,</span> <span class="gone">because of the fraud in March.</span></p></li>
     <li><p class="pr">Move limits to config</p><code>if (refund.amount &gt; cfg.limits.t2) askManager(refund)</code><p class="sense"><span class="gone">Over $500,</span> <span>a manager decides,</span> <span class="gone">because of the fraud in March.</span></p></li>
     <li><p class="pr">Unify approval steps</p><code>if (needsStep(refund, cfg)) enqueue(refund, "L2")</code><p class="sense"><span class="gone">Over $500,</span> <span class="gone">a manager decides,</span> <span class="gone">because of the fraud in March.</span></p></li>
   </ol>
-  <p class="turn">Nobody made a mistake. Each change was reasonable, and each passed review. Now someone asks why a customer is still waiting for $520, and the answer isn’t written anywhere.</p>
   <p class="note">An illustration of how this happens.</p>
 </section>
 
-<section class="plain" id="review">
-  <h2>Review the decision</h2>
-  <p class="intro">One business decision: loyal customers who return something late get store credit. Here is that same change as two pull requests.</p>
-  <div class="prs">
-    <article class="today">
-      <header><h3>In code</h3><p id="code-count"></p></header>
-      <div class="diff" id="code-diff" tabindex="0" aria-label="Code changes"></div>
-      <footer>One line holds the decision. You still have to read the rest to be sure, because some of it is only the model rearranging tests.</footer>
-    </article>
-    <article class="meaning">
-      <header><h3>In English</h3><p id="word-count"></p></header>
-      <div class="diff" id="word-diff" tabindex="0" aria-label="Changes to the English"></div>
-      <footer>The questions worth asking are in plain sight. Why two years? Should a $2,000 order get credit too?</footer>
-    </article>
+<section class="navy status">
+  <h2>Early research, on solid ground</h2>
+  <div>
+    <p>LLMC is a research project. So far it has compiled small systems, and we have measured it on one computer. It isn’t publicly available yet.</p>
+    <p>It can still misread a sentence, and then it misreads it the same way every time. That makes a mistake something you can find, fix in the English and cover with a test, like in any other software.</p>
+    <p>We expect the code to get better as local models do. The stability is already here.</p>
+    <a href="#stage">Change something again</a>
   </div>
-  <p class="note">Both are real and complete. LLMC compiled the English on the right into the code on the left.</p>
-</section>
-
-<section class="sky">
-  <div class="split">
-    <div>
-      <h2>This is the source code</h2>
-      <p>You keep it in your repository, beside the code it produces. It has a history, so each sentence can answer for itself: who decided this, when, and why.</p>
-      <p>A product manager can read it. So can a new colleague, and so can the next model.</p>
-    </div>
-    <div class="editor">
-      <h3>Refunds</h3>
-      <ol>
-        <li><p><i>If the item arrived damaged,</i> <b>always approve.</b></p><small>First version</small></li>
-        <li><p><i>If it was delivered more than 30 days ago,</i> <b>offer store credit</b> to customers of <u>2 years</u> or more, and <b>reject</b> everyone else.</p><small>Changed today: keep loyal customers</small></li>
-        <li><p><i>If the refund is over</i> <u>$500</u>, <b>ask a manager.</b></p><small>Added in April: fraud in March</small></li>
-        <li><p><i>Otherwise,</i> <b>approve.</b></p><small>First version</small></li>
-      </ol>
-      <p class="key"><i>when</i><u>how much</u><b>what happens</b></p>
-    </div>
-  </div>
-  <p class="note">The definition is real. Its history is made up for this example.</p>
-</section>
-
-<section class="deep">
-  <h2>We have done this before</h2>
-  <p class="intro">Programming has kept moving toward the way people think. Each time, we stopped reading the layer below and trusted a compiler with it.</p>
-  <ol class="ladder">
-    <li><p>Machine code</p><code>1e612000 1a9fd7e0 d65f03c0</code></li>
-    <li><p>Assembly</p><code>fcmp d0, d1<br>cset w0, gt<br>ret</code></li>
-    <li><p>Programming language</p><code>return amount &gt; 500;</code></li>
-    <li><p>Meaning</p><strong>If the refund is over $500, ask a manager.</strong></li>
-  </ol>
-</section>
-
-<section class="plain">
-  <h2>Where this stands</h2>
-  <div class="faq">
-    <div><h3>Is English precise enough?</h3><p>It has to be written with care. “Refund good customers” leaves the model to guess, and “customers of 2 years or more” doesn’t. The hard part of programming was always deciding this.</p></div>
-    <div><h3>Can I trust the compiler?</h3><p>Not yet the way you trust one for C. LLMC rejects code that doesn’t fit the rest of the program, but a mistake in logic can get through. Tests still matter, and you can write those in English too.</p></div>
-    <div><h3>What if the code comes out different?</h3><p>That’s allowed. Another model may write a rule another way. The definition says what has to stay true, and only the definitions affected by a change are compiled again.</p></div>
-    <div><h3>How far along is it?</h3><p>It’s an early experiment that runs with a model on your own computer and writes TypeScript. It has compiled small projects, and it isn’t publicly available yet.</p></div>
-  </div>
-</section>
-
-<section class="deep end">
-  <p>What if the pull request said what you meant?</p>
-  <a href="#stage">Watch it compile again</a>
 </section>
 </main>
 <script src="data.js"></script>

@@ -1,0 +1,134 @@
+```typescript
+=== models/customer.ts
+
+export interface Customer {
+  name: string;
+  years: number;
+}
+```
+
+```typescript
+=== models/order.ts
+
+export interface Order {
+  total: number;
+  abroad: boolean;
+  fragile: boolean;
+}
+```
+
+```typescript
+=== models/refund.ts
+
+export interface Refund {
+  amount: number;
+  damaged: boolean;
+  days: number;
+}
+
+export type Decision = "approve" | "ask-manager" | "reject";
+```
+
+```typescript
+=== functions/loyalty.ts
+
+import { Customer } from "../models/customer";
+
+export function loyalty(customer: Customer): boolean {
+  return customer.years >= 2;
+}
+```
+
+```typescript
+=== functions/shipping.ts
+
+import { Order } from "../models/order";
+
+export function shipping(order: Order): number {
+  let cost = 0;
+  
+  if (order.total < 50 || order.abroad) {
+    cost = order.abroad ? 12 : 5;
+  }
+  
+  if (order.fragile) {
+    cost += 3;
+  }
+  
+  return cost;
+}
+```
+
+```typescript
+=== functions/discount.ts
+
+import { Customer, Order } from "../models";
+import { loyalty } from "./loyalty";
+
+export function discount(customer: Customer, order: Order): number {
+  if (loyalty(customer)) {
+    return order.total * 0.1;
+  }
+  
+  return 0;
+}
+```
+
+```typescript
+=== functions/orderTotal.ts
+
+import { Customer, Order } from "../models";
+import { shipping, discount } from "./";
+
+export function orderTotal(customer: Customer, order: Order): number {
+  return order.total + shipping(order) - discount(customer, order);
+}
+```
+
+```typescript
+=== functions/refundPolicy.ts
+
+import { Refund, Decision } from "../models/refund";
+
+export function refundPolicy(refund: Refund): Decision {
+  if (refund.damaged) {
+    return "approve";
+  }
+  
+  if (refund.days > 30 || refund.amount > 500) {
+    return refund.amount > 500 ? "ask-manager" : "reject";
+  }
+  
+  return "approve";
+}
+```
+
+```typescript
+=== functions/refundEmail.ts
+
+import { Decision } from "../models/refund";
+
+export function refundEmail(decision: Decision, amount: number): string {
+  switch (decision) {
+    case "approve":
+      return `Your refund of $${amount.toFixed(2)} is on its way.`;
+    case "ask-manager":
+      return "We are checking your refund and will write to you tomorrow.";
+    case "reject":
+      return "This order was delivered too long ago to refund.";
+  }
+}
+```
+
+```typescript
+=== functions/receipt.ts
+
+import { Customer, Order } from "../models";
+import { orderTotal } from "./order-total";
+
+export function receipt(customer: Customer, order: Order): string {
+  const total = orderTotal(customer, order);
+  
+  return `Thank you, ${customer.name}. You paid $${total.toFixed(2)}.`;
+}
+```
