@@ -1,0 +1,195 @@
+{
+  "scenarios": [
+    {
+      "name": "No change",
+      "pass": true,
+      "rejected": [],
+      "skipped": [],
+      "requests": 0,
+      "total": 42,
+      "sent": [],
+      "disturbed": [],
+      "tree": "sha256:4d8663510966f79e121b6a06a7bef36796b00b3c9e9b9c5830964f63ef61abee"
+    },
+    {
+      "name": "Button color",
+      "pass": true,
+      "rejected": [],
+      "skipped": [],
+      "requests": 1,
+      "total": 42,
+      "sent": [
+        "styles/button"
+      ],
+      "disturbed": [],
+      "tree": "sha256:9247c99eb0718e7a97974d764fc67419e05f194e4770bc8f79d34c8ce661aaf1"
+    },
+    {
+      "name": "Task card radius",
+      "pass": true,
+      "rejected": [],
+      "skipped": [],
+      "requests": 1,
+      "total": 42,
+      "sent": [
+        "styles/task-card"
+      ],
+      "disturbed": [],
+      "tree": "sha256:9ef1537cf051e10e508600aed67baefc614d4fc7fa85bd63ec62a6cce662fcbc"
+    },
+    {
+      "name": "Component internal layout",
+      "pass": true,
+      "rejected": [],
+      "skipped": [],
+      "requests": 1,
+      "total": 42,
+      "sent": [
+        "components/statistics-card"
+      ],
+      "disturbed": [],
+      "tree": "sha256:4cec32d19f228e7fd76f99d02f25cdc6964d130cccd9630dcd3bc352ebc394af"
+    },
+    {
+      "name": "Private function behavior",
+      "pass": true,
+      "rejected": [],
+      "skipped": [],
+      "requests": 1,
+      "total": 42,
+      "sent": [
+        "functions/calculate-progress"
+      ],
+      "disturbed": [],
+      "tree": "sha256:1b4adbfe8d509307f3eddc2baece0fd29ed193652f8f537b8e858ebded7fe131"
+    },
+    {
+      "name": "Reverted specification",
+      "pass": true,
+      "rejected": [],
+      "skipped": [],
+      "requests": 0,
+      "total": 42,
+      "sent": [],
+      "disturbed": [],
+      "tree": "sha256:06d166cc897980218e22ab99f9a94b0f7af0a89f4293607cf88e5aa05b06297d"
+    },
+    {
+      "name": "Required component prop",
+      "pass": true,
+      "rejected": [],
+      "skipped": [],
+      "requests": 2,
+      "total": 42,
+      "sent": [
+        "components/empty-state",
+        "pages/dashboard"
+      ],
+      "disturbed": [],
+      "tree": "sha256:705b49cba71bf971dfc0b113d77fdbbcdd6fcb6e04eaa14ca806ad4f81ca4a01"
+    },
+    {
+      "name": "Renamed output",
+      "pass": true,
+      "rejected": [],
+      "skipped": [],
+      "requests": 2,
+      "total": 42,
+      "sent": [
+        "functions/search-tasks",
+        "pages/dashboard"
+      ],
+      "disturbed": [],
+      "tree": "sha256:c6a6d654b26fe0eefa67c69981d2f9a432b9e01ce6eaae1e180e4d92986b736a"
+    },
+    {
+      "name": "New page",
+      "pass": true,
+      "rejected": [],
+      "skipped": [],
+      "requests": 2,
+      "total": 43,
+      "sent": [
+        "app",
+        "pages/about"
+      ],
+      "disturbed": [],
+      "tree": "sha256:bdbcd777dcc406f93473ed6a67022b5396254f7b3099439bd57311a5efeae8d6"
+    },
+    {
+      "name": "Deleted module that is still imported",
+      "pass": true,
+      "requests": 0,
+      "diagnostic": "LLMC005"
+    },
+    {
+      "name": "Deleted module",
+      "pass": true,
+      "rejected": [],
+      "skipped": [],
+      "requests": 0,
+      "total": 42,
+      "sent": [],
+      "disturbed": [],
+      "tree": "sha256:c6a6d654b26fe0eefa67c69981d2f9a432b9e01ce6eaae1e180e4d92986b736a"
+    },
+    {
+      "name": "Public data model with a new required property",
+      "pass": false,
+      "rejected": [
+        "functions/sort-tasks",
+        "components/task-card"
+      ],
+      "skipped": [
+        "components/task-list",
+        "pages/dashboard",
+        "app",
+        "tests/task-card"
+      ],
+      "requests": 13,
+      "total": 42,
+      "sent": [
+        "components/task-card",
+        "functions/calculate-progress",
+        "functions/calculate-statistics",
+        "functions/create-task",
+        "functions/filter-tasks",
+        "functions/search-tasks",
+        "functions/sort-tasks",
+        "functions/toggle-task",
+        "models/task",
+        "pages/statistics",
+        "state/task-store",
+        "tests/calculate-progress",
+        "tests/filter-tasks"
+      ],
+      "disturbed": [],
+      "tree": ""
+    },
+    {
+      "name": "The same change after clarifying two specifications",
+      "pass": true,
+      "rejected": [],
+      "skipped": [],
+      "requests": 6,
+      "total": 42,
+      "sent": [
+        "app",
+        "components/task-card",
+        "components/task-list",
+        "functions/sort-tasks",
+        "pages/dashboard",
+        "tests/task-card"
+      ],
+      "disturbed": [],
+      "tree": "sha256:843868850672bb2cd1720a409842d216ff17af6d643daea132c1536aa9f92e10"
+    }
+  ],
+  "history": {
+    "edits": 13,
+    "incremental": "sha256:843868850672bb2cd1720a409842d216ff17af6d643daea132c1536aa9f92e10",
+    "clean": "sha256:843868850672bb2cd1720a409842d216ff17af6d643daea132c1536aa9f92e10",
+    "cleanRequests": 42,
+    "equal": true
+  }
+}
