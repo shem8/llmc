@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>LLMC</title>
-<meta name="claude:search" content="Site for LLMC, a local compiler for plain English. Explains why keeping the words behind software matters more than keeping the code: what goes wrong today, how it works instead, a coffee card whose rule you can change to see the compiled code change, and five benefits such as readable reviews, reasons that stay, and the same code every time. White and deep green with yellow highlighter; the opening animation pulls words out of a field of code.">
+<meta name="claude:search" content="Site for LLMC, an open source compiler for plain English that runs on a local model. Explains why keeping the words behind software matters more than keeping the code: what goes wrong today, how it works instead, a retry policy whose words you can change to see the compiled code change, and six benefits such as readable reviews, reasons that stay, and the same code every time. White and deep green with yellow highlighter; the opening animation pulls words out of a field of code.">
 <meta name="description" content="LLMC is a compiler for plain English. Describe what your software should do, keep that description, and get the same code from it every time.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect y='3' width='16' height='10' rx='3' fill='%23ffe14f'/%3E%3Cpath d='M4 8h8' stroke='%230f2a21' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -14,11 +14,12 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><b>LLMC</b><nav aria-label="Page"><a href="#why">Why</a><a href="#how">How it works</a><a href="#try">Try it</a><a href="#benefits">Benefits</a></nav></header>
+<header class="top"><b>LLMC</b><nav aria-label="Site"><a href="#why">Why</a><a href="#how">How it works</a><a href="#benefits">Benefits</a><a href="https://github.com/shem8/llmc">GitHub</a><a class="button" href="try.html">Try it</a></nav></header>
 <main id="main">
 <section class="hero">
   <h1>Edit the meaning. <br>The code follows.</h1>
   <p class="lead">LLMC is a compiler for plain English. You describe what your software should do, keep that description, and get the same code from it every time.</p>
+  <p class="go"><a class="button strong" href="try.html">Try it on your machine</a><a class="button" href="https://github.com/shem8/llmc">See the code on GitHub</a></p>
   <div class="field"><canvas id="field" role="img" aria-label="A field of code whose characters gather into the words: what you meant, why you chose it, how it should work."></canvas><button type="button" id="pause">Pause</button></div>
 </section>
 
@@ -45,30 +46,32 @@
   </div>
 </section>
 
-<section id="try" class="green">
-  <h2>Try it on a coffee card</h2>
-  <p class="lead">Here’s a small rule for a small café. Change the highlighted words.</p>
-  <p class="rule">Every <select id="nth" aria-label="Which coffee"><option>tenth</option><option>eighth</option><option>fifth</option></select> coffee is <select id="deal" aria-label="What the customer gets"><option value="free">free</option><option value="half">half price</option></select>. <span>It is our small thank-you for coming back.</span></p>
+<section id="example" class="green">
+  <h2>Here’s a retry policy</h2>
+  <p class="lead">In most codebases this rule is a loop, two constants and maybe a comment. Here the sentences are the source. Change the highlighted words.</p>
+  <p class="rule">Retry a failed request up to <select id="times" aria-label="How many retries"><option>three</option><option>four</option><option>five</option></select> times. Wait one second before the first retry, and <select id="wait" aria-label="How the wait grows"><option value="double">double the wait</option><option value="same">keep the wait the same</option></select> each time. <span>This gives a struggling server room to recover.</span></p>
   <div class="result">
-    <div><h3>The code it becomes</h3><pre id="code" tabindex="0"></pre></div>
-    <div><h3>The card it runs</h3><div class="cups" id="cups" aria-hidden="true"></div><div class="buy"><button type="button" id="buy">Buy a $4 coffee</button><p id="paid" role="status"></p></div></div>
+    <div><h3>retryDelay.ts</h3><pre id="code" tabindex="0"></pre></div>
+    <div><h3>What it does when the server is down</h3><ol class="waits" id="waits"></ol><div class="send"><button type="button" id="send">Send a request</button><p id="outcome" role="status"></p></div></div>
   </div>
-  <p class="note">LLMC compiled this code from these words, once for each choice, and it runs the card here. The full description also names the function and its inputs.</p>
+  <p class="note">LLMC compiled this code from these words, once for each choice, and it runs here in your browser. The full file also declares the function’s signature. <a href="try.html#file">See the whole file</a></p>
 </section>
 
 <section id="benefits">
   <h2>What gets better when words are the source</h2>
   <div class="grid">
-    <article class="wide tint"><div><h3>Everyone can read it</h3><p>The owner, the designer and the new developer look at the same sentence. Anyone can spot what’s wrong.</p></div>
-      <div class="talk" aria-hidden="true"><p class="s">Every tenth coffee is free.</p><p class="b">That’s right</p><p class="b r">Could we do eight?</p></div></article>
+    <article class="wide tint"><div><h3>Everyone can read it</h3><p>The author, the reviewer and whoever is on call read the same sentence. Anyone can spot what’s wrong.</p></div>
+      <div class="talk" aria-hidden="true"><p class="s">Retry a failed request up to three times.</p><p class="b">Looks right</p><p class="b r">Even for payments?</p></div></article>
     <article class="yellow"><div><h3>You review decisions</h3><p>A change reads like the decision it is. Is that what we want?</p></div>
-      <div class="change"><p>Every <del>tenth</del> <ins>eighth</ins> coffee is free.</p></div></article>
+      <div class="change"><p>Retry a failed request up to <del>three</del> <ins>five</ins> times.</p></div></article>
     <article class="yellow pale"><div><h3>The reason stays</h3><p>Write it next to the rule, and it’s there for whoever comes next.</p></div>
-      <div class="change"><p>Every tenth coffee is free. <mark>It is our small thank-you for coming back.</mark></p></div></article>
+      <div class="change"><p>Double the wait each time. <mark>This gives a struggling server room to recover.</mark></p></div></article>
     <article class="wide tint"><div><h3>Small changes stay small</h3><p>Change one description, and only that part and what depends on it are built again. Everything else stays as you left it.</p></div>
-      <ul class="parts"><li>Opening hours</li><li>Menu</li><li class="on"><mark>Coffee card</mark></li><li>Gift cards</li><li>Birthday treat</li></ul></article>
-    <article class="full dark"><div><h3>Same words, same code</h3><p>However often you build it, what you tested is what you get.</p></div>
-      <div class="same" id="same" aria-label="Five builds of the coffee card, all identical"></div></article>
+      <ul class="parts"><li>Parse config</li><li>Auth token</li><li><mark>Retry policy</mark></li><li>Rate limit</li><li>Cache key</li></ul></article>
+    <article class="half dark"><div><h3>Same words, same code</h3><p>However often you build it, what you tested is what you get.</p></div>
+      <div class="same" id="same" aria-label="Five builds of the retry policy, all identical"></div></article>
+    <article class="half tint"><div><h3>Your tests still count</h3><p>We changed three retries to five and left the tests alone. One sentence, one line of code, and the old test caught it.</p></div>
+      <ul class="tests"><li>first retry waits 1000 ms</li><li>third retry waits 4000 ms</li><li class="bad">fourth retry returns null<span>expected 8000 to be null</span></li></ul></article>
   </div>
 </section>
 
@@ -81,8 +84,9 @@
   </div>
 </section>
 
-<section class="end"><p>Write down what you mean. <br>Let that be the program.</p></section>
+<section class="end"><p>Write down what you mean. <br>Let that be the program.</p><p class="go"><a class="button strong" href="try.html">Try it on your machine</a></p></section>
 </main>
+<footer><b>LLMC</b><a href="try.html">Try it</a><a href="https://github.com/shem8/llmc">GitHub</a><a href="https://github.com/shem8/llmc/tree/main/docs">Docs</a><span>Early research. MIT license.</span></footer>
 <script src="data.js"></script>
 <script src="main.js"></script>
 </body>

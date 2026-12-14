@@ -1,59 +1,92 @@
 # LLMC
 
-An experimental compiler whose source language is natural language.
+**A compiler for plain English.** You describe what your software should do, keep
+that description in your repository, and get the same code from it every time.
 
-You maintain Markdown specifications with typed contracts. LLMC, written in
-Rust, resolves the dependency graph, asks a local language model to translate
-one module at a time, checks each result against its contract, and publishes a
-TypeScript, React and CSS application. The finished application contains no AI
-and needs none to run.
+[Website](https://shem8.github.io/llmc/) · [Try it](https://shem8.github.io/llmc/try.html) · [Language guide](docs/language.md) · [Measurements](docs/benchmark-results.md)
 
-```text
-spec/*.md ──> llmc (Rust) ──> generated/*.ts, *.tsx, *.css ──> Vite ──> dist/
-                  │
-            local model, one request per changed module
+This is the source:
+
+```markdown
+Retry a failed request up to three times.
+Wait one second before the first retry, and double the wait each time.
+This gives a struggling server room to recover.
 ```
 
-This is a proof of concept. [docs/benchmark-results.md](docs/benchmark-results.md)
-has the measurements, including what does not work.
+This is what it compiles to:
 
-## Try the demo without a model
+```ts
+export function retryDelay(retry: number): number | null {
+  if (retry < 1 || retry > 3) {
+    return null;
+  }
+  return Math.pow(2, retry - 1) * 1000;
+}
+```
 
-Requires Rust (rustup picks the pinned version), Node.js 22 and pnpm.
+Change *three* to *five* and one file is compiled again. Everything else stays byte
+for byte as it was, and your tests tell you whether the change was a good one.
+
+- **The meaning is what you edit and review.** Reasons stay next to the rules they explain.
+- **The same input gives the same code.** Five clean builds of a 42-file app were identical.
+- **Only what a change reaches is rebuilt**, following a typed dependency graph.
+- **The model runs on your computer**, through [Ollama](https://ollama.com).
+- **The output is ordinary TypeScript and React.** The finished app contains no AI.
+
+LLMC is early research. It has been measured on small projects and one computer.
+[The results](docs/benchmark-results.md) include what does not work.
+
+## Quick start
+
+You need [Rust](https://rustup.rs), [Node.js 22](https://nodejs.org) and [pnpm](https://pnpm.io/installation).
 
 ```bash
-cargo build --release
+git clone https://github.com/shem8/llmc.git
+cd llmc
+cargo install --path crates/llmc-cli
 pnpm install --frozen-lockfile --dir target-toolchains/react
-target/release/llmc -p examples/task-manager --replay examples/task-manager/recordings build
 ```
 
-`--replay` reads recorded model responses instead of running a model. All other
-compiler stages run normally, and the result must equal the committed
-[`generated/`](examples/task-manager/generated) tree. To use the app, run the
-same command with `dev` in place of `build`.
+### Run it without a model
 
-## Compile with a model
+```bash
+llmc -p examples/retry-policy --replay examples/retry-policy/recordings test
+```
+
+`--replay` reads recorded model answers. All other stages run normally, and the
+result must equal the committed [`generated/`](examples/retry-policy/generated) tree.
+
+### Compile with a local model
 
 ```bash
 ollama pull qwen2.5-coder:14b
-OLLAMA_NUM_PARALLEL=1 OLLAMA_MAX_LOADED_MODELS=1 ollama serve
-target/release/llmc -p examples/task-manager compile --clean --no-cache
+llmc -p examples/retry-policy dev
 ```
 
-The specification suggests `qwen2.5-coder:7b`. Everything here was developed and
-measured with the 14B model. The model is a setting in `compiler.toml`.
+The model is a 9 GB download. Open the address `dev` prints, then edit a sentence in
+`examples/retry-policy/spec/functions/retry-delay.md` and save.
 
-## Start a project
+### Start a project
 
 ```bash
-cargo install --path crates/llmc-cli
-llmc -p my-app init --target react
+llmc -p my-app init
 pnpm install --frozen-lockfile --dir my-app/toolchain
 llmc -p my-app lock
 llmc -p my-app dev
 ```
 
-Edit a file in `my-app/spec/` and save. LLMC recompiles the affected modules and the open page updates.
+## How it works
+
+```text
+spec/*.md ──> llmc ──> generated/*.ts, *.tsx, *.css ──> Vite ──> dist/
+                │
+          local model, one request per changed file
+```
+
+Each Markdown file has a typed contract and an English body. LLMC resolves the
+dependency graph, asks the model to translate one file at a time, checks every
+answer against its contract, and publishes the result only if the whole project
+type-checks. [More about the architecture](docs/architecture.md).
 
 ## Commands
 
@@ -79,7 +112,8 @@ Global options: `--project DIR`, `--locked`, `--base-url URL`, `--record DIR`, `
 | `crates/llmc-core`, `crates/llmc-cli` | Compiler library and command line |
 | `prompts/` | Versioned prompt resources |
 | `target-toolchains/react/` | Pinned Node packages, validator, host templates |
-| `examples/task-manager/` | Demo: 46 specifications and independent acceptance tests |
+| `examples/retry-policy/` | The small example above, with tests |
+| `examples/task-manager/` | A larger app: 46 specifications and independent acceptance tests |
 | `benchmarks/` | Fixed fixtures, reproducibility runner, incremental scenarios |
 | `docs/` | [Language](docs/language.md), [architecture](docs/architecture.md), [reproducibility](docs/reproducibility.md), [results](docs/benchmark-results.md) |
 | `website/` | Project website |
@@ -89,8 +123,14 @@ Global options: `--project DIR`, `--locked`, `--base-url URL`, `--record DIR`, `
 ```bash
 cargo test
 node --test target-toolchains/react/tooling/validate.test.mjs
-target/release/llmc -p examples/task-manager --replay examples/task-manager/recordings test
+llmc -p examples/task-manager --replay examples/task-manager/recordings test
 ```
 
 The last command needs Playwright's Chromium:
 `pnpm --dir target-toolchains/react exec playwright install chromium`.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to work on LLMC itself.
+
+## License
+
+[MIT](LICENSE)

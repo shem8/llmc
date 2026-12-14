@@ -110,11 +110,11 @@
   };
 
   // One phrase: write code, gather, mark, hold, let go.
-  const times = [1300, 1500, 600, 2600, 350, 1100], total = times.reduce((a, b) => a + b);
+  const parts = [1300, 1500, 600, 2600, 350, 1100], total = parts.reduce((a, b) => a + b);
   const at = (t) => {
     const n = Math.floor(t / total) % phrases.length;
     let r = t % total;
-    const part = times.findIndex((d) => r < d || ((r -= d), false)), p = r / times[part];
+    const part = parts.findIndex((d) => r < d || ((r -= d), false)), p = r / parts[part];
     return [n, [0, p, 1, 1, 1, 1 - p][part], [0, 0, p, 1, 1 - p, 0][part], part ? 1 : p];
   };
   let clock = 0, last = 0, paused = still, visible = false, frame = 0, shown = "";
@@ -144,7 +144,7 @@
   pause.addEventListener("click", () => {
     paused = !paused;
     // Continue from the finished words that were on screen.
-    if (!paused) clock = Math.floor(clock / total) * total + times[0] + times[1] + times[2];
+    if (!paused) clock = Math.floor(clock / total) * total + parts[0] + parts[1] + parts[2];
     pause.textContent = paused ? "Play" : "Pause";
     last = performance.now();
     wake();
@@ -156,23 +156,29 @@
   new MutationObserver(refresh).observe(document.documentElement, { attributeFilter: ["data-theme"] });
   Promise.all([document.fonts.load('700 100px "Host Grotesk"'), document.fonts.load("500 11px Recursive")]).then(refresh, () => {});
 
-  // The coffee card, running the code LLMC compiled.
-  const price = 4, nth = $("#nth"), deal = $("#deal"), cups = $("#cups"), paid = $("#paid");
-  const size10 = { tenth: 10, eighth: 8, fifth: 5 };
-  let bought = 0, before = [];
-  const card = () => COFFEE[`${nth.value}-${deal.value}`];
-  const stamps = () => {
-    const n = size10[nth.value], on = bought && ((bought - 1) % n) + 1;
-    cups.replaceChildren(...Array.from({ length: n }, (_, i) => {
-      const cup = document.createElement("i");
-      cup.textContent = i === n - 1 ? (card().run(n, price) ? "½" : "Free") : i + 1;
-      cup.className = i < on ? "on" : "";
-      return cup;
+  // The retry policy, running the code LLMC compiled.
+  const times = $("#times"), wait = $("#wait"), waits = $("#waits"), outcome = $("#outcome"), send = $("#send");
+  let before = [], run = 0;
+  const policy = () => RETRY[`${times.value}-${wait.value}`];
+  const delays = () => { const all = []; for (let d; (d = policy().run(all.length + 1)) !== null; ) all.push(d); return all; };
+  const show = () => {
+    run++;
+    send.disabled = false;
+    outcome.textContent = "";
+    const all = delays(), longest = Math.max(4000, ...all);
+    waits.replaceChildren(...all.map((d, i) => {
+      const row = document.createElement("li"), bar = document.createElement("i"), fill = document.createElement("b"), label = document.createElement("span");
+      bar.style.width = `${(d / longest) * 100}%`;
+      bar.append(fill);
+      label.textContent = `${d / 1000} s`;
+      const track = document.createElement("div");
+      track.append(bar, label);
+      row.append(`Retry ${i + 1}`, track);
+      return row;
     }));
-    return cups.children[on - 1];
   };
   const change = () => {
-    const lines = card().code.split("\n");
+    const lines = policy().code.split("\n");
     $("#code").replaceChildren(...lines.map((l, i) => {
       const row = document.createElement("span");
       row.textContent = l;
@@ -180,22 +186,30 @@
       return row;
     }));
     before = lines;
-    bought = 0;
-    paid.textContent = "";
-    stamps();
+    show();
   };
-  nth.addEventListener("change", change);
-  deal.addEventListener("change", change);
-  $("#buy").addEventListener("click", () => {
-    const cost = card().run(++bought, price), cup = stamps();
-    if (!still) cup.animate([{ transform: "scale(1.5)", opacity: 0 }, { transform: "scale(.92)", opacity: 1, offset: 0.7 }, { transform: "none" }], { duration: 260, easing: "ease-out" });
-    paid.textContent = cost === price ? `Coffee ${bought}: $${cost}` : cost ? `Coffee ${bought}: only $${cost}. Thank you!` : `Coffee ${bought} is on us. Thank you!`;
+  times.addEventListener("change", change);
+  wait.addEventListener("change", change);
+  send.addEventListener("click", async () => {
+    show();
+    const id = run, all = delays();
+    send.disabled = true;
+    outcome.textContent = "Request failed. Waiting…";
+    for (const [i, d] of all.entries()) {
+      // Ten times faster than the real thing.
+      const fill = waits.children[i].querySelector("b");
+      await fill.animate([{ width: 0 }, { width: "100%" }], { duration: still ? 1 : d / 10 + 120, fill: "forwards" }).finished;
+      if (id !== run) return;
+      waits.children[i].classList.add("failed");
+    }
+    outcome.textContent = `Gave up after ${all.length} retries and ${all.reduce((a, b) => a + b) / 1000} seconds.`;
+    send.disabled = false;
   });
   change();
 
   $("#same").append(...Array.from({ length: 5 }, (_, i) => {
     const row = document.createElement("p"), code = document.createElement("code");
-    code.textContent = "4c2fd597e152";
+    code.textContent = "2f1aa6ff0588";
     row.append(`Build ${i + 1}`, code);
     return row;
   }));

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Try LLMC</title>
+<meta name="claude:search" content="How to run LLMC on your own computer: what to install, a recorded run that needs no model, compiling with a local model, editing one sentence and watching a test catch it, starting your own project, the parts of a description file, the commands, and current limits.">
+<meta name="description" content="Run LLMC on your own computer. Start without a model, then compile plain English with a local one and change a sentence.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect y='3' width='16' height='10' rx='3' fill='%23ffe14f'/%3E%3Cpath d='M4 8h8' stroke='%230f2a21' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><a class="home" href="index.html"><b>LLMC</b></a><nav aria-label="Site"><a href="index.html#why">Why</a><a href="index.html#how">How it works</a><a href="index.html#benefits">Benefits</a><a href="https://github.com/shem8/llmc">GitHub</a><a class="button" href="try.html" aria-current="page">Try it</a></nav></header>
+<main id="main">
+<section class="intro">
+  <h1>Try LLMC on your machine</h1>
+  <p class="lead">LLMC turns Markdown descriptions into a TypeScript and React app. Start with a recorded run that needs no model. Then compile with a local one and change a sentence yourself.</p>
+  <div class="needs">
+    <div><h2>To start</h2><p><a href="https://rustup.rs">Rust</a>, <a href="https://nodejs.org">Node.js 22</a> and <a href="https://pnpm.io/installation">pnpm</a>.</p></div>
+    <div><h2>To compile your own words</h2><p><a href="https://ollama.com/download">Ollama</a> and a 9 GB model. We use a 32 GB Mac with an M1 Pro.</p></div>
+  </div>
+</section>
+
+<ol class="steps">
+  <li><div><h2>Install it</h2><p>This builds the <code>llmc</code> command and installs the pinned TypeScript, React and Vite it checks your code with.</p></div>
+    <div><div class="term"><button type="button" class="copy">Copy</button><pre tabindex="0"><span class="cmd">git clone https://github.com/shem8/llmc.git
+cd llmc
+cargo install --path crates/llmc-cli
+pnpm install --frozen-lockfile --dir target-toolchains/react</span></pre></div></div></li>
+  <li><div><h2>Run it without a model</h2><p>The retry policy comes with recorded model answers. Everything else is real: LLMC checks the code, builds it and runs its tests.</p></div>
+    <div><div class="term"><button type="button" class="copy">Copy</button><pre tabindex="0"><span class="cmd">llmc -p examples/retry-policy \
+  --replay examples/retry-policy/recordings test</span><span class="out">
+5 compiled, 0 reused, 0 failed, 0 skipped
+tree sha256:986664982fb6…
+
+✓ should return 1000 ms for the first retry
+✓ should return 4000 ms for the third retry
+✓ should return null for the fourth retry</span></pre></div></div></li>
+  <li><div><h2>Compile it with a local model</h2><p>Now the model on your computer writes the code. It took us about a minute and a half for five files. Open the address it prints. The page updates when you save a description.</p></div>
+    <div><div class="term"><button type="button" class="copy">Copy</button><pre tabindex="0"><span class="cmd">ollama pull qwen2.5-coder:14b
+llmc -p examples/retry-policy dev</span></pre></div></div></li>
+  <li><div><h2>Change one sentence</h2><p>Open <code>spec/functions/retry-delay.md</code> in the example and change three to five. Then ask what would be compiled, and run the tests.</p><p>The last test still says the fourth retry gives up, so it fails. That’s your cue: either the change or the test is wrong.</p></div>
+    <div><div class="term"><pre tabindex="0"><span class="out">- Retry a failed request up to three times.
+<em>+ Retry a failed request up to five times.</em></span></pre></div><div class="term"><button type="button" class="copy">Copy</button><pre tabindex="0"><span class="cmd">llmc -p examples/retry-policy plan</span><span class="out">
+<em>RECOMPILE  functions/retry-delay  specification changed</em>
+REUSE      styles/theme
+REUSE      styles/global
+REUSE      app
+REUSE      tests/retry-delay</span></pre></div><div class="term"><button type="button" class="copy">Copy</button><pre tabindex="0"><span class="cmd">llmc -p examples/retry-policy test</span><span class="out">
+1 compiled, 4 reused, 0 failed, 0 skipped
+
+✓ should return 1000 ms for the first retry
+✓ should return 4000 ms for the third retry
+<em>✕ should return null for the fourth retry
+  expected 8000 to be null</em></span></pre></div></div></li>
+  <li><div><h2>Start your own</h2><p>A new project is one page and two stylesheets. Edit <code>my-app/spec/app.md</code> and save.</p></div>
+    <div><div class="term"><button type="button" class="copy">Copy</button><pre tabindex="0"><span class="cmd">llmc -p my-app init
+pnpm install --frozen-lockfile --dir my-app/toolchain
+llmc -p my-app lock
+llmc -p my-app dev</span></pre></div></div></li>
+</ol>
+
+<section class="sheet" id="file">
+  <h2>What you write</h2>
+  <p class="lead">One Markdown file for each file of code. The top is a typed contract, the rest is English.</p>
+  <div class="result">
+    <div class="term"><pre tabindex="0">---
+id: functions/retry-delay
+type: function
+output: functions/retryDelay.ts
+imports: []
+exports:
+  - name: retryDelay
+    kind: function
+    signature: "(retry: number) =&gt; number | null"
+---
+
+# Retry policy
+
+Retry a failed request up to three times.
+Wait one second before the first retry, and double the wait each time.
+This gives a struggling server room to recover.
+
+retry is the number of the retry, starting at 1. Return how many milliseconds to
+wait before it, or null when no retries are left.</pre></div>
+    <dl class="parts-list">
+      <div><dt><code>id</code> and <code>imports</code></dt><dd>How descriptions refer to each other. This is how LLMC knows what a change reaches.</dd></div>
+      <div><dt><code>output</code></dt><dd>The file it becomes.</dd></div>
+      <div><dt><code>exports</code></dt><dd>The exact signature other code can rely on. If the generated code doesn’t match it, the build fails.</dd></div>
+      <div><dt>The English</dt><dd>What it should do, and why. Be as precise as you’d be with a colleague.</dd></div>
+    </dl>
+  </div>
+  <p class="note"><a href="https://github.com/shem8/llmc/blob/main/docs/language.md">Read the full language guide</a></p>
+</section>
+
+<section>
+  <h2>Commands you’ll use</h2>
+  <table><tbody>
+    <tr><td><code>llmc dev</code></td><td>Compile, serve the app and recompile when you save</td></tr>
+    <tr><td><code>llmc plan</code></td><td>Show what would be compiled, and why</td></tr>
+    <tr><td><code>llmc test</code></td><td>Compile, then run the tests</td></tr>
+    <tr><td><code>llmc build</code></td><td>Compile, then build the app for production</td></tr>
+    <tr><td><code>llmc check</code></td><td>Check your descriptions without using a model</td></tr>
+    <tr><td><code>llmc inspect <i>id</i></code></td><td>Show the exact prompt and settings behind one file</td></tr>
+    <tr><td><code>llmc verify --runs 5</code></td><td>Build five times from scratch and compare every file</td></tr>
+  </tbody></table>
+</section>
+
+<section style="padding-top:0">
+  <h2>Good to know</h2>
+  <div class="limits">
+    <div><h3>It writes TypeScript and React</h3><p>That’s the only target today. The finished app is ordinary code with no AI in it.</p></div>
+    <div><h3>A file takes 10 to 85 seconds</h3><p>That’s on our M1 Pro, and only for files that changed. Undoing a change is instant.</p></div>
+    <div><h3>Some descriptions need a second try</h3><p>In our benchmark 17 of 19 files were right the first time. LLMC checks types and contracts, and tests should check the rest.</p></div>
+    <div><h3>Sameness was measured on one computer</h3><p>The same words, model and runtime gave the same code in every run. Other hardware may give a different result. <a href="https://github.com/shem8/llmc/blob/main/docs/benchmark-results.md">See the measurements</a></p></div>
+  </div>
+</section>
+</main>
+<footer><b>LLMC</b><a href="try.html">Try it</a><a href="https://github.com/shem8/llmc">GitHub</a><a href="https://github.com/shem8/llmc/tree/main/docs">Docs</a><span>Early research. MIT license.</span></footer>
+<script src="try.js"></script>
+</body>
+</html>
