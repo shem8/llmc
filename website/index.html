@@ -2,148 +2,158 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>LLMC, a natural language compiler</title>
-<meta name="claude:search" content="Project website for LLMC, an experimental compiler written in Rust whose source files are Markdown specifications and whose output is a React application. Visitors match sentences to the code they became, see which modules an edit recompiles, read benchmark results and try the compiled task manager. Styled as a green-bar printer listing marked with highlighters.">
-<meta name="description" content="An experimental compiler whose source files are written in plain language. A local model translates each module once, at build time. Rust does everything else.">
+<title>LLMC</title>
+<meta name="claude:search" content="Marketing site for LLMC, which compiles plain-language definitions into React apps. Visitors change one sentence and see the code and the running app change side by side, compare prompting with defining, see one definition compiled into two different implementations, and use a compiled task manager. Cobalt blue and white with a yellow highlighter.">
+<meta name="description" content="Write down what your app should do, once. LLMC compiles your definitions into working React code.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23fff'/%3E%3Cpath d='M0 3h16v3H0zM0 9h16v3H0z' fill='%23bfe6c8'/%3E%3Cpath d='M3 6h8v3H3z' fill='%23ffd84d'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f35d6'/%3E%3Cpath d='M3 5h7v2H3z' fill='%23fff'/%3E%3Cpath d='M3 9h10v3H3z' fill='%23ffe04a'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
+<header class="field top">
   <a class="brand" href="#main">LLMC</a>
   <nav aria-label="Main">
-    <a href="#change">Change a sentence</a>
-    <a href="#results">Results</a>
-    <a href="#app">The compiled app</a>
-    <a href="#start">Get started</a>
+    <a href="#difference">What’s different</a>
+    <a href="#how">How it works</a>
+    <a href="#questions">Questions</a>
   </nav>
 </header>
 
 <main id="main">
-<section class="hero">
-  <div class="lead">
-    <h1>You maintain the sentences. The compiler maintains the code.</h1>
-    <p>LLMC is an experimental compiler whose source files are written in plain language. A language model on your own machine translates one module at a time, and Rust handles everything around it: imports, contracts, type checking, caching and publishing.</p>
+<section class="field hero">
+  <div class="pitch">
+    <h1>Stop explaining your app to AI again and again</h1>
+    <div>
+      <p>Write down what your app should do, once. LLMC compiles your definitions into working React code. To change the app, change the sentence.</p>
+      <a class="cta" href="#demo">Change a sentence</a>
+    </div>
   </div>
 
-  <div class="listing" id="listing">
-    <div class="pick" role="group" aria-label="Module shown"></div>
-    <div class="sheet">
-      <div class="spec"><p class="file" id="spec-file"></p><div id="spec"></div></div>
-      <div class="code"><p class="file" id="code-file"></p><pre id="code"></pre></div>
+  <div class="demo" id="demo">
+    <div class="bar">
+      <div class="seg" id="edits" role="group" aria-label="Change to make"></div>
+      <div class="seg" id="sides" role="group" aria-label="Version shown">
+        <button type="button" data-side="before">Before</button>
+        <button type="button" data-side="after">After</button>
+      </div>
     </div>
-    <p class="note">Point at a sentence to find its code. Both columns are real files from the demo project. The pairings were marked by hand, because LLMC does not produce source maps yet.</p>
+    <div class="panes">
+      <section class="def"><h2>You write the definition</h2><p class="file" id="spec-file"></p><div class="scroll" id="spec" tabindex="0" aria-label="Definition"></div></section>
+      <section class="code"><h2>LLMC writes the code</h2><p class="file" id="code-file"></p><pre class="scroll" id="code" tabindex="0" aria-label="Generated code"></pre></section>
+      <section class="live"><h2>The app changes</h2><p class="file try">Running here, so try it</p><iframe id="frame" title="The compiled app"></iframe></section>
+    </div>
+    <p class="result" id="result" aria-live="polite"></p>
   </div>
 </section>
 
-<section id="change">
-  <h2>Change a sentence, recompile what depends on it</h2>
-  <p class="intro">Every module declares what it exports. If an edit leaves that contract alone, nothing that imports the module is compiled again. These are recorded runs on the 42-module demo. Highlighted modules were sent to the model. Pink ones were rejected.</p>
-  <div class="edits" role="group" aria-label="Edit to apply"></div>
-  <div class="edit" aria-live="polite">
-    <p class="diff"><del></del><ins></ins></p>
-    <p class="count"></p>
+<section class="band problem">
+  <div class="words">
+    <h2>With a chat, you are the memory</h2>
+    <p>AI writes code fast. But what your app is supposed to do ends up scattered across old chats, a rules file and your head. Each new session knows only what you remembered to repeat.</p>
+    <p>The one thing you keep is the code, and code doesn’t say which parts were a decision and which were a guess.</p>
   </div>
-  <div class="modules" id="modules"></div>
-</section>
-
-<section id="trust">
-  <h2>The model gets one attempt, and no say in what happens next</h2>
-  <div class="facts">
-    <div>
-      <h3>It sees contracts, not code</h3>
-      <p>A prompt holds one specification and the public interfaces it imports. The rest of the project is not in it, and neither is the previous version of the file.</p>
+  <div class="versus">
+    <div class="chat">
+      <h3>Prompting</h3>
+      <p class="when">Monday</p>
+      <p class="msg"><mark>Only completed tasks can be deleted.</mark></p>
+      <p class="when">Wednesday, new chat</p>
+      <p class="msg">Add search. And remember, <mark>only completed tasks can be deleted.</mark></p>
+      <p class="when">Friday, new chat</p>
+      <p class="msg">The delete button is back on every task. Again: <mark>only completed tasks can be deleted.</mark></p>
     </div>
-    <div>
-      <h3>It returns text, nothing else</h3>
-      <p>The model cannot choose a file path, run a command or install a package. If its answer is rejected, the build stops with a diagnostic. There is no repair loop.</p>
+    <div class="once">
+      <h3>Defining</h3>
+      <p class="when">components/task-card.md</p>
+      <p class="line"><mark>Show the delete button only if the task is completed.</mark></p>
+      <p class="after">Written once. Read every time this part of the app is built.</p>
     </div>
-    <div>
-      <h3>The old build stays until the new one passes</h3>
-      <p>Modules are compiled in a staging directory. Only a tree that type-checks as a whole replaces the last good one.</p>
-    </div>
-  </div>
-
-  <h3 class="found">Two mistakes that type-checked</h3>
-  <p class="intro">Both happened while building the demo. They are the reason LLMC does not count passing the type checker as being correct.</p>
-  <div class="mistakes">
-    <figure>
-      <pre><code>className={`<mark class="m2">$styles.button</mark> $styles.${variant}`}</code></pre>
-      <figcaption><b>A misplaced dollar sign.</b> This is valid TypeScript, so the page rendered with an unstyled button and all 36 browser tests passed. LLMC now rejects a module that never uses its declared stylesheet, and a browser test checks the button’s color.</figcaption>
-    </figure>
-    <figure>
-      <pre><code>const comparison = a.createdAt.localeCompare(b.createdAt);
-return direction === <mark class="m2">"newest" ? comparison : -comparison</mark>;</code></pre>
-      <figcaption><b>Newest and oldest, swapped.</b> A test written separately from the generated code caught it. The fix was a clearer sentence in the specification: “a task created in 2026 comes before a task created in 2025.”</figcaption>
-    </figure>
+    <p class="note">The chat is an illustration. The definition is the real one from the example above.</p>
   </div>
 </section>
 
-<section id="results">
-  <h2>The same every time, but not always right</h2>
-  <p class="intro">Measured with qwen2.5-coder:14b on one Apple M1 Pro. A clean build of the demo takes about 22 minutes there. The run counts are smaller than the project’s original plan asked for, because every answer takes 10 to 85 seconds.</p>
+<section class="band" id="difference">
+  <h2>Your words become the source code</h2>
+  <p class="intro">AI coding tools help you edit code. LLMC moves the part you own up a level: you maintain the definitions, and the code is what comes out of the build.</p>
   <table>
-    <thead><tr><th scope="col">What was measured</th><th scope="col">Result</th><th scope="col">Details</th></tr></thead>
+    <thead><tr><th scope="col"><span class="hide">Moment</span></th><th scope="col">Coding with a chat</th><th scope="col">Building with LLMC</th></tr></thead>
     <tbody>
-      <tr><td>Building the demo from nothing</td><td>5 of 5 identical</td><td>42 modules, 210 model requests, no cache. Raw answers and final files all matched.</td></tr>
-      <tr><td>Sending the same request again</td><td>10 of 10 identical</td><td>For each of five modules, sent back to back.</td></tr>
-      <tr><td>Disturbing the model in between</td><td>5 of 5 identical</td><td>For each of three modules, with other requests mixed in, after reloading the model, and after restarting Ollama.</td></tr>
-      <tr><td>Twelve edits in a row</td><td>Same as a clean build</td><td>The incrementally updated project matched one built from scratch, byte for byte.</td></tr>
-      <tr><td>First attempt at 20 unseen specifications</td><td>17 of 19 accepted</td><td>One was skipped because it needed a rejected module. The specifications were not adjusted afterwards.</td></tr>
-      <tr><td>Accepted modules with their own checks</td><td>10 of 10 correct</td><td>The checks were written separately from the generated code.</td></tr>
+      <tr><th scope="row">You want a change</th><td data-l="With a chat">Write a prompt and add the context back</td><td data-l="With LLMC">Edit one sentence where that part is defined</td></tr>
+      <tr><th scope="row">The code changes</th><td data-l="With a chat">In whichever files the assistant decides to edit</td><td data-l="With LLMC">In that part, and in parts that rely on it if what it offers them changed</td></tr>
+      <tr><th scope="row">You review it</th><td data-l="With a chat">Read a code diff and work out the intent</td><td data-l="With LLMC">Read the changed sentence, with the code diff beside it</td></tr>
+      <tr><th scope="row">A colleague joins</th><td data-l="With a chat">They get the code, without the conversations</td><td data-l="With LLMC">They read what the app does, in plain language</td></tr>
+      <tr><th scope="row">A better model comes out</th><td data-l="With a chat">Your past prompts don’t carry over</td><td data-l="With LLMC">Compile the same definitions with it, then run your tests</td></tr>
     </tbody>
   </table>
-  <div class="limits">
-    <h3>What to know before relying on it</h3>
-    <ul>
-      <li>Identical means identical on this machine, with this model and this version of Ollama. Other machines were not tested.</li>
-      <li>A wrong answer is just as repeatable. One rejected module came back with the same mistake 10 times out of 10.</li>
-      <li>Changing one specification can make another one fail. Adding a priority to tasks broke a sorting function whose own specification had not changed.</li>
-      <li>The specifications are precise and fairly technical. Several demo sentences had to be reworded before the model understood them.</li>
-      <li>It has been tried on one demo application and one set of test specifications, both small.</li>
-    </ul>
-  </div>
 </section>
 
-<section id="app" class="run">
-  <div class="lead">
-    <h2>This app was compiled from Markdown</h2>
-    <p>It is the production build of the demo. Add a task, search, or open Statistics. Nobody edited its generated code by hand, and no model is involved now that it is running.</p>
+<section class="sun">
+  <div class="words">
+    <h2>The code can change. The meaning has to stay.</h2>
+    <p>There are many correct ways to write the same thing. We compiled this definition with two different models and got two different implementations. Both passed the same tests.</p>
+  </div>
+  <div class="twice">
+    <div class="one"><h3>One definition</h3><div id="twice-spec"></div></div>
+    <div class="two">
+      <figure><figcaption>Written by one model</figcaption><pre id="code-a" tabindex="0"></pre></figure>
+      <figure><figcaption>Written by another</figcaption><pre id="code-b" tabindex="0"></pre></figure>
+    </div>
+  </div>
+  <p class="note">qwen2.5-coder 14B and 7B. Beyond the tests, we ran both versions on 200,000 random searches and the results always matched. This is one definition: the smaller model couldn’t compile the whole example app.</p>
+</section>
+
+<section class="band" id="how">
+  <h2>How a sentence becomes an app</h2>
+  <ol class="steps">
+    <li>
+      <h3>Define</h3>
+      <div class="draw define" aria-hidden="true"><i></i><i></i><i class="hit"></i><i></i></div>
+      <p>Each part of the app has its own short file. It says what the part does, and lists what it offers to the other parts.</p>
+    </li>
+    <li>
+      <h3>Compile</h3>
+      <div class="draw grid" id="grid" aria-hidden="true"></div>
+      <p>AI translates one definition at a time, and only those affected by your change. If a result doesn’t fit the other parts, the last working version stays.</p>
+    </li>
+    <li>
+      <h3>Run</h3>
+      <div class="draw run" aria-hidden="true"><span></span><b></b><u class="done"></u><u></u><u></u></div>
+      <p>You get ordinary React and TypeScript that you can read, test and host anywhere. The finished app contains no AI.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="field whole">
+  <div class="words">
+    <h2>This app was written in plain language</h2>
+    <p>It has 46 definitions behind it, and nobody edited the generated code by hand. Add a task, search for one, or open Statistics.</p>
   </div>
   <iframe src="app/index.html" title="Task manager compiled by LLMC" loading="lazy"></iframe>
 </section>
 
-<section id="start">
-  <h2>Compile it yourself</h2>
-  <p class="intro">You need Rust, Node.js 22 and pnpm. From the repository, the first block rebuilds the demo from recorded model responses, so it works without a model.</p>
-  <div class="steps">
-    <div>
-      <h3>Without a model</h3>
-      <pre><code>cargo build --release
-pnpm install --frozen-lockfile --dir target-toolchains/react
-target/release/llmc -p examples/task-manager \
-  --replay examples/task-manager/recordings build</code></pre>
-    </div>
-    <div>
-      <h3>With Ollama, in a new project</h3>
-      <pre><code>cargo install --path crates/llmc-cli
-ollama pull qwen2.5-coder:14b
-llmc -p my-app init --target react
-pnpm install --frozen-lockfile --dir my-app/toolchain
-llmc -p my-app dev</code></pre>
-    </div>
+<section class="band" id="questions">
+  <h2>Before you ask</h2>
+  <div class="faq">
+    <div><h3>Can I write anything I want?</h3><p>You write plain sentences, but precise ones, the way you would brief a careful colleague. “Make it nice” leaves the model guessing. Each file also starts with a short list of what it uses and offers.</p></div>
+    <div><h3>Will I get the same code every time?</h3><p>With the same model on the same computer, we did: five full builds of the example app came out identical. Another computer or model may write it differently, so you keep the generated code with your project.</p></div>
+    <div><h3>What if the AI gets it wrong?</h3><p>Code that doesn’t fit its definition’s inputs and outputs is rejected, and your last working version stays. A mistake in the logic can still get through, so you test the app as you would any other.</p></div>
+    <div><h3>Does my project leave my computer?</h3><p>The model runs locally, so your definitions and code aren’t sent to an AI service.</p></div>
+    <div><h3>How long does a change take?</h3><p>The three changes at the top of this page took between <span id="range">24 and 43 seconds</span> each on a 2021 laptop. A change that affects many parts takes longer.</p></div>
+    <div><h3>Can I use it today?</h3><p>LLMC is an early version that builds React apps. It has been proven on one small application, and it isn’t publicly available yet.</p></div>
   </div>
-  <p class="intro">Then edit a file in <code>spec/</code> and save it. LLMC recompiles the affected modules and updates the page.</p>
+</section>
+
+<section class="field end">
+  <h2>Say it once</h2>
+  <a class="cta" href="#demo">Change a sentence</a>
 </section>
 </main>
 
-<footer>
-  <p>LLMC 0.1.0 is a proof of concept. It compiles to TypeScript, React and CSS, one module at a time.</p>
-  <p>Set in <a href="https://www.recursive.design">Recursive</a>, one typeface that runs from handwriting to code.</p>
-</footer>
+<footer class="field"><p>LLMC compiles plain language into React apps.</p></footer>
 <script src="data.js"></script>
 <script src="main.js"></script>
 </body>

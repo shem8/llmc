@@ -1,85 +1,51 @@
 {
   const $ = (q) => document.querySelector(q);
-  const el = (tag, text, props = {}) => Object.assign(document.createElement(tag), { textContent: text ?? "" }, props);
-  const choose = (group, items, label, show) => {
-    const buttons = items.map((item) => {
-      const b = el("button", label(item), { type: "button" });
-      b.addEventListener("click", () => select(item));
-      return b;
-    });
-    const select = (item) => {
-      buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(items[i] === item)));
-      show(item);
-    };
-    group.replaceChildren(...buttons);
-    select(items[0]);
+  const el = (tag, text = "", className = "") => Object.assign(document.createElement(tag), { textContent: text, className });
+
+  const sentence = (text, marked) => {
+    const [, start, rest] = text.match(/^(# |## |- )?(.*)$/);
+    const node = el({ "# ": "h4", "## ": "h5" }[start] ?? "p", "", start === "- " ? "li" : "");
+    node.append(marked ? el("mark", rest) : rest);
+    return node;
+  };
+  const reveal = (box, target) => {
+    if (target) box.scrollTop = target.offsetTop - box.clientHeight / 2 + target.offsetHeight / 2;
   };
 
-  // Listing: sentences on the left, the lines they became on the right.
-  const listing = $("#listing");
-  const focusPair = (p) => {
-    listing.classList.toggle("focus", p != null);
-    listing.querySelectorAll("[data-p]").forEach((n) => n.classList.toggle("on", n.dataset.p === p));
+  let edit = LLMC.edits[0], side = "after";
+  const picks = LLMC.edits.map((e) => {
+    const b = Object.assign(el("button", e.name), { type: "button" });
+    b.addEventListener("click", () => { edit = e; side = "after"; show(); });
+    return b;
+  });
+  $("#edits").append(...picks);
+  const sides = [...document.querySelectorAll("#sides button")];
+  for (const b of sides) b.addEventListener("click", () => { side = b.dataset.side; show(); });
+
+  const show = () => {
+    picks.forEach((b, i) => b.setAttribute("aria-pressed", String(LLMC.edits[i] === edit)));
+    sides.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.side === side)));
+    const { spec, code } = edit[side];
+    $("#spec-file").textContent = edit.spec;
+    $("#code-file").textContent = edit.output;
+    $("#spec").replaceChildren(...spec.lines.map((l, i) => sentence(l, spec.marks.includes(i))));
+    $("#code").replaceChildren(...code.lines.map((l, i) => el("span", l, code.marks.includes(i) ? "on" : "")));
+    reveal($("#spec"), $("#spec mark")?.parentElement);
+    reveal($("#code"), $("#code .on"));
+    // Replacing the frame keeps its pages out of the browser history.
+    const old = $("#frame");
+    const frame = Object.assign(el("iframe"), { id: "frame", title: "The compiled app", src: `app/${edit.key}-${side}.html` });
+    old.replaceWith(frame);
+    $("#result").replaceChildren(...(side === "after"
+      ? [el("b", `${edit.sent} of ${edit.total} parts rebuilt, in ${edit.seconds} seconds.`), " The other parts weren’t touched. This is a recorded build of the example app."]
+      : ["This is the app before the change. Switch to After to see what the new sentence did."]));
   };
-  const pairOf = (e) => e.target.closest?.("[data-p]")?.dataset.p;
-  listing.addEventListener("pointerover", (e) => e.pointerType === "mouse" && focusPair(pairOf(e)));
-  listing.addEventListener("pointerleave", () => focusPair());
-  listing.addEventListener("focusin", (e) => focusPair(pairOf(e)));
-  listing.addEventListener("focusout", () => focusPair());
+  show();
 
-  choose($(".pick"), LLMC.listings, (l) => l.name, (l) => {
-    focusPair();
-    $("#spec-file").textContent = l.spec;
-    $("#code-file").textContent = l.output;
-    $("#spec").replaceChildren(
-      el("h4", l.title),
-      ...l.sentences.map(([text, p]) => {
-        const row = el("p");
-        if (p) {
-          const b = el("button", text, { type: "button", className: `m${p}` });
-          b.dataset.p = p;
-          row.append(b);
-        } else row.textContent = text;
-        return row;
-      }),
-    );
-    const pairs = new Map(l.lines);
-    $("#code").replaceChildren(
-      ...l.code.split("\n").flatMap((line, i) => {
-        const p = pairs.get(i + 1);
-        const indent = line.match(/^ */)[0];
-        if (!p) return [line, "\n"];
-        const s = el("span", line.slice(indent.length), { className: `m${p}` });
-        s.dataset.p = p;
-        return [indent, s, "\n"];
-      }),
-    );
-  });
-
-  // Recorded incremental builds.
-  const kinds = Object.entries(Object.groupBy(LLMC.modules, (m) => m.group));
-  $("#modules").replaceChildren(
-    ...kinds.map(([group, modules]) => {
-      const box = el("div"), list = el("ul");
-      list.append(...modules.map((m) => {
-        const li = el("li");
-        li.dataset.id = m.id;
-        li.append(el("span", m.name));
-        return li;
-      }));
-      box.append(el("h3", group), list);
-      return box;
-    }),
-  );
-  choose($(".edits"), LLMC.edits, (e) => e.name, (e) => {
-    $(".diff del").textContent = e.from;
-    $(".diff ins").textContent = e.to;
-    const n = e.sent.length;
-    $(".count").replaceChildren(el("b", `${n} of ${LLMC.modules.length}`), n === 0 ? "modules compiled. The earlier result was reused." : e.rejected ? "modules sent to the model" : "modules compiled");
-    if (e.rejected) $(".count").append(`. ${e.rejected.length} came back wrong, so the previous build stayed. After rewording those ${e.rejected.length} specifications, ${e.retry} more modules were compiled and the change was published.`);
-    document.querySelectorAll("#modules li").forEach((li) => {
-      li.classList.toggle("sent", e.sent.includes(li.dataset.id));
-      li.classList.toggle("rejected", !!e.rejected?.includes(li.dataset.id));
-    });
-  });
+  $("#twice-spec").append(...LLMC.twice.spec.map((l) => sentence(l)));
+  $("#code-a").textContent = LLMC.twice.code[0];
+  $("#code-b").textContent = LLMC.twice.code[1];
+  $("#grid").append(...Array.from({ length: LLMC.edits[0].total }, (_, i) => el("i", "", i === 35 ? "hit" : "")));
+  const times = LLMC.edits.map((e) => e.seconds);
+  $("#range").textContent = `${Math.min(...times)} and ${Math.max(...times)} seconds`;
 }

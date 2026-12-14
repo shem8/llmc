@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Task Manager</title>
+    <script>{
+  const kept = new Map([["llmc.tasks.v1", "[{\"id\":\"1\",\"title\":\"Send the launch email\",\"description\":\"\",\"status\":\"completed\",\"createdAt\":\"2026-12-12T09:00:00.000Z\",\"completedAt\":\"2026-12-13T09:00:00.000Z\"},{\"id\":\"2\",\"title\":\"Book the venue\",\"description\":\"For 40 people\",\"status\":\"pending\",\"createdAt\":\"2026-12-11T09:00:00.000Z\",\"completedAt\":null},{\"id\":\"3\",\"title\":\"Print the badges\",\"description\":\"\",\"status\":\"pending\",\"createdAt\":\"2026-12-10T09:00:00.000Z\",\"completedAt\":null}]"]]);
+  Object.defineProperty(window, "localStorage", { value: { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => kept.set(k, String(v)), removeItem: (k) => kept.delete(k) } });
+  
+}</script>
+    <script type="module" crossorigin src="./assets/index-Dh63a_ju.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DvcEbkk2.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
