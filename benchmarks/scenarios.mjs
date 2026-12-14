@@ -38,7 +38,7 @@ const artifacts = (log) => new Map(log.modules.map((m) => [m.module, m.artifact_
 
 const results = [];
 const original = artifacts(compile().log);
-let previous = original;
+let previous = new Map(original);
 // `restored` modules return to their first version, which must come from the
 // cache with its original bytes. Every other module that is not sent to the
 // model must keep the bytes it had before the edit.
@@ -56,7 +56,10 @@ function scenario(name, change, expected, { restored = [] } = {}) {
   results.push({ name, pass, rejected, skipped, requests: r.log.inference_requests, total: r.log.modules.length, sent: r.sent, disturbed, tree: r.log.tree_hash });
   console.log(`${pass ? "pass" : "FAIL"}  ${name}: ${r.log.inference_requests} of ${r.log.modules.length} modules sent: ${r.sent.join(", ") || "none"}`);
   if (!pass) console.log({ missing, extra, disturbed }, r.ok ? "" : r.out);
+  // A failed compile keeps the old tree, but the modules it accepted are cached
+  // and the next compile installs them without another request.
   if (r.ok) previous = now;
+  else for (const m of r.log.modules) if (m.action === "compiled") previous.set(m.module, m.artifact_hash);
 }
 function rejected(name, change, code) {
   change();

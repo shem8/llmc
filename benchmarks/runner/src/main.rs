@@ -105,7 +105,10 @@ struct Correctness {
 struct Server(Child);
 
 impl Server {
+    /// Fails when another server already answers on the port: the experiment
+    /// would then measure that one and never restart it.
     fn start(port: u16) -> std::io::Result<Server> {
+        std::net::TcpListener::bind(("127.0.0.1", port))?;
         Command::new("ollama")
             .arg("serve")
             .env("OLLAMA_HOST", format!("127.0.0.1:{port}"))
@@ -116,16 +119,13 @@ impl Server {
             .spawn()
             .map(Server)
     }
-    fn stop(&mut self) {
-        // SIGTERM lets Ollama stop its runner process; SIGKILL would orphan it.
-        let _ = Command::new("kill").arg(self.0.id().to_string()).status();
-        let _ = self.0.wait();
-    }
 }
 
 impl Drop for Server {
     fn drop(&mut self) {
-        self.stop();
+        // SIGTERM lets Ollama stop its runner process; SIGKILL would orphan it.
+        let _ = Command::new("kill").arg(self.0.id().to_string()).status();
+        let _ = self.0.wait();
     }
 }
 
@@ -156,12 +156,14 @@ async fn main() {
     if let Some(port) = args.manage_port {
         project.config.inference.base_url = format!("http://127.0.0.1:{port}");
     }
-    project.config.inference.isolate_prompt_cache = !args.no_isolation;
+    // Dependencies come from the artifacts of the correctness run, which are
+    // cached under the isolated options. Only measured requests drop isolation.
+    project.config.inference.isolate_prompt_cache = true;
     assert!(
         args.manage_port.is_some() || !args.experiments.contains(&Experiment::Restart),
         "the restart experiment needs --manage-port, so that it never restarts a server it does not own"
     );
-    let mut server = args.manage_port.map(|p| Server::start(p).expect("ollama is installed"));
+    let mut server = args.manage_port.map(|p| Server::start(p).expect("start ollama on a free port"));
     let backend = OllamaBackend::new(project.config.inference.clone());
     wait_until_ready(&backend).await;
 
@@ -204,10 +206,19 @@ async fn main() {
     for a in all.iter().filter_map(|(_, _, a)| a.as_ref()) {
         write_staged(&tree, a).unwrap_or_else(|e| fail(e));
     }
-    let selected: Vec<_> = all
-        .iter()
+    let mut selected: Vec<_> = all
+        .into_iter()
         .filter(|(c, _, _)| args.modules.is_empty() || args.modules.iter().any(|m| m == c.specification.id().as_str()))
         .collect();
+    for m in &args.modules {
+        assert!(
+            selected.iter().any(|(c, _, _)| m == c.specification.id().as_str()),
+            "{m} cannot be measured: it is unknown, or its dependencies are not cached; run the correctness experiment first"
+        );
+    }
+    for (_, request, _) in &mut selected {
+        request.options.isolate_prompt_cache = !args.no_isolation;
+    }
 
     let mut series = Vec::new();
     for &experiment in args.experiments.iter().filter(|e| **e != Experiment::Correctness) {
@@ -217,15 +228,14 @@ async fn main() {
         };
         let mut responses: Vec<Vec<InferenceResponse>> = vec![Vec::new(); selected.len()];
         for (n, &i) in order.iter().enumerate() {
-            let (ctx, request, _): &(_, InferenceRequest, _) = selected[i];
+            let (ctx, request, _): &(_, InferenceRequest, _) = &selected[i];
             eprintln!("{}/{} {}", n + 1, order.len(), ctx.specification.id());
             if experiment == Experiment::Reload {
                 backend.unload().await.expect("unload model");
             }
             if experiment == Experiment::Restart {
-                let s = server.as_mut().expect("checked above");
-                s.stop();
-                *s = Server::start(args.manage_port.expect("checked above")).expect("restart ollama");
+                drop(server.take());
+                server = Some(Server::start(args.manage_port.expect("checked above")).expect("restart ollama"));
                 wait_until_ready(&backend).await;
             }
             match backend.generate(request).await {
@@ -234,7 +244,7 @@ async fn main() {
             }
         }
         for (i, all) in responses.iter().enumerate() {
-            let (ctx, ..) = selected[i];
+            let (ctx, ..) = &selected[i];
             // Identical raw responses canonicalize identically; validate each once.
             let mut canonical: BTreeMap<String, Option<String>> = BTreeMap::new();
             let samples: Vec<Sample> = all
@@ -283,10 +293,12 @@ async fn main() {
         }
     }
 
+    let mut options = llmc_core::inference::GenerationOptions::from(&project.config.inference);
+    options.isolate_prompt_cache = !args.no_isolation;
     let result = serde_json::json!({
         "name": args.name,
         "fingerprint": backend.fingerprint().await.expect("fingerprint"),
-        "options": llmc_core::inference::GenerationOptions::from(&project.config.inference),
+        "options": options,
         "promptDigest": llmc_core::prompt::prompt_digest(),
         "correctness": correctness,
         "series": series,
