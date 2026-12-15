@@ -188,8 +188,11 @@ impl Config {
                 self.inference.prompt_template
             ));
         }
-        if self.inference.backend != "ollama" {
-            bad(format!("Unknown `inference.backend = \"{}\"`; use \"ollama\".", self.inference.backend));
+        if !["ollama", "workers-ai"].contains(&self.inference.backend.as_str()) {
+            bad(format!("Unknown `inference.backend = \"{}\"`; use \"ollama\" or \"workers-ai\".", self.inference.backend));
+        }
+        if self.inference.backend == "workers-ai" && self.inference.prompt_template != "chatml" {
+            bad("`inference.backend = \"workers-ai\"` needs `prompt_template = \"chatml\"`.".into());
         }
         if out.is_empty() { Ok(()) } else { Err(out.into()) }
     }

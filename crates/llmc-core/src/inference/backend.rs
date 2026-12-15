@@ -175,9 +175,12 @@ impl InferenceError {
     }
     pub fn to_diagnostic(&self) -> Diagnostic {
         let (code, help) = match self {
-            InferenceError::Unavailable { .. } => ("LLMC401", "Start Ollama with `ollama serve`, or check `inference.base_url`."),
+            InferenceError::Unavailable { .. } => (
+                "LLMC401",
+                "Start Ollama with `ollama serve`, or check `inference.base_url` (and the CLOUDFLARE_* variables for Workers AI).",
+            ),
             InferenceError::ModelMissing(_) => {
-                ("LLMC402", "Pull the model with `ollama pull <model>`, or change `inference.model`.")
+                ("LLMC402", "Pull the model with `ollama pull <model>`, or change `inference.model` to one the backend offers.")
             }
             InferenceError::Truncated(_) => ("LLMC403", "Split the module, or raise `inference.num_predict`."),
             InferenceError::ContextOverflow(_) => {

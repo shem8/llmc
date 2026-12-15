@@ -6,7 +6,7 @@ use llmc_core::compiler::{Action, CompileOptions, CompileReport, Compiler, Event
 use llmc_core::config::{CONFIG_FILE, Config, Project};
 use llmc_core::diagnostics::{CompileError, Diagnostic, Result, render};
 use llmc_core::hashing::short;
-use llmc_core::inference::{InferenceBackend, OllamaBackend, RecordingBackend, ReplayBackend};
+use llmc_core::inference::{InferenceBackend, OllamaBackend, RecordingBackend, ReplayBackend, WorkersAiBackend};
 use llmc_core::lockfile::{LOCK_FILE, Lockfile};
 use llmc_core::spec::ModuleId;
 use llmc_core::target::{EMBEDDED_TOOLCHAIN, Toolchain, TypeScriptReactTarget};
@@ -27,7 +27,14 @@ fn compiler(cli: &Cli) -> Result<Compiler> {
     if let Some(url) = &cli.base_url {
         project.config.inference.base_url = url.clone();
     }
-    let live = || Box::new(OllamaBackend::new(project.config.inference.clone())) as Box<dyn InferenceBackend>;
+    let live = || -> Box<dyn InferenceBackend> {
+        let config = project.config.inference.clone();
+        if config.backend == "workers-ai" {
+            Box::new(WorkersAiBackend::new(config))
+        } else {
+            Box::new(OllamaBackend::new(config))
+        }
+    };
     let backend = match (&cli.record, &cli.replay) {
         (_, Some(dir)) => Box::new(ReplayBackend { dir: dir.clone() }),
         (Some(dir), _) => Box::new(RecordingBackend { inner: live(), dir: dir.clone() }) as Box<dyn InferenceBackend>,

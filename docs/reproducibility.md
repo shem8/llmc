@@ -48,3 +48,43 @@ read the artifact cache, and `verify` refuses recorded responses.
 - Equality across machines, GPU types, Ollama versions or quantizations.
 - That a reproducible artifact is a correct one. Correctness is checked by
   contracts, the type checker and independently written tests.
+
+## Hosted inference: Cloudflare Workers AI
+
+LLMC can also compile with a model hosted on
+[Workers AI](https://developers.cloudflare.com/workers-ai/). The account and
+the credential come from the environment, never from `compiler.toml`:
+
+```toml
+[inference]
+backend = "workers-ai"
+base_url = "https://api.cloudflare.com/client/v4"
+model = "@cf/qwen/qwen2.5-coder-32b-instruct"
+```
+
+```bash
+export CLOUDFLARE_ACCOUNT_ID=...   # from the dashboard address
+export CLOUDFLARE_API_TOKEN=...    # a token with Workers AI permission only
+```
+
+The same ChatML prompt is sent in raw mode with the same sampling settings and
+output schema. A hosted model publishes no weights digest or hardware, so the
+lockfile records them as unknown, and sameness has to be measured.
+
+Measured on December 15, 2026 with `qwen2.5-coder-32b-instruct`:
+
+| | Result |
+|---|---|
+| Retry example, 5 modules | All correct, tests pass, 18 s; `verify --runs 5`: 1 unique tree |
+| `functions/retry-delay` | Byte-identical to the local 14B output |
+| Task manager, 46 modules | 44 correct on the first attempt, about 5.5 minutes |
+| Task manager, 3 cache-free compiles | 39 of the 40 compiled modules identical in all runs; one test file differed by one token in one run |
+| Cost | About $0.03 for the whole task manager, under $0.001 per module |
+
+The two task manager failures repeated in every run and were rejected by
+LLMC's checks: a stylesheet selector without its leading dot, and a global
+stylesheet that did not stop before the output limit.
+
+Equality across runs is therefore close but not guaranteed on shared hosted
+hardware. Where it matters, keep the artifact cache: a request that was already
+answered is served from it and never reaches the model again.
