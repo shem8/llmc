@@ -1,0 +1,9 @@
+.git
+target
+website
+**/node_modules
+**/.llmc
+**/dist
+examples/*/generated
+examples/*/recordings
+workspace/worker

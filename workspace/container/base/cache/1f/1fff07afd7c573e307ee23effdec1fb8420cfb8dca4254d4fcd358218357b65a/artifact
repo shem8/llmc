@@ -1,0 +1,19 @@
+import type * as React from "react";
+import styles from "../styles/button.module.css";
+
+export function Button(props: {
+  children: React.ReactNode;
+  variant: "primary" | "secondary" | "danger";
+  type: "button" | "submit";
+  onClick?: () => void;
+}): React.ReactNode {
+  return (
+    <button
+      className={`${styles.button} ${styles[props.variant]}`}
+      type={props.type}
+      onClick={props.onClick}
+    >
+      {props.children}
+    </button>
+  );
+}

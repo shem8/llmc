@@ -1,0 +1,11 @@
+{
+  "module_id": "functions/sort-tasks",
+  "declarations": [
+    {
+      "name": "sortTasks",
+      "kind": "value",
+      "text": "export function sortTasks(tasks: Task[], direction: SortDirection): Task[];"
+    }
+  ],
+  "behavioral_contracts": []
+}

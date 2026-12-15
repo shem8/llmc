@@ -1,0 +1,31 @@
+{
+  "module_id": "styles/filter-bar",
+  "declarations": [
+    {
+      "name": "bar",
+      "kind": "css-class",
+      "text": "bar"
+    },
+    {
+      "name": "group",
+      "kind": "css-class",
+      "text": "group"
+    },
+    {
+      "name": "option",
+      "kind": "css-class",
+      "text": "option"
+    },
+    {
+      "name": "active",
+      "kind": "css-class",
+      "text": "active"
+    },
+    {
+      "name": "sort",
+      "kind": "css-class",
+      "text": "sort"
+    }
+  ],
+  "behavioral_contracts": []
+}

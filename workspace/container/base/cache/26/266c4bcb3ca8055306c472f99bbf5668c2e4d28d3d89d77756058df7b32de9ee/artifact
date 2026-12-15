@@ -1,0 +1,20 @@
+.page {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+  min-width: 0;
+}
+
+.summary {
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 600px) {
+  .page {
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-md);
+  }
+}

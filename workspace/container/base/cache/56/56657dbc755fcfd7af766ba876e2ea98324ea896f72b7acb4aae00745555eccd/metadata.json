@@ -1,0 +1,18 @@
+{
+  "key": "sha256:56657dbc755fcfd7af766ba876e2ea98324ea896f72b7acb4aae00745555eccd",
+  "module_id": "styles/global",
+  "output": "styles/global.css",
+  "artifact_hash": "sha256:9f1b6a0e40652ce915c94291059fa26b79367592e676df541e3bf67e461ff8b5",
+  "interface_hash": "sha256:4691ef68a5afffe463cdfdb7dadf6986694e68b4e479deb2c70a6f060fffdcda",
+  "raw_hash": "sha256:d10b304dd43512ba5e7c20cb66d8b9a93cff99e63b064ecbf163499597b93813",
+  "companions": {
+    "styles/global.css.d.ts": "// Compiler-owned declarations for styles/global.\nexport {};\n"
+  },
+  "provenance": {
+    "source_hash": "sha256:fe2bb0909aef5a89ecd39fe5b996949227ca568b499c14c67616d9c22a8550d2",
+    "request_hash": "sha256:271733666114eb1037b6f9a226fe189eb73185da9b2583f0deb345e22cfe290c",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

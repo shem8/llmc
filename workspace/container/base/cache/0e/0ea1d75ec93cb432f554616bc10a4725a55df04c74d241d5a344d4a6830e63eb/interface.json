@@ -1,0 +1,11 @@
+{
+  "module_id": "components/task-card",
+  "declarations": [
+    {
+      "name": "TaskCard",
+      "kind": "value",
+      "text": "export function TaskCard(props: { task: Task; onToggle: (id: string) => void; onDelete: (id: string) => void }): React.ReactNode;"
+    }
+  ],
+  "behavioral_contracts": []
+}

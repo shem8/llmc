@@ -1,0 +1,18 @@
+{
+  "key": "sha256:682449d1e25e041f5993460ece224cb00e2fc4601405fbe69d3de39b2cc23c68",
+  "module_id": "styles/task-card",
+  "output": "styles/task-card.module.css",
+  "artifact_hash": "sha256:490a68ae3d478575dc8539497dbeee75f5ccc6fb6845bc828b95eb87391bba01",
+  "interface_hash": "sha256:27bb469145f69582bbb31667adb63cb00cb7d1d71a42ffe427e16fb5db334193",
+  "raw_hash": "sha256:dc0bbc08662e2e86c984aab30671b99487201dcaff8e749c0f0bf855bdfecca0",
+  "companions": {
+    "styles/task-card.module.css.d.ts": "// Compiler-owned declarations for styles/task-card.\ndeclare const styles: {\n  readonly \"card\": string;\n  readonly \"checkbox\": string;\n  readonly \"completed\": string;\n  readonly \"content\": string;\n  readonly \"deleteButton\": string;\n  readonly \"description\": string;\n  readonly \"title\": string;\n};\nexport default styles;\n"
+  },
+  "provenance": {
+    "source_hash": "sha256:284b91f8ee18c19043cd5a9de05c213abbec82398daf3bd0a6962eccbb3fbb76",
+    "request_hash": "sha256:b3794a8be163ad0040e3d760271effdec9c84cd4384f445a92e2e0dea95e3b90",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

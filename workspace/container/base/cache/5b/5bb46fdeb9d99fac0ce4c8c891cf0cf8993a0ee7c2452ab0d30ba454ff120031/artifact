@@ -1,0 +1,47 @@
+import { describe, expect, it } from "vitest";
+import { filterTasks } from "../functions/filterTasks";
+import type { Task } from "../models/task";
+
+describe("filterTasks", () => {
+  const pendingTask: Task = {
+    id: "1",
+    title: "Pending Task",
+    description: "This task is pending",
+    status: "pending",
+    createdAt: new Date().toISOString(),
+    completedAt: null,
+  };
+
+  const completedTask: Task = {
+    id: "2",
+    title: "Completed Task",
+    description: "This task is completed",
+    status: "completed",
+    createdAt: new Date().toISOString(),
+    completedAt: new Date().toISOString(),
+  };
+
+  const tasks: Task[] = [pendingTask, completedTask];
+
+  it("returns both tasks in order with filter 'all'", () => {
+    const result = filterTasks(tasks, "all");
+    expect(result).toEqual(tasks);
+    expect(result).not.toBe(tasks);
+  });
+
+  it("returns only the pending task with filter 'pending'", () => {
+    const result = filterTasks(tasks, "pending");
+    expect(result).toEqual([pendingTask]);
+  });
+
+  it("returns only the completed task with filter 'completed'", () => {
+    const result = filterTasks(tasks, "completed");
+    expect(result).toEqual([completedTask]);
+  });
+
+  it("does not mutate the input tasks array", () => {
+    const originalTasks = [...tasks];
+    filterTasks(tasks, "all");
+    expect(tasks).toEqual(originalTasks);
+  });
+});

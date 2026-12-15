@@ -1,0 +1,11 @@
+{
+  "module_id": "components/button",
+  "declarations": [
+    {
+      "name": "Button",
+      "kind": "value",
+      "text": "export function Button(props: { children: React.ReactNode; variant: \"primary\" | \"secondary\" | \"danger\"; type: \"button\" | \"submit\"; onClick?: () => void }): React.ReactNode;"
+    }
+  ],
+  "behavioral_contracts": []
+}

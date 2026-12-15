@@ -1,0 +1,18 @@
+{
+  "key": "sha256:55b5508c0010cb422b92e9a77c35f9370b3e4ca950e46fc5114810231745f868",
+  "module_id": "styles/statistics-card",
+  "output": "styles/statistics-card.module.css",
+  "artifact_hash": "sha256:f6ff758fcabfbcd935161ad759f0523ad72cfeaff1bfb6dda2335367931b3c04",
+  "interface_hash": "sha256:88208d3de6b3753683fa94ff973e201b2cd3fa7fb0f72ad934e4847f773172a5",
+  "raw_hash": "sha256:66a888f0474b92524e85ad853c7f6d0497e7fb8d0fa7e91ad55afdaadb38fd30",
+  "companions": {
+    "styles/statistics-card.module.css.d.ts": "// Compiler-owned declarations for styles/statistics-card.\ndeclare const styles: {\n  readonly \"card\": string;\n  readonly \"label\": string;\n  readonly \"value\": string;\n};\nexport default styles;\n"
+  },
+  "provenance": {
+    "source_hash": "sha256:bce9e9ec4ad411b442454dea66d0e5144ba5b31f7184fbbc375fe50f3dcb1dd3",
+    "request_hash": "sha256:0574dbbc2d1cdc7a79f8cb015b78aa9903e5f30ce66bf7d82a3b6d6bf89190c8",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

@@ -1,0 +1,16 @@
+{
+  "key": "sha256:8a892167ad66b1bc1842ea2be3b46995a4d3b6401d8be410ba4c0b872661606a",
+  "module_id": "components/progress-bar",
+  "output": "components/ProgressBar.tsx",
+  "artifact_hash": "sha256:32d7f617d240420feaa058cec77e63cf18b6fd8951a04246d36d4e096bbf23bd",
+  "interface_hash": "sha256:19390dc2255556c7724e98210b87a83f530167bb52505d35aa9f0128dcd28cd9",
+  "raw_hash": "sha256:57cd09b011a658c2721568a8c78ec9c78d1ad5d5585daabcab628cab7d76a4cb",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:267d3a1a76c69a49fe08022a826fb93aa13b3c6c172102caad7c6b452096ea89",
+    "request_hash": "sha256:3dced99ceece6fb4c5cf62a2c89a7e9f64aa807356b194121279076ee101ccd6",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}
