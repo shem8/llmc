@@ -3,7 +3,7 @@
 **A compiler for plain English.** You describe what your software should do, keep
 that description in your repository, and get the same code from it every time.
 
-[Website](https://shem8.github.io/llmc/) · [Try it](https://shem8.github.io/llmc/try.html) · [Language guide](docs/language.md) · [Measurements](docs/benchmark-results.md)
+[Website](https://blog.shem.dev/llmc/) · [Try it](https://blog.shem.dev/llmc/try.html) · [Language guide](docs/language.md) · [Measurements](docs/benchmark-results.md)
 
 This is the source:
 
