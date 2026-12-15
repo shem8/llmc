@@ -2,6 +2,6 @@
   "content": "{\n  \"code\": \"import styles from \\\"../styles/navbar.module.css\\\";\\nimport { NavLink } from \\\"react-router-dom\\\";\\n\\nexport function Navbar(): React.ReactNode {\\n  return (\\n    <header className={styles.navbar}>\\n      <span className={styles.brand}>Task Manager</span>\\n      <nav className={styles.links} aria-label=\\\"Main\\\">\\n        <NavLink\\n          to=\\\"/\\\"\\n          end\\n          className={({ isActive }) => `${styles.link} ${isActive ? styles.active : \\\"\\\"}`}\\n        >\\n          Dashboard\\n        </NavLink>\\n        <NavLink\\n          to=\\\"/statistics\\\"\\n          className={({ isActive }) => `${styles.link} ${isActive ? styles.active : \\\"\\\"}`}\\n        >\\n          Statistics\\n        </NavLink>\\n      </nav>\\n    </header>\\n  );\\n}\"\n  , \"status\": \"success\"\n}",
   "prompt_tokens": 757,
   "output_tokens": 195,
-  "duration_ms": 25384,
+  "duration_ms": 24844,
   "retries": 0
 }

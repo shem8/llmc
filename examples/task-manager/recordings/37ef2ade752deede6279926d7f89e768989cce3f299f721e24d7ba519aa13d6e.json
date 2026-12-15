@@ -2,6 +2,6 @@
   "content": "{\n  \"code\": \"import { type Task, type TaskStatus } from \\\"../models/task\\\";\\n\\nexport function calculateProgress(tasks: Task[]): number {\\n  if (tasks.length === 0) {\\n    return 0;\\n  }\\n\\n  const completedTasks = tasks.filter(task => task.status === \\\"completed\\\").length;\\n  const progress = (completedTasks / tasks.length) * 100;\\n\\n  return Math.round(progress);\\n}\"\n  , \"status\": \"success\"\n}",
   "prompt_tokens": 695,
   "output_tokens": 112,
-  "duration_ms": 22211,
+  "duration_ms": 16254,
   "retries": 0
 }

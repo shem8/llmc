@@ -17,7 +17,8 @@ exports:
 # Task Card Styling
 
 - card: horizontal flex layout with vertically centered elements, 16px internal padding and
-  12px gap, surface background, 1px solid border in the border color, 8px border radius.
+  12px gap, surface background, 1px solid border in the border color, and a border radius of exactly 8px
+  (a literal value, not a theme variable).
 - content: fills the available horizontal space and has a minimum width of zero.
 - title: font size 16px, and long words wrap with overflow-wrap anywhere.
 - completed: strikethrough text in the secondary text color.

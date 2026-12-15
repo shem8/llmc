@@ -16,5 +16,5 @@ exports:
 
 Explain that there is nothing to show.
 - A wrapper element with the empty class and the role "status".
-- A paragraph with the title class that shows the title.
+- A paragraph with the heading class that shows the title.
 - A paragraph with the message class that shows the message.

@@ -2,6 +2,6 @@
   "content": "{\n  \"code\": \":root {\\n  --color-background: #ffffff;\\n  --color-text: #1f2430;\\n}\\n\"\n  , \"status\": \"success\"\n}",
   "prompt_tokens": 681,
   "output_tokens": 45,
-  "duration_ms": 10028,
+  "duration_ms": 10025,
   "retries": 0
 }

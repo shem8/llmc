@@ -37,7 +37,8 @@ Display and manage the user's tasks.
 - Add tasks through the form.
 - Toggle and delete tasks through the task results.
 - Keep the search text, status filter and sort direction as view state. They start as an
-  empty string, "all" and "newest".
+  empty string, "all" and "newest", typed with StatusFilter and SortDirection imported
+  from the task view model.
 - Filter, then search, then sort the tasks using the imported functions.
 - The statistics come from calculateStatistics for all tasks, not only matching ones.
 

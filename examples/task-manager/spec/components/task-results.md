@@ -25,3 +25,5 @@ total is the number of all tasks.
 - If total is not zero but tasks is empty, show an empty state with the title
   "No matching tasks" and the message "Try a different search or filter."
 - Otherwise show the task list.
+
+TaskResults has no styles of its own and passes no class names.
