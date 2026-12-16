@@ -105,8 +105,8 @@ async function compile() {
   const files = { ...edits };
   $("compile").disabled = true;
   const started = Date.now();
-  const tick = setInterval(() => status(`Compiling… ${Math.round((Date.now() - started) / 1000)} s. Most edits take 10 to 60 seconds.`, "busy"), 1000);
-  status("Compiling…", "busy");
+  const tick = setInterval(() => status(`Saving and compiling… ${Math.round((Date.now() - started) / 1000)} s. Most edits take 10 to 60 seconds.`, "busy"), 1000);
+  status("Saving and compiling…", "busy");
   try {
     const res = await fetch(`${API}/api/compile`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ files }) });
     const r = await res.json();
@@ -117,7 +117,6 @@ async function compile() {
       for (const c of r.changed ?? []) if (c.after === null) delete generated[c.path]; else generated[c.path] = c.after;
       $("app").src = API + r.preview;
       status(r.cached ? "Done. Someone compiled exactly this before, so it came from the cache." : `Done in ${seconds} s.`, "ok");
-      select(r.changed?.length ? "changes" : "app");
     } else {
       status("LLMC rejected the result. See What changed and Log.", "error");
       select("log");
@@ -141,7 +140,7 @@ function idea(name) {
   const at = $("text").value.indexOf(to);
   $("text").focus();
   $("text").setSelectionRange(at, at + to.length);
-  status("Edited. Press Compile.");
+  status("Edited. Press Save.");
 }
 
 async function start() {
