@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>LLMC workspace</title>
-<meta name="claude:search" content="An online workspace for LLMC: edit the plain-English specs of a task manager app, compile them with a hosted model, and see which modules were recompiled, the code that changed, the checks that ran and the running app.">
-<meta name="description" content="Edit the specs of a small React app in plain English, compile them with LLMC in the browser, and see the code that changed and the running app.">
+<meta name="claude:search" content="An online workspace for LLMC: edit the plain-English specs of a task manager app, compile them with a hosted model, and see the generated code, the checks that ran and the running app.">
+<meta name="description" content="Edit the specs of a small React app in plain English, compile them with LLMC in the browser, and see the generated code and the running app.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect y='3' width='16' height='10' rx='3' fill='%23ffe14f'/%3E%3Cpath d='M4 8h8' stroke='%230f2a21' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,7 +18,7 @@
 <main id="main">
 <section class="ws-intro">
   <h1>Change the app by changing its words</h1>
-  <p class="lead">This is a small task manager written as 46 plain-English specs. Pick a spec, change a sentence and compile. LLMC recompiles only what your change affects, checks the code, and builds the app again.</p>
+  <p class="lead">This is a small task manager written as 46 plain-English specs. Pick a spec, change a sentence and save. LLMC recompiles only what your change affects, checks the code, and builds the app again.</p>
   <div class="ideas" aria-label="Ideas to try">
     <span>Try:</span>
     <button type="button" data-idea="heading">Rename the page heading</button>
@@ -29,11 +29,11 @@
 </section>
 
 <section class="ws" aria-label="Workspace">
-  <nav class="files" aria-label="Spec files"><p class="ws-label">Specs</p><ul id="files"><li class="loading">Loading…</li></ul></nav>
+  <nav class="files" aria-label="Files"><p class="ws-label">Explorer</p><ul id="files" role="tree" aria-label="Project files"><li class="loading">Loading…</li></ul></nav>
 
   <div class="editor">
-    <div class="bar"><p id="path" class="ws-label">spec</p><span id="edited"></span><button type="button" id="reset" hidden>Undo my changes</button></div>
-    <textarea id="text" wrap="off" spellcheck="false" aria-labelledby="path" disabled></textarea>
+    <div class="bar"><p id="path" class="ws-label">spec</p></div>
+    <div id="text" class="monaco"></div>
     <div class="bar run"><button type="button" class="strong" id="compile" disabled>Save</button><p id="status" role="status">Edit a spec, then save.</p></div>
   </div>
 
@@ -41,12 +41,10 @@
     <div class="tabs" role="tablist" aria-label="Result">
       <button type="button" role="tab" id="tab-app" aria-selected="true" aria-controls="panel-app">App</button>
       <button type="button" role="tab" id="tab-code" aria-selected="false" aria-controls="panel-code">Code</button>
-      <button type="button" role="tab" id="tab-changes" aria-selected="false" aria-controls="panel-changes">What changed</button>
       <button type="button" role="tab" id="tab-log" aria-selected="false" aria-controls="panel-log">Log</button>
     </div>
     <div class="panel" id="panel-app" role="tabpanel" aria-labelledby="tab-app"><iframe id="app" title="The compiled task manager" sandbox="allow-scripts allow-same-origin allow-forms"></iframe></div>
-    <div class="panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden><p class="ws-label" id="code-path"></p><pre id="code" tabindex="0"></pre></div>
-    <div class="panel" id="panel-changes" role="tabpanel" aria-labelledby="tab-changes" hidden><div id="changes"><p class="quiet">Compile an edit to see which modules were recompiled and what code changed.</p></div></div>
+    <div class="panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden><p class="ws-label" id="code-path"></p><div id="code" class="monaco"></div></div>
     <div class="panel" id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden><pre id="log" tabindex="0">No compilation yet.</pre></div>
   </div>
 </section>
