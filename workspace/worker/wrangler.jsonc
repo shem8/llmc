@@ -15,7 +15,7 @@
   ],
   "durable_objects": { "bindings": [{ "class_name": "LlmcContainer", "name": "LLMC" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LlmcContainer"] }],
-  "kv_namespaces": [{ "binding": "KV", "id": "REPLACE_WITH_KV_ID" }],
+  "kv_namespaces": [{ "binding": "KV", "id": "5962ad251e194392935729f049d18cb8" }],
   "vars": {
     "BASE_VERSION": "1",
     "DAILY_CAP": "300",
