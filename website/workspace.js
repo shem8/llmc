@@ -68,6 +68,7 @@ function createEditors() {
   // Generated code imports files the browser does not have, so turn off type errors.
   monaco.languages.typescript.typescriptDefaults.setDiagnosticsOptions({ noSemanticValidation: true, noSyntaxValidation: true });
   monaco.languages.typescript.typescriptDefaults.setCompilerOptions({ jsx: monaco.languages.typescript.JsxEmit.Preserve, allowNonTsExtensions: true });
+  $("text").textContent = "";
   editor = monaco.editor.create($("text"), { ...common, wordWrap: "on", ariaLabel: "Spec editor" });
   codeView = monaco.editor.create($("code"), { ...common, readOnly: true, domReadOnly: true, ariaLabel: "Generated code" });
   editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, () => { if (!$("compile").disabled) compile(); });
@@ -189,30 +190,41 @@ function idea(name) {
 }
 
 async function start() {
+  const editorReady = loadMonaco().then((m) => { monaco = m; });
   try {
-    const [res] = await Promise.all([fetch(`${API}/api/base`), loadMonaco().then((m) => { monaco = m; })]);
+    const res = await fetch(`${API}/api/base`);
     if (!res.ok) throw new Error();
     base = await res.json();
   } catch {
-    $("files").innerHTML = `<li class="loading">The workspace is not reachable right now.</li>`;
-    status("The workspace is not reachable right now. Try again in a minute.", "error");
+    $("files").innerHTML = `<li class="loading">The playground is not reachable right now.</li>`;
+    status("The playground is not reachable right now. Try again in a minute.", "error");
     return;
   }
   generated = { ...base.generated };
-  themes();
-  createEditors();
   $("app").src = API + base.preview;
-  open("spec/components/dashboard-header.md");
-  editor.onDidChangeModelContent(() => { if (isSpec(current)) { $("compile").disabled = Object.keys(edits()).length === 0; renderCode(); } });
+  // Show the tree right away; the editor follows once Monaco has loaded.
+  current = "spec/components/dashboard-header.md";
+  renderTree();
   $("files").addEventListener("click", (e) => {
     const f = e.target.closest("[data-folder]");
     if (f) { const p = f.dataset.folder; expanded.has(p) ? expanded.delete(p) : expanded.add(p); renderTree(); return; }
     const b = e.target.closest("[data-file]");
-    if (b) open(b.dataset.file);
+    if (!b) return;
+    if (editor) open(b.dataset.file); else { current = b.dataset.file; renderTree(); }
   });
+  for (const t of document.querySelectorAll('[role="tab"]')) t.addEventListener("click", () => select(t.id.slice(4)));
+  try {
+    await editorReady;
+  } catch {
+    status("The editor could not load. Check your connection and reload the page.", "error");
+    return;
+  }
+  themes();
+  createEditors();
+  open(current);
+  editor.onDidChangeModelContent(() => { if (isSpec(current)) { $("compile").disabled = Object.keys(edits()).length === 0; renderCode(); } });
   $("compile").addEventListener("click", compile);
   document.querySelector(".ideas").addEventListener("click", (e) => { const b = e.target.closest("[data-idea]"); if (b) idea(b.dataset.idea); });
-  for (const t of document.querySelectorAll('[role="tab"]')) t.addEventListener("click", () => select(t.id.slice(4)));
 }
 
 start();

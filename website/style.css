@@ -128,3 +128,4 @@ table{width:100%;border-collapse:collapse;margin-top:32px;max-width:60em}td{padd
 .ws-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px clamp(24px,4vw,56px);padding-block:24px 72px}.ws-notes h2{font-size:22px;letter-spacing:-.01em}.ws-notes p{margin-top:8px;color:var(--soft);font-size:16px}
 @media(max-width:1100px){.ws{grid-template-columns:200px minmax(0,1fr)}.output{grid-column:1/-1}}
 @media(max-width:700px){.ws,.ws-notes{grid-template-columns:minmax(0,1fr)}.files{max-height:220px}.editor,.output{min-height:60vh}}
+#text>.loading{color:var(--soft);font-size:15px;padding:16px}

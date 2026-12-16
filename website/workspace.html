@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>LLMC workspace</title>
-<meta name="claude:search" content="An online workspace for LLMC: edit the plain-English specs of a task manager app, compile them with a hosted model, and see the generated code, the checks that ran and the running app.">
+<title>LLMC playground</title>
+<meta name="claude:search" content="An online playground for LLMC: edit the plain-English specs of a task manager app, compile them with a hosted model, and see the generated code, the checks that ran and the running app.">
 <meta name="description" content="Edit the specs of a small React app in plain English, compile them with LLMC in the browser, and see the generated code and the running app.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect y='3' width='16' height='10' rx='3' fill='%23ffe14f'/%3E%3Cpath d='M4 8h8' stroke='%230f2a21' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&amp;display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261216">
 </head>
 <body class="ws-page">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="home" href="index.html"><b>LLMC</b></a><nav aria-label="Site"><a href="index.html#how">How it works</a><a href="try.html">Try it</a><a href="https://github.com/shem8/llmc">GitHub</a><a class="button" href="workspace.html" aria-current="page">Workspace</a></nav></header>
+<header class="top"><a class="home" href="index.html"><b>LLMC</b></a><nav aria-label="Site"><a href="index.html#why">Why</a><a href="index.html#how">How it works</a><a href="index.html#benefits">Benefits</a><a href="https://github.com/shem8/llmc">GitHub</a><a href="try.html">Install</a><a class="button" href="workspace.html" aria-current="page">Playground</a></nav></header>
 <main id="main">
 <section class="ws-intro">
   <h1>Change the app by changing its words</h1>
@@ -28,12 +28,12 @@
   </div>
 </section>
 
-<section class="ws" aria-label="Workspace">
+<section class="ws" aria-label="Playground">
   <nav class="files" aria-label="Files"><p class="ws-label">Explorer</p><ul id="files" role="tree" aria-label="Project files"><li class="loading">Loading…</li></ul></nav>
 
   <div class="editor">
     <div class="bar"><p id="path" class="ws-label">spec</p></div>
-    <div id="text" class="monaco"></div>
+    <div id="text" class="monaco"><p class="loading">Loading the editor…</p></div>
     <div class="bar run"><button type="button" class="strong" id="compile" disabled>Save</button><p id="status" role="status">Edit a spec, then save.</p></div>
   </div>
 
@@ -52,10 +52,10 @@
 <section class="ws-notes">
   <div><h2>How this runs</h2><p>Your edit goes to LLMC on a Cloudflare server. It compiles with <code>qwen2.5-coder-32b</code> on Workers AI, at temperature 0, and checks every file with TypeScript and its contracts before building. An edit someone already compiled comes back from the cache in a moment.</p></div>
   <div><h2>When it fails</h2><p>That is part of it. If the model writes something that breaks a contract or does not type-check, LLMC rejects it and keeps the last working app. The Log tab shows what was caught. Clearer words usually fix it.</p></div>
-  <div><h2>Limits</h2><p>Up to 4 changed specs at a time, a daily cap on new compilations, and a different model from the one on the <a href="try.html">Try it</a> page, so some code differs from the repository.</p></div>
+  <div><h2>Limits</h2><p>Up to 4 changed specs at a time, a daily cap on new compilations, and a different model from the one in the <a href="try.html">Install</a> guide, so some code differs from the repository.</p></div>
 </section>
 </main>
-<footer><b>LLMC</b><a href="try.html">Try it</a><a href="workspace.html">Workspace</a><a href="https://github.com/shem8/llmc">GitHub</a><a href="https://github.com/shem8/llmc/tree/main/docs">Docs</a><span>Early research. MIT license.</span></footer>
-<script src="workspace.js" type="module"></script>
+<footer><b>LLMC</b><a href="workspace.html">Playground</a><a href="try.html">Install</a><a href="https://github.com/shem8/llmc">GitHub</a><a href="https://github.com/shem8/llmc/tree/main/docs">Docs</a><span>Early research. MIT license.</span></footer>
+<script src="workspace.js?v=20261216" type="module"></script>
 </body>
 </html>
