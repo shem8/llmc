@@ -1,0 +1,18 @@
+{
+  "key": "sha256:a06f639a0cd534eee0b47a66419df08b6439b5ec67ad8132cea609dc670f8ed5",
+  "module_id": "styles/task-list",
+  "output": "styles/task-list.module.css",
+  "artifact_hash": "sha256:762ca3982175157cdf58656ac5795b3b11f42b758128612e241219b92b8139d7",
+  "interface_hash": "sha256:78eb2bf1e5e2feaa6812538dbbf684f601bbde2e06b7b525cfeefff81f940812",
+  "raw_hash": "sha256:2a3cacf23344610848435a1d0bab7bbdb15bda4937eebc180abdc014c0713cfc",
+  "companions": {
+    "styles/task-list.module.css.d.ts": "// Compiler-owned declarations for styles/task-list.\ndeclare const styles: {\n  readonly \"list\": string;\n};\nexport default styles;\n"
+  },
+  "provenance": {
+    "source_hash": "sha256:b80c93585ae01d86a904603b0aa3e10fa9ddc7d1064582b82a92dc7160efcfec",
+    "request_hash": "sha256:4e40e1d0b89974225b86f51a3e4c622ffebfb97a9e3973f64178c25b6a1cccc9",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

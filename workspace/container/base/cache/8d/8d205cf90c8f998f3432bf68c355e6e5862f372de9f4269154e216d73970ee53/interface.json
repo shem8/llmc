@@ -1,0 +1,11 @@
+{
+  "module_id": "functions/calculate-progress",
+  "declarations": [
+    {
+      "name": "calculateProgress",
+      "kind": "value",
+      "text": "export function calculateProgress(tasks: Task[]): number;"
+    }
+  ],
+  "behavioral_contracts": []
+}

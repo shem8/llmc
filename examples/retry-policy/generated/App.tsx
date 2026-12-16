@@ -1,4 +1,3 @@
-import type * as React from "react";
 import { retryDelay } from "./functions/retryDelay";
 import "./styles/global.css";
 

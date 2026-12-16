@@ -1,0 +1,12 @@
+import type * as React from "react";
+import styles from "../styles/empty-state.module.css";
+
+export function EmptyState(props: { title: string; message: string }): React.ReactNode {
+  const { title, message } = props;
+  return (
+    <div className={styles.empty} role="status">
+      <p className={styles.heading}>{title}</p>
+      <p className={styles.message}>{message}</p>
+    </div>
+  );
+}

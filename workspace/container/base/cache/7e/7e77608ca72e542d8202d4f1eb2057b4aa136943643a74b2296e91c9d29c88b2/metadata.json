@@ -1,0 +1,16 @@
+{
+  "key": "sha256:7e77608ca72e542d8202d4f1eb2057b4aa136943643a74b2296e91c9d29c88b2",
+  "module_id": "components/task-form",
+  "output": "components/TaskForm.tsx",
+  "artifact_hash": "sha256:05b84f8ca5f5d1f485bba549e9b19812943d033f5c17a1869280437a3d3af917",
+  "interface_hash": "sha256:5a7cc8e76a8b96a875ea37801c774eca4571e1fe1b2b909207e40f5c775765d4",
+  "raw_hash": "sha256:760bb2375c0abe3336d61bbe9eda0dfb36a2e0488536ba5bfd6fb54744b92bef",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:3e554af9ed9000905271cdb85d1f45122f285853922f3c25a405a08d6db05593",
+    "request_hash": "sha256:ada44b52742191f923748ed8cbdd236d90b9b8ee377f36ca108093e78e393f14",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

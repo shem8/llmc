@@ -1,0 +1,18 @@
+{
+  "key": "sha256:60ca667e639a88e93509c56ded5c08ec16e62cd923ff439bda6d4a8db0a9bf14",
+  "module_id": "styles/theme",
+  "output": "styles/theme.css",
+  "artifact_hash": "sha256:42a767e37aa61e4bf07a5fc8a0dd4596e55ba0a1f6dddf1f2fb83ea5f8f60666",
+  "interface_hash": "sha256:0c5c904575df5cc1ca351e74416f0f1a43e0e67bba91c972dc6cad85d3dafb33",
+  "raw_hash": "sha256:b6a0b299e15943bdc1db449a27a098238727bb76fe43a54eb257d7ede0206fa9",
+  "companions": {
+    "styles/theme.css.d.ts": "// Compiler-owned declarations for styles/theme.\nexport {};\n"
+  },
+  "provenance": {
+    "source_hash": "sha256:6b1fe60d55de626a386abedf8e8bed1614842142d6d036da6be849fca82dd444",
+    "request_hash": "sha256:467dab90b0d7d5ec144b6152c4527ae345a983a60abbedc437bdbcfe5a0954f2",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

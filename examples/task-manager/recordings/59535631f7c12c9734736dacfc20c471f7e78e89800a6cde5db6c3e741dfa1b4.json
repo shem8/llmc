@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \".empty {\\n  display: block;\\n  text-align: center;\\n  padding: var(--space-xl);\\n  border: 1px dashed var(--color-border);\\n  border-radius: var(--radius-md);\\n}\\n\\n.heading {\\n  font-weight: 600;\\n}\\n\\n.message {\\n  color: var(--color-text-secondary);\\n}\\n\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 797,
-  "output_tokens": 99,
-  "duration_ms": 16230,
-  "retries": 0
-}

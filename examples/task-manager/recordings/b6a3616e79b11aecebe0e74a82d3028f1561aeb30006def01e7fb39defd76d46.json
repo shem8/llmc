@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \":root {\\n  --color-background: #f4f5f7;\\n  --color-surface: #ffffff;\\n  --color-border: #d9dce3;\\n  --color-text: #1c2130;\\n  --color-text-secondary: #5a6275;\\n  --color-primary: #3454d1;\\n  --color-primary-hover: #2741a8;\\n  --color-on-primary: #ffffff;\\n  --color-success: #1f7a4d;\\n  --color-danger: #b3261e;\\n  --color-danger-hover: #8c1d17;\\n  --color-focus: #7b93f5;\\n  --space-xs: 4px;\\n  --space-sm: 8px;\\n  --space-md: 16px;\\n  --space-lg: 24px;\\n  --space-xl: 40px;\\n  --radius-sm: 6px;\\n  --radius-md: 10px;\\n  --font-family: system-ui, sans-serif;\\n}\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 1019,
-  "output_tokens": 268,
-  "duration_ms": 34918,
-  "retries": 0
-}

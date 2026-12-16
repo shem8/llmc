@@ -1,0 +1,11 @@
+{
+  "module_id": "functions/calculate-statistics",
+  "declarations": [
+    {
+      "name": "calculateStatistics",
+      "kind": "value",
+      "text": "export function calculateStatistics(tasks: Task[]): Statistics;"
+    }
+  ],
+  "behavioral_contracts": []
+}

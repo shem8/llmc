@@ -1,0 +1,16 @@
+{
+  "key": "sha256:a78a635abe892c3690de28110b20b6762eee6c2e59bcf3162274fa68edbdfd0a",
+  "module_id": "models/task-view",
+  "output": "models/taskView.ts",
+  "artifact_hash": "sha256:32e6b8080f2b56fe96cc8df9e0770253915553850932e5c4a4fcaa88524637d1",
+  "interface_hash": "sha256:7daf4028cafb7806cdf7f2e4dcab650c342ef3bed8f63c24a9ccfc21a239f5de",
+  "raw_hash": "sha256:1fe994b0e22bfb50dedbb5378aba5209d0ff4a739cc3790051210fa99c3ce9e8",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:bb8602a11de4f6366c25042ea0f3665eac2b7e9ee1c88f746f7cc6c7f7b31bfe",
+    "request_hash": "sha256:8db7918d307521c471d57623b57e486cd8952941b390a60f899fc207bb948839",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

@@ -1,0 +1,15 @@
+.empty {
+  display: block;
+  text-align: center;
+  padding: var(--space-xl);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.empty .heading {
+  font-weight: 600;
+}
+
+.empty .message {
+  color: var(--color-text-secondary);
+}

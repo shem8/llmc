@@ -26,13 +26,13 @@ describe("TaskCard", () => {
     expect(heading.textContent).toBe("Write tests");
   });
 
-  it("displays an unchecked checkbox for a pending task", () => {
+  it("renders an unchecked checkbox for a pending task", () => {
     render(<TaskCard task={pendingTask} onToggle={vi.fn()} onDelete={vi.fn()} />);
     const checkbox = screen.getByRole("checkbox");
     expect((checkbox as HTMLInputElement).checked).toBe(false);
   });
 
-  it("displays a checked checkbox for a completed task", () => {
+  it("renders a checked checkbox for a completed task", () => {
     render(<TaskCard task={completedTask} onToggle={vi.fn()} onDelete={vi.fn()} />);
     const checkbox = screen.getByRole("checkbox");
     expect((checkbox as HTMLInputElement).checked).toBe(true);

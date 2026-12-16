@@ -7,6 +7,6 @@
   border-radius: var(--radius-md);
 }
 
-.form :last-child {
+.form > :last-child {
   justify-self: start;
 }

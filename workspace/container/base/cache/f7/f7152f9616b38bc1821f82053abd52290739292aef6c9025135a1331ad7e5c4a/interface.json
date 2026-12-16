@@ -1,0 +1,11 @@
+{
+  "module_id": "pages/statistics",
+  "declarations": [
+    {
+      "name": "Statistics",
+      "kind": "value",
+      "text": "export function Statistics(): React.ReactNode;"
+    }
+  ],
+  "behavioral_contracts": []
+}

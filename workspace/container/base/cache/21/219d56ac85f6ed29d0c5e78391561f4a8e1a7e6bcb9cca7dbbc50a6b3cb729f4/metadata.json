@@ -1,0 +1,16 @@
+{
+  "key": "sha256:219d56ac85f6ed29d0c5e78391561f4a8e1a7e6bcb9cca7dbbc50a6b3cb729f4",
+  "module_id": "functions/calculate-statistics",
+  "output": "functions/calculateStatistics.ts",
+  "artifact_hash": "sha256:f99f2d5238d9e5ab46b6add68347f1b45988cf499771b4bc2697ef3ef08ba621",
+  "interface_hash": "sha256:b22427afa88af3db9629d706020853036dd8a517836fc5b7972ce88480d232d5",
+  "raw_hash": "sha256:125a8e1fabd74ffc5ea3270b8252414b99efd990ed93aeefde9bd116830bb258",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:d01b7cb38e7caf99c94353a92225f84acf2fb66821460b2ff1091b18d3327547",
+    "request_hash": "sha256:8c669aa10be52cba49dfb7a51cee11fd75ef8a267b03f0cb15584e625bb1b7cd",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

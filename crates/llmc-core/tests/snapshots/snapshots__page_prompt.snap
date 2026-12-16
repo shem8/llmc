@@ -12,10 +12,12 @@ Do not duplicate imported functionality.
 Do not invent unrelated behavior.
 Do not introduce runtime AI dependencies.
 Return a structured compilation result.
-If required behavior is materially ambiguous and no documented default applies, return a diagnostic.
+When the specification asks for something but leaves a detail of it open, such as a size, a color, a label, the drawing of an icon or the handling of an edge case, choose what a careful developer would choose. Add nothing the specification does not ask for.
+Return an ambiguity diagnostic only when two reasonable readings would produce clearly different behavior or data and neither the specification nor the defaults decides between them.
 
 Target: strict TypeScript, React 19 with the automatic JSX runtime, React Router 7, CSS Modules and plain CSS.
 You produce the complete source text of exactly one file.
+Draw an icon or simple picture that the specification describes as an inline outline SVG made of a few basic shapes, with `fill="none"`, `stroke="currentColor"` and `aria-hidden="true"`, so that it is recognizable at 48 pixels.
 
 Module type: page.
 Generate one React function component written as `export function Name()`.
@@ -81,7 +83,7 @@ export interface Task { id: string; done: boolean }
 
 Respond with one JSON object and nothing else.
 On success: {"status":"success","code":"<complete file source>"}
-If a necessary behavior is ambiguous: {"status":"error","diagnostics":[{"code":"AMBIGUOUS_SPEC","message":"<what is undefined>"}]}
+If the specification is ambiguous in that sense: {"status":"error","diagnostics":[{"code":"AMBIGUOUS_SPEC","message":"<what is undefined>"}]}
 The `code` string is the raw file content with normal line breaks and indentation. Do not wrap it in Markdown fences.
 
 # Specification

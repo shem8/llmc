@@ -1,0 +1,11 @@
+{
+  "module_id": "functions/search-tasks",
+  "declarations": [
+    {
+      "name": "searchTasks",
+      "kind": "value",
+      "text": "export function searchTasks(tasks: Task[], query: string): Task[];"
+    }
+  ],
+  "behavioral_contracts": []
+}

@@ -1,0 +1,16 @@
+{
+  "key": "sha256:ad1ab5688da39ca18573b5c4593bb1b2d377997ca338af9924e6a5fa4671feb0",
+  "module_id": "components/task-card",
+  "output": "components/TaskCard.tsx",
+  "artifact_hash": "sha256:e063f151a871b714e56e1084c5393219c500e8cd599a93389c31764589b7bb4f",
+  "interface_hash": "sha256:07c5f6f13953c808f453fd5f1346e5ab06f3c7a7824ffdd98eaa025bd27bedc6",
+  "raw_hash": "sha256:bb777851dbf2eec2ce4a346f19623610abac4a5e46c502497aafb541d3765244",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:cfcc4b8fc9a06b1974ebfdd242640a4d2d7eef935ae75bed6bf86ddf75fc47c0",
+    "request_hash": "sha256:384204656be21650bb171e368ec0f3d18b84ac1716b621a998ffcc71bf13f59a",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

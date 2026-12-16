@@ -34,11 +34,6 @@
   height: 20px;
   flex-shrink: 0;
   accent-color: var(--color-primary);
-  outline: none;
-}
-
-.checkbox:focus-visible {
-  outline: 3px solid var(--color-focus);
 }
 
 .deleteButton {
@@ -48,13 +43,13 @@
   border-radius: var(--radius-sm);
   padding: var(--space-xs) var(--space-sm);
   cursor: pointer;
-  outline: none;
 }
 
 .deleteButton:hover {
   border-color: var(--color-danger);
 }
 
+.checkbox:focus-visible,
 .deleteButton:focus-visible {
   outline: 3px solid var(--color-focus);
 }

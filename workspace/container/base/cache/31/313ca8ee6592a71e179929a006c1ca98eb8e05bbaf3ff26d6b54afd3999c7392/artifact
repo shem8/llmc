@@ -1,0 +1,16 @@
+.card {
+  padding: var(--space-lg);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.label {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.value {
+  font-size: 32px;
+  font-weight: 700;
+}

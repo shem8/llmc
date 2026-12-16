@@ -1,0 +1,16 @@
+{
+  "key": "sha256:fb60d9ff08e7e264b2d7c11f3a333827655ffa042e47505b290b11806c3f6bf0",
+  "module_id": "functions/validate-task",
+  "output": "functions/validateTask.ts",
+  "artifact_hash": "sha256:f5b8a76e264afac22499c9693f773316ce41f19461b9191243c3c1a7842964fc",
+  "interface_hash": "sha256:aedf42c10b73169f7727b859a9d9ccd19b8e017caa33d8cec0425c86d8b72cfc",
+  "raw_hash": "sha256:cde6d004eec7f3b1edf86c030bda82d158cce53d2e21f8d2611be64dd58526d0",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:d65bce977cfe7788b318340b65089e86f1f10ba2e91f665442f29a9935bdbb4b",
+    "request_hash": "sha256:ab0954e135c04cb725913cc96fdecee6372e8256385b7163549029d7290d5706",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

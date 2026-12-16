@@ -1,8 +1,8 @@
 .navbar {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   gap: var(--space-md);
   padding: var(--space-md) var(--space-lg);
   background-color: var(--color-surface);
@@ -32,8 +32,8 @@
 }
 
 .link.active {
-  color: var(--color-primary);
-  background-color: var(--color-background);
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
 }
 
 .link:focus-visible {

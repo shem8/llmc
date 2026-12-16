@@ -1,0 +1,16 @@
+{
+  "key": "sha256:a0cfd6167f483a9d057e45854f7b9eff9d3a37a658b33eb596632d427ba0d195",
+  "module_id": "components/button",
+  "output": "components/Button.tsx",
+  "artifact_hash": "sha256:32257bfa8a8025a39b76661da03231ffb4a46e2b5e878bbe6eeaeecc1ceb937b",
+  "interface_hash": "sha256:001e656ee6f205f5c9023d9964b63eee052c08f390edda43b9a72b2302e9ab79",
+  "raw_hash": "sha256:bf414cfa2ebb516488293df701213d95ecaeef0a7453db105311262071418411",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:cfcf254afd0d528c227aa2274790d6a56e80b48572cefbd01b02020e75a353cf",
+    "request_hash": "sha256:2500bc20ba62ec1734b03d7650075ad158bee406e61f1342780d00498e84ce7f",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

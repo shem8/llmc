@@ -1,0 +1,18 @@
+{
+  "key": "sha256:019756481d1b61cea8684451c28fd3c657eb60b5a1846fb2e309fff17b2c00dc",
+  "module_id": "styles/button",
+  "output": "styles/button.module.css",
+  "artifact_hash": "sha256:613d4be082f0114eeb2031c789dbac4cadcdd1d93c49a90661a33d44690bc4ea",
+  "interface_hash": "sha256:dd51543885b1d07749e8395058b7fe5fa561ee5805faa4a3300f9587c0a3e3d7",
+  "raw_hash": "sha256:16e44574a51e88c2f3e1f42fcd12094ca92cba8408915ad078f709c4bca64531",
+  "companions": {
+    "styles/button.module.css.d.ts": "// Compiler-owned declarations for styles/button.\ndeclare const styles: {\n  readonly \"button\": string;\n  readonly \"danger\": string;\n  readonly \"primary\": string;\n  readonly \"secondary\": string;\n};\nexport default styles;\n"
+  },
+  "provenance": {
+    "source_hash": "sha256:7654ba4c0613357c908d8f6f607d2f85635c79a6a676c6f10403752bafcae13f",
+    "request_hash": "sha256:d17d89dbd92a2b451f4719c3e905a5d4adb472ce85577b5ec58bd044864dc7de",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

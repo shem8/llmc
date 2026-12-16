@@ -1,0 +1,16 @@
+{
+  "key": "sha256:89ef7d17ef4a9d3252bd6214ef312c25e06bd25f58156b3bbb7fdd4a3f2966a5",
+  "module_id": "components/filter-bar",
+  "output": "components/FilterBar.tsx",
+  "artifact_hash": "sha256:f7d97e7d21b5e735ece397d084c11cc9dbf6f5215cf9b7849f3a9be3365a7510",
+  "interface_hash": "sha256:dc8927750c475652be5b6f377d55b11bc64225b594d49d294e424b4b54577944",
+  "raw_hash": "sha256:79913c598b58c29518a86e6bf8c74c756f78c9f355b13efdd3cabf7eae7b2b9c",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:20d497863b1228e6e0e8f9502e452929e39196e8abd40eb3dc6ad842eda768bf",
+    "request_hash": "sha256:c05261453680e40237393f373b955fb74b8e2dda0313302cb55ad5316d3926fa",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

@@ -1,0 +1,11 @@
+{
+  "module_id": "components/dashboard-header",
+  "declarations": [
+    {
+      "name": "DashboardHeader",
+      "kind": "value",
+      "text": "export function DashboardHeader(props: { statistics: Statistics }): React.ReactNode;"
+    }
+  ],
+  "behavioral_contracts": []
+}

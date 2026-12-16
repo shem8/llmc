@@ -1,0 +1,31 @@
+{
+  "module_id": "styles/navbar",
+  "declarations": [
+    {
+      "name": "navbar",
+      "kind": "css-class",
+      "text": "navbar"
+    },
+    {
+      "name": "brand",
+      "kind": "css-class",
+      "text": "brand"
+    },
+    {
+      "name": "links",
+      "kind": "css-class",
+      "text": "links"
+    },
+    {
+      "name": "link",
+      "kind": "css-class",
+      "text": "link"
+    },
+    {
+      "name": "active",
+      "kind": "css-class",
+      "text": "active"
+    }
+  ],
+  "behavioral_contracts": []
+}

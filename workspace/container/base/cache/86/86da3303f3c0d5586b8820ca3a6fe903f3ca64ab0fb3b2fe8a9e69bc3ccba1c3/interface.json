@@ -1,0 +1,16 @@
+{
+  "module_id": "styles/statistics",
+  "declarations": [
+    {
+      "name": "page",
+      "kind": "css-class",
+      "text": "page"
+    },
+    {
+      "name": "grid",
+      "kind": "css-class",
+      "text": "grid"
+    }
+  ],
+  "behavioral_contracts": []
+}

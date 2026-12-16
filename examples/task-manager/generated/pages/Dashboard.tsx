@@ -17,11 +17,11 @@ export function Dashboard(): React.ReactNode {
   const [status, setStatus] = useState<StatusFilter>("all");
   const [direction, setDirection] = useState<SortDirection>("newest");
 
+  const statistics = calculateStatistics(tasks);
+
   const filteredTasks = filterTasks(tasks, status);
   const searchedTasks = searchTasks(filteredTasks, search);
   const sortedTasks = sortTasks(searchedTasks, direction);
-
-  const statistics = calculateStatistics(tasks);
 
   return (
     <main className={styles.page}>

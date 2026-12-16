@@ -1,0 +1,40 @@
+import { type Task } from "../models/task";
+
+export function parseTasks(stored: string | null): Task[] {
+  if (stored === null) {
+    return [];
+  }
+
+  let tasks: unknown;
+  try {
+    tasks = JSON.parse(stored);
+  } catch {
+    return [];
+  }
+
+  if (!Array.isArray(tasks)) {
+    return [];
+  }
+
+  const isValidTask = (task: unknown): task is Task => {
+    if (typeof task !== "object" || task === null) {
+      return false;
+    }
+
+    const { id, title, description, status, createdAt, completedAt } = task as Record<
+      string,
+      unknown
+    >;
+
+    return (
+      typeof id === "string" &&
+      typeof title === "string" &&
+      typeof description === "string" &&
+      (status === "pending" || status === "completed") &&
+      typeof createdAt === "string" &&
+      (typeof completedAt === "string" || completedAt === null)
+    );
+  };
+
+  return tasks.every(isValidTask) ? (tasks as Task[]) : [];
+}

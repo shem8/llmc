@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \".card {\\n  padding: var(--space-lg);\\n  background-color: var(--color-surface);\\n  border: 1px solid var(--color-border);\\n  border-radius: var(--radius-md);\\n}\\n\\n.label {\\n  color: var(--color-text-secondary);\\n  font-size: 14px;\\n}\\n\\n.value {\\n  font-size: 32px;\\n  font-weight: 700;\\n}\\n\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 799,
-  "output_tokens": 117,
-  "duration_ms": 17633,
-  "retries": 0
-}

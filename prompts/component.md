@@ -4,3 +4,4 @@ Render only what the specification describes. Use the `styles` object of the imp
 Write one class as `className={styles.name}`.
 Write several classes as `className={`${styles.first} ${styles.second}`}`.
 Write a class selected by a variable as `className={styles[variable]}`.
+A control with visible text is named by that text. Do not give it an `aria-label`.

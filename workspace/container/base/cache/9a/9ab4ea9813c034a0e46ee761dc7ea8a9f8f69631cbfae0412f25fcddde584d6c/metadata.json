@@ -1,0 +1,16 @@
+{
+  "key": "sha256:9ab4ea9813c034a0e46ee761dc7ea8a9f8f69631cbfae0412f25fcddde584d6c",
+  "module_id": "components/task-list",
+  "output": "components/TaskList.tsx",
+  "artifact_hash": "sha256:a8e4238f21169f52a6f5d39384da88dbfca587565fbe0bdd2ae3776da9c267f0",
+  "interface_hash": "sha256:25902e0a929796e22178c22e0b56da0a498a47e75c9d47c8ad91120d4d29ed6b",
+  "raw_hash": "sha256:4579d1d57c1c3b21c9018e94824373f7976b60cd269e5b72fd0a1c7b7e0e2900",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:2af3212cfa672f23816d5a3492654f0b1a34368fc9fb8911cf385620fab5dae3",
+    "request_hash": "sha256:765c8c39f92b985b623e3d39a8b775d1962f7e6c72cdaf0b5c89b7e8f01accae",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

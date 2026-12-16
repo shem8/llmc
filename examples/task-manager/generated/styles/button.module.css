@@ -12,30 +12,30 @@
   outline-offset: 2px;
 }
 
-.button.primary {
+.primary {
   background-color: var(--color-primary);
   color: var(--color-on-primary);
 }
 
-.button.primary:hover {
+.primary:hover {
   background-color: var(--color-primary-hover);
 }
 
-.button.secondary {
+.secondary {
   background-color: var(--color-surface);
   color: var(--color-text);
   border-color: var(--color-border);
 }
 
-.button.secondary:hover {
+.secondary:hover {
   background-color: var(--color-background);
 }
 
-.button.danger {
+.danger {
   background-color: var(--color-danger);
   color: var(--color-on-primary);
 }
 
-.button.danger:hover {
+.danger:hover {
   background-color: var(--color-danger-hover);
 }

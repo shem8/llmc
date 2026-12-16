@@ -1,0 +1,21 @@
+{
+  "module_id": "styles/statistics-card",
+  "declarations": [
+    {
+      "name": "card",
+      "kind": "css-class",
+      "text": "card"
+    },
+    {
+      "name": "label",
+      "kind": "css-class",
+      "text": "label"
+    },
+    {
+      "name": "value",
+      "kind": "css-class",
+      "text": "value"
+    }
+  ],
+  "behavioral_contracts": []
+}

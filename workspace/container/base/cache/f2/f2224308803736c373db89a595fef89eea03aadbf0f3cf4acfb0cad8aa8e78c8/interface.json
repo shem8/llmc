@@ -1,0 +1,11 @@
+{
+  "module_id": "styles/task-form",
+  "declarations": [
+    {
+      "name": "form",
+      "kind": "css-class",
+      "text": "form"
+    }
+  ],
+  "behavioral_contracts": []
+}

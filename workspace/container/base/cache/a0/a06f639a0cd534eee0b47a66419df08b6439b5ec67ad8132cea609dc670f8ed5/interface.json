@@ -1,0 +1,11 @@
+{
+  "module_id": "styles/task-list",
+  "declarations": [
+    {
+      "name": "list",
+      "kind": "css-class",
+      "text": "list"
+    }
+  ],
+  "behavioral_contracts": []
+}
