@@ -79,6 +79,7 @@ async function compile(files) {
 
     const plan = await run(["-p", dir, "plan"], dir);
     const build = await run(["-p", dir, "build"], dir);
+    if (build.code === null) return { status: 503, body: { ok: false, error: "The compiler stopped before it finished. Press Save to try again." } };
     const after = await tree(join(dir, "generated"));
     const changed = [];
     for (const path of new Set([...Object.keys(generated), ...Object.keys(after)])) {

@@ -134,9 +134,10 @@ async function compile(request: Request, env: Env, headers: Record<string, strin
 
   const { dist, ...rest } = result;
   const body = { ...rest, preview: result.ok && dist ? await storePreview(env, id, dist) : null };
-  // A rejected build is the answer for this text, so it is kept too; an outage is not.
-  const outage = Boolean(result.error) || /LLMC40[1267]/.test(result.log ?? ""); // unreachable, no model, timeout, HTTP
-  if (!outage) await env.KV.put(`r:${id}`, JSON.stringify(body), { expirationTtl: MONTH });
+  // A rejected build is the answer for this text, so it is kept too. A run that stopped
+  // without a diagnostic, or an outage (unreachable, no model, timeout, HTTP), is not.
+  const rejected = /error\[LLMC\d+\]/.test(result.log ?? "") && !/LLMC40[1267]/.test(result.log ?? "");
+  if (result.ok || (!result.error && rejected)) await env.KV.put(`r:${id}`, JSON.stringify(body), { expirationTtl: MONTH });
   return json({ ...body, cached: false }, 200, headers);
 }
 
