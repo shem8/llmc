@@ -1,0 +1,17 @@
+import type { ReactNode } from "react";
+import { type Statistics } from "../models/statistics";
+import styles from "../styles/dashboard.module.css";
+import { ProgressBar } from "./ProgressBar";
+
+export function DashboardHeader(props: { statistics: Statistics }): ReactNode {
+  const { total, completed } = props.statistics;
+  return (
+    <>
+      <h1 className={styles.page}>My Tasks</h1>
+      <p className={styles.summary}>
+        {completed} of {total} tasks completed
+      </p>
+      <ProgressBar value={props.statistics.completionPercentage} label="Completion" />
+    </>
+  );
+}

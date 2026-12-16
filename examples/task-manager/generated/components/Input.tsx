@@ -1,4 +1,4 @@
-import type * as React from "react";
+import React from "react";
 import styles from "../styles/input.module.css";
 
 export function Input(props: {

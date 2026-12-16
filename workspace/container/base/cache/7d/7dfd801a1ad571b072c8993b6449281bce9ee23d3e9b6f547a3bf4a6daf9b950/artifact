@@ -1,0 +1,81 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { TaskCard } from "../components/TaskCard";
+import type { Task } from "../models/task";
+
+describe("TaskCard", () => {
+  it("displays the title as a level-three heading", () => {
+    const task: Task = {
+      id: "a",
+      title: "Write tests",
+      description: "",
+      status: "pending",
+      createdAt: new Date().toISOString(),
+      completedAt: null,
+    };
+    render(<TaskCard task={task} onToggle={vi.fn()} onDelete={vi.fn()} />);
+    const heading = screen.getByRole("heading", { level: 3 });
+    expect(heading.textContent).toBe("Write tests");
+  });
+
+  it("renders the checkbox unchecked for a pending task", () => {
+    const task: Task = {
+      id: "a",
+      title: "Write tests",
+      description: "",
+      status: "pending",
+      createdAt: new Date().toISOString(),
+      completedAt: null,
+    };
+    render(<TaskCard task={task} onToggle={vi.fn()} onDelete={vi.fn()} />);
+    const checkbox = screen.getByRole("checkbox") as HTMLInputElement;
+    expect(checkbox.checked).toBe(false);
+  });
+
+  it("renders the checkbox checked for a completed task", () => {
+    const task: Task = {
+      id: "a",
+      title: "Write tests",
+      description: "",
+      status: "completed",
+      createdAt: new Date().toISOString(),
+      completedAt: new Date().toISOString(),
+    };
+    render(<TaskCard task={task} onToggle={vi.fn()} onDelete={vi.fn()} />);
+    const checkbox = screen.getByRole("checkbox") as HTMLInputElement;
+    expect(checkbox.checked).toBe(true);
+  });
+
+  it("calls onToggle with the task id when the checkbox is clicked", async () => {
+    const task: Task = {
+      id: "a",
+      title: "Write tests",
+      description: "",
+      status: "pending",
+      createdAt: new Date().toISOString(),
+      completedAt: null,
+    };
+    const onToggle = vi.fn();
+    render(<TaskCard task={task} onToggle={onToggle} onDelete={vi.fn()} />);
+    const checkbox = screen.getByRole("checkbox");
+    await userEvent.click(checkbox);
+    expect(onToggle).toHaveBeenCalledWith("a");
+  });
+
+  it("calls onDelete with the task id when the delete button is clicked", async () => {
+    const task: Task = {
+      id: "a",
+      title: "Write tests",
+      description: "",
+      status: "pending",
+      createdAt: new Date().toISOString(),
+      completedAt: null,
+    };
+    const onDelete = vi.fn();
+    render(<TaskCard task={task} onToggle={vi.fn()} onDelete={onDelete} />);
+    const button = screen.getByRole("button");
+    await userEvent.click(button);
+    expect(onDelete).toHaveBeenCalledWith("a");
+  });
+});

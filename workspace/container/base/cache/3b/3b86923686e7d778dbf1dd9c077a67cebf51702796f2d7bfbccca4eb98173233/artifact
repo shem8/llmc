@@ -1,0 +1,55 @@
+.card {
+  display: flex;
+  align-items: center;
+  padding: var(--space-sm);
+  gap: var(--space-xs);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.card .content {
+  flex: 1;
+  min-width: 0;
+}
+
+.card .title {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.card .completed {
+  text-decoration: line-through;
+  color: var(--color-text-secondary);
+}
+
+.card .description {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  overflow-wrap: break-word;
+}
+
+.card .checkbox {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+}
+
+.card .deleteButton {
+  background-color: transparent;
+  color: var(--color-danger);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-xs) var(--space-sm);
+  cursor: pointer;
+}
+
+.card .deleteButton:hover {
+  border-color: var(--color-danger);
+}
+
+.card .checkbox:focus-visible,
+.card .deleteButton:focus-visible {
+  outline: 3px solid var(--color-focus);
+}

@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \".form {\\n  display: grid;\\n  gap: var(--space-md);\\n  padding: var(--space-md);\\n  background-color: var(--color-surface);\\n  border: 1px solid var(--color-border);\\n  border-radius: var(--radius-md);\\n}\\n\\n.form > :last-child {\\n  justify-self: start;\\n}\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 918,
-  "output_tokens": 95,
-  "duration_ms": 16670,
-  "retries": 0
-}

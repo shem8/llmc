@@ -1,0 +1,18 @@
+{
+  "key": "sha256:78836353d476fef346d056e5a156affae31b5a76089ceb38613d735b53b8cc96",
+  "module_id": "styles/empty-state",
+  "output": "styles/empty-state.module.css",
+  "artifact_hash": "sha256:3619e29c9c23fece37088501ac8874dc1941a9ffff26c6d1450d244fbb931229",
+  "interface_hash": "sha256:90d2c9536ff9103be99afc2808cd8cc6db6258ebd2880bb4881accfaeb7206f5",
+  "raw_hash": "sha256:17ee5a635e2034699bd5d34afc93b6b435d2706be2b046346676be831811bd22",
+  "companions": {
+    "styles/empty-state.module.css.d.ts": "// Compiler-owned declarations for styles/empty-state.\ndeclare const styles: {\n  readonly \"empty\": string;\n  readonly \"heading\": string;\n  readonly \"message\": string;\n};\nexport default styles;\n"
+  },
+  "provenance": {
+    "source_hash": "sha256:94c55af0547fe706f95f95f2c058d214ed105374655c55c4451c5d128f0694a6",
+    "request_hash": "sha256:ef0aa325b9a5f6c43f6dfbe67ca8a189bcf59925833f6fa7e8295cc896a8d8f2",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

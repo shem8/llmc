@@ -29,24 +29,17 @@ export function TaskProvider({
   }, [tasks]);
 
   const addTask = (title: string, description: string): void => {
-    const newTask = createTask(
-      crypto.randomUUID(),
-      title,
-      description,
-      new Date().toISOString(),
-    );
+    const now = new Date().toISOString();
+    const newTask = createTask(crypto.randomUUID(), title, description, now);
     setTasks((prevTasks) => [...prevTasks, newTask]);
   };
 
   const toggleTask = (id: string): void => {
-    setTasks((prevTasks) => {
-      return prevTasks.map((task) => {
-        if (task.id === id) {
-          return toggleTaskStatus(task, new Date().toISOString());
-        }
-        return task;
-      });
-    });
+    setTasks((prevTasks) =>
+      prevTasks.map((task) =>
+        task.id === id ? toggleTaskStatus(task, new Date().toISOString()) : task,
+      ),
+    );
   };
 
   const deleteTask = (id: string): void => {

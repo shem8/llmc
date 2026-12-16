@@ -1,0 +1,18 @@
+{
+  "key": "sha256:3eacef7228b33db2b370af052de7e579b19ab4817e4b1ad31cc3f7f69740b01d",
+  "module_id": "styles/filter-bar",
+  "output": "styles/filter-bar.module.css",
+  "artifact_hash": "sha256:ab9cc0978e65b4c5e958a9d2edeba32b056b691da25604704af487870f37bcab",
+  "interface_hash": "sha256:fd48dd42ac04825cee3de6cc41f398fa79c08f03708d4c41e339a9c1890ac3f5",
+  "raw_hash": "sha256:1f78e557e7d1a97a0eca788d87b29bf5be19c34af1ff26780306e4ad827b60bf",
+  "companions": {
+    "styles/filter-bar.module.css.d.ts": "// Compiler-owned declarations for styles/filter-bar.\ndeclare const styles: {\n  readonly \"active\": string;\n  readonly \"bar\": string;\n  readonly \"group\": string;\n  readonly \"option\": string;\n  readonly \"sort\": string;\n};\nexport default styles;\n"
+  },
+  "provenance": {
+    "source_hash": "sha256:e21ae02c1fb432b63266ddfe2fca0926c3b2e025bc9eae4be26064d207ca644a",
+    "request_hash": "sha256:20c7bf921b35897cf8f8ba9a8016bd8cdfc1c2522eb251b641eaa96c81b2444b",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

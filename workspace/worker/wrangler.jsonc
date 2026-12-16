@@ -17,7 +17,7 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LlmcContainer"] }],
   "kv_namespaces": [{ "binding": "KV", "id": "5962ad251e194392935729f049d18cb8" }],
   "vars": {
-    "BASE_VERSION": "4",
+    "BASE_VERSION": "5",
     "DAILY_CAP": "300",
     "HOURLY_PER_IP": "15",
     "ALLOWED_ORIGINS": "https://llmc.shem.dev"

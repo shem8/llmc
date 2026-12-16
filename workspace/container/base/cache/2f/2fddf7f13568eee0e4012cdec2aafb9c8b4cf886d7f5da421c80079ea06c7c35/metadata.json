@@ -1,0 +1,18 @@
+{
+  "key": "sha256:2fddf7f13568eee0e4012cdec2aafb9c8b4cf886d7f5da421c80079ea06c7c35",
+  "module_id": "styles/navbar",
+  "output": "styles/navbar.module.css",
+  "artifact_hash": "sha256:575b0f7f69371986ef0086142c7efc78c9e9079f6eaaf6a65b35c5a63ed9e6a7",
+  "interface_hash": "sha256:864dffddeb6751431693f94c5243f5d61e9da51f43cfb10ac07e7bfae64654c0",
+  "raw_hash": "sha256:1090bd4689d5bf92fb3c2a9aa918f22127acef5f01d0f9ecdf6ad2e85e57f6e8",
+  "companions": {
+    "styles/navbar.module.css.d.ts": "// Compiler-owned declarations for styles/navbar.\ndeclare const styles: {\n  readonly \"active\": string;\n  readonly \"brand\": string;\n  readonly \"link\": string;\n  readonly \"links\": string;\n  readonly \"navbar\": string;\n};\nexport default styles;\n"
+  },
+  "provenance": {
+    "source_hash": "sha256:3526a5bf928d6df9531649d366554a16d97f32ac4f87900751249647485dd2ad",
+    "request_hash": "sha256:d027e89a9fc9a6aa46a78cb2bc3ac5f965f922b505a98881192a0df6e9d5390f",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

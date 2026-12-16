@@ -1,0 +1,16 @@
+{
+  "key": "sha256:166fb34d6b24abd6656a70fe23c00a2f03beac9bfbc7b9398ee1e7910e9b239e",
+  "module_id": "components/navbar",
+  "output": "components/Navbar.tsx",
+  "artifact_hash": "sha256:caac817954032e8c699421bad8c7b252e8f0987b6fb0116acef933cef1535622",
+  "interface_hash": "sha256:7366d4014b69329b9318fbbde9cc3a76d99b0c0132a0ae791af3bf949de8c15e",
+  "raw_hash": "sha256:89ab34e60c71acd66f1a8af60dd80821949201a71ba5217db043ffe21bc0cb2e",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:a6516030b17a6cc9f9bd7f30b4165aa1ff9f96332e76bd8cd099de53a8a6c8c4",
+    "request_hash": "sha256:3e42f24f367a6d82f213f33876c5f9eab7135a6b84673e84a1d5c27ea8755e7a",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

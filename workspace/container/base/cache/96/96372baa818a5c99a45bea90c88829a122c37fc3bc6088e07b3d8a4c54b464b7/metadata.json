@@ -1,0 +1,16 @@
+{
+  "key": "sha256:96372baa818a5c99a45bea90c88829a122c37fc3bc6088e07b3d8a4c54b464b7",
+  "module_id": "components/status-filter",
+  "output": "components/StatusFilterButtons.tsx",
+  "artifact_hash": "sha256:3b94eb1da401cd678c6b5b2ba38e06665fe263fbd28d4ad6b7494e6b72b86f80",
+  "interface_hash": "sha256:a42a390f6ce71cbd352e6353312034356cab1e9c4c86fe1ff8c5b2607d8c2e0e",
+  "raw_hash": "sha256:a60caefcf63ff38ee3812d3b8212028a33ad9ec7324da1c34ec0c441abc3917b",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:89fe592d48be06108e882bbf61833dcc0d90b9506d4c62278ce9bf60d0fc59b3",
+    "request_hash": "sha256:09defdedbc71ce1e0216ea76289feecfaa5494e7075d3b09c2ecd8d4fe43a219",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

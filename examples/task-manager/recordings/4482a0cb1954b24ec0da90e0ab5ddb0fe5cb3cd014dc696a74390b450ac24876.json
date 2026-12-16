@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"import { useTasks } from \\\"../state/TaskStore\\\";\\nimport { StatisticsCard } from \\\"../components/StatisticsCard\\\";\\nimport { ProgressBar } from \\\"../components/ProgressBar\\\";\\nimport { calculateStatistics } from \\\"../functions/calculateStatistics\\\";\\nimport styles from \\\"../styles/statistics.module.css\\\";\\nimport type * as React from \\\"react\\\";\\n\\nexport function Statistics(): React.ReactNode {\\n  const { tasks } = useTasks();\\n  const statistics = calculateStatistics(tasks);\\n\\n  return (\\n    <main className={styles.page}>\\n      <h1>Statistics</h1>\\n      <div className={styles.grid}>\\n        <StatisticsCard label=\\\"Total tasks\\\" value={statistics.total.toString()} />\\n        <StatisticsCard label=\\\"Completed tasks\\\" value={statistics.completed.toString()} />\\n        <StatisticsCard label=\\\"Pending tasks\\\" value={statistics.pending.toString()} />\\n        <StatisticsCard label=\\\"Completion rate\\\" value={`${statistics.completionPercentage}%`} />\\n      </div>\\n      <ProgressBar value={statistics.completionPercentage} label=\\\"Overall progress\\\" />\\n    </main>\\n  );\\n}\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 1260,
-  "output_tokens": 265,
-  "duration_ms": 35769,
-  "retries": 0
-}

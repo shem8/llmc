@@ -1,0 +1,16 @@
+{
+  "key": "sha256:9d2a5b34fb08ddf1b5c248365bd0b39107fba0f4749136135e7b49c611f4583d",
+  "module_id": "state/task-store",
+  "output": "state/TaskStore.tsx",
+  "artifact_hash": "sha256:e98fd656eb20caaac1dc7a12f683feb9b0bc1c2321df7534bde84cab9bd5f2d2",
+  "interface_hash": "sha256:d27a1a0481b66164cd2b2de78601acd5e71e42ea9011eb0e156adc44513e7ba1",
+  "raw_hash": "sha256:953b911d1882a6065ef8a51c6d722557b1e176c30118f8841fc1d256eeba9457",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:22f7591519edd17c34819f32b4804494ee2ed4196f3cda3c26c204dd71c429a5",
+    "request_hash": "sha256:3880aa9eaaccbbd0d3dd05aca150150310603e0229089a08211fa1acb585ec5a",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

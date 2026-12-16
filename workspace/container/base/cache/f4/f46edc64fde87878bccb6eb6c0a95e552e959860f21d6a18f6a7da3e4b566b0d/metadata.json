@@ -1,0 +1,18 @@
+{
+  "key": "sha256:f46edc64fde87878bccb6eb6c0a95e552e959860f21d6a18f6a7da3e4b566b0d",
+  "module_id": "styles/global",
+  "output": "styles/global.css",
+  "artifact_hash": "sha256:007c4ee1b4c8dc6e7717018cbac8c3339a7c8e2a580034fb3b0caa3cc711b3f5",
+  "interface_hash": "sha256:4691ef68a5afffe463cdfdb7dadf6986694e68b4e479deb2c70a6f060fffdcda",
+  "raw_hash": "sha256:82867c6958ac5fa137198d892b109eb9b50c43809c3fd120cfb0451ead281036",
+  "companions": {
+    "styles/global.css.d.ts": "// Compiler-owned declarations for styles/global.\nexport {};\n"
+  },
+  "provenance": {
+    "source_hash": "sha256:fe2bb0909aef5a89ecd39fe5b996949227ca568b499c14c67616d9c22a8550d2",
+    "request_hash": "sha256:80965572c701a7534b976784819d68ea0be624cca2b527fae9e500d427d69b71",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

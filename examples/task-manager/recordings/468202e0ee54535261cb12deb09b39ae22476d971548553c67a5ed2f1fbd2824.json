@@ -1,0 +1,7 @@
+{
+  "content": "{\n  \"code\": \"export function validateTask(title: string): string | null {\\n  const trimmedTitle = title.trim();\\n\\n  if (trimmedTitle.length === 0) {\\n    return \\\"Title is required\\\";\\n  }\\n\\n  if (trimmedTitle.length > 100) {\\n    return \\\"Title must be 100 characters or fewer\\\";\\n  }\\n\\n  return null;\\n}\",\n  \"status\": \"success\"\n}",
+  "prompt_tokens": 778,
+  "output_tokens": 104,
+  "duration_ms": 16406,
+  "retries": 0
+}
