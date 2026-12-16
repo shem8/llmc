@@ -3,8 +3,8 @@ lockfile_version = 1
 
 [compiler]
 version = "0.1.0"
-binary_digest = "sha256:0fd996cfa19927da82d999fa020c4f16fdebd7edf483f3754b44607cf0094565"
-prompt_digest = "sha256:03ecadc0d412a746e0942f852df04ace0dcf6d7766a7158bf67ad620e2e9ad32"
+binary_digest = "sha256:e1d7c8b35f524a95cda1d29ae305c89f061ca49d4cba2ba47037d40f8215be23"
+prompt_digest = "sha256:1ce2a4bef5b68e47c0ea7033dac98255a7f4cb05350617c7d83b8d3dcce782ac"
 language_version = 1
 pipeline_revision = 1
 

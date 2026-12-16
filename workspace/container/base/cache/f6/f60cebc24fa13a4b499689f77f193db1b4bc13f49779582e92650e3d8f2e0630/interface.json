@@ -1,0 +1,11 @@
+{
+  "module_id": "components/task-results",
+  "declarations": [
+    {
+      "name": "TaskResults",
+      "kind": "value",
+      "text": "export function TaskResults(props: { tasks: Task[]; total: number; onToggle: (id: string) => void; onDelete: (id: string) => void }): React.ReactNode;"
+    }
+  ],
+  "behavioral_contracts": []
+}
