@@ -10,7 +10,7 @@ interface Env {
   AI_ACCOUNT_ID: string;
   AI_TOKEN: string;
   BASE_VERSION: string;
-  DAILY_CAP: string;
+  NEURON_CAP: string;
   HOURLY_PER_IP: string;
   ALLOWED_ORIGINS: string;
 }
@@ -26,6 +26,7 @@ export class LlmcContainer extends Container<Env> {
 
 type Compiled = {
   ok: boolean;
+  neurons?: number;
   error?: string;
   plan?: string;
   log?: string;
@@ -90,19 +91,27 @@ async function base(env: Env): Promise<unknown> {
   return body;
 }
 
-/** Approximate limits: KV is eventually consistent, which is enough for a cap. */
-async function allow(env: Env, ip: string): Promise<string | null> {
-  const now = new Date();
-  const day = `n:day:${now.toISOString().slice(0, 10)}`;
-  const hour = `n:ip:${ip}:${now.toISOString().slice(0, 13)}`;
-  const [d, h] = await Promise.all([env.KV.get(day), env.KV.get(hour)]);
-  if (Number(d ?? 0) >= Number(env.DAILY_CAP)) return "The workspace has reached today's limit of new compilations. Edits someone already compiled still work. Try again tomorrow.";
-  if (Number(h ?? 0) >= Number(env.HOURLY_PER_IP)) return "You have reached the limit of new compilations for this hour. Try again later.";
-  await Promise.all([
-    env.KV.put(day, String(Number(d ?? 0) + 1), { expirationTtl: 60 * 60 * 48 }),
-    env.KV.put(hour, String(Number(h ?? 0) + 1), { expirationTtl: 60 * 60 * 2 }),
-  ]);
-  return null;
+// Workers AI neurons used today. The free allocation renews at 00:00 UTC, so the day is a UTC day.
+const neuronKey = () => `u:day:${new Date().toISOString().slice(0, 10)}`;
+
+/**
+ * Approximate limits: KV is eventually consistent, which is enough for a cap.
+ * Returns the neurons left today, or the reason a new compilation is refused.
+ */
+async function allow(env: Env, ip: string): Promise<{ budget: number } | { refused: string }> {
+  const hour = `n:ip:${ip}:${new Date().toISOString().slice(0, 13)}`;
+  const [used, h] = await Promise.all([env.KV.get(neuronKey()), env.KV.get(hour)]);
+  const budget = Number(env.NEURON_CAP) - Number(used ?? 0);
+  if (budget <= 0) return { refused: "The workspace has used today's model budget. Edits someone already compiled still work. The budget renews at 00:00 UTC." };
+  if (Number(h ?? 0) >= Number(env.HOURLY_PER_IP)) return { refused: "You have reached the limit of new compilations for this hour. Try again later." };
+  await env.KV.put(hour, String(Number(h ?? 0) + 1), { expirationTtl: 60 * 60 * 2 });
+  return { budget };
+}
+
+async function spend(env: Env, neurons: number | undefined): Promise<void> {
+  if (!neurons) return;
+  const key = neuronKey();
+  await env.KV.put(key, String(Number((await env.KV.get(key)) ?? 0) + neurons), { expirationTtl: 60 * 60 * 48 });
 }
 
 async function compile(request: Request, env: Env, headers: Record<string, string>): Promise<Response> {
@@ -121,15 +130,16 @@ async function compile(request: Request, env: Env, headers: Record<string, strin
   const cached = await env.KV.get(`r:${id}`, "json");
   if (cached) return json({ ...(cached as object), cached: true }, 200, headers);
 
-  const refused = await allow(env, request.headers.get("cf-connecting-ip") ?? "unknown");
-  if (refused) return json({ ok: false, error: refused }, 429, headers);
+  const allowed = await allow(env, request.headers.get("cf-connecting-ip") ?? "unknown");
+  if ("refused" in allowed) return json({ ok: false, error: allowed.refused }, 429, headers);
 
   const r = await container(env).fetch("http://container/compile", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ files: sorted }),
+    body: JSON.stringify({ files: sorted, budget: allowed.budget }),
   });
   const result = (await r.json()) as Compiled;
+  await spend(env, result.neurons);
   if (r.status !== 200) return json(result, r.status, headers);
 
   const { dist, ...rest } = result;

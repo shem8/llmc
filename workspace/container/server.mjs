@@ -14,6 +14,19 @@ const PORT = Number(process.env.PORT ?? 8080);
 const MAX_FILE = 6000;
 const MAX_CHANGED = 4;
 const TIMEOUT_MS = 280_000;
+// Workers AI bills qwen2.5-coder-32b at 60,000 neurons per million input tokens
+// and 90,909 per million output tokens.
+const NEURONS_IN = 0.06;
+const NEURONS_OUT = 0.090909;
+// What one module is assumed to cost before it runs: above the 80 to 120 a module
+// usually takes, so a Save is refused rather than run past the budget.
+const ESTIMATE_PER_MODULE = 150;
+// A call that ended in an error records no tokens. Charge it as a full prompt and
+// an answer cut off at the output limit.
+const WORST_PER_MODULE = Math.ceil(2000 * NEURONS_IN + 4096 * NEURONS_OUT);
+// The playground shows and builds the app. Its generated tests are left out: nobody
+// runs them here, and each one is a model call.
+const HIDDEN = (path) => path.startsWith("tests/");
 
 const strip = (s) => s.replace(/\x1b\[[0-9;]*m/g, "");
 
@@ -49,7 +62,8 @@ function run(args, cwd) {
 
 let base;
 async function loadBase() {
-  base ??= { spec: await tree(join(BASE, "spec")), generated: await tree(join(BASE, "generated")) };
+  const visible = (files) => Object.fromEntries(Object.entries(files).filter(([path]) => !HIDDEN(path)));
+  base ??= { spec: visible(await tree(join(BASE, "spec"))), generated: visible(await tree(join(BASE, "generated"))) };
   return base;
 }
 
@@ -65,7 +79,23 @@ function check(files, spec) {
   return null;
 }
 
-async function compile(files) {
+/** Neurons a finished build used, from the token counts LLMC logs for each module. */
+async function neuronsUsed(dir, planned) {
+  try {
+    const report = JSON.parse(await readFile(join(dir, ".llmc", "logs", "last-compile.json"), "utf8"));
+    let total = 0;
+    for (const m of report.modules) {
+      if (m.action !== "compiled" && m.action !== "failed") continue;
+      total += m.prompt_tokens || m.output_tokens ? m.prompt_tokens * NEURONS_IN + m.output_tokens * NEURONS_OUT : WORST_PER_MODULE;
+    }
+    return Math.ceil(total);
+  } catch {
+    // No report: the run stopped early. Charge every planned module at the worst case.
+    return planned * WORST_PER_MODULE;
+  }
+}
+
+async function compile(files, budget) {
   const { spec, generated } = await loadBase();
   const problem = check(files, spec);
   if (problem) return { status: 400, body: { ok: false, error: problem } };
@@ -75,12 +105,19 @@ async function compile(files) {
     await cp(BASE, dir, { recursive: true, verbatimSymlinks: true, filter: (src) => !src.startsWith(join(BASE, ".llmc", "cache")) && !src.startsWith(join(BASE, "dist")) });
     // Every job shares one cache, so a module compiled once is never compiled again.
     await symlink(join(BASE, ".llmc", "cache"), join(dir, ".llmc", "cache"));
+    await rm(join(dir, "spec", "tests"), { recursive: true, force: true });
+    await rm(join(dir, ".llmc", "logs"), { recursive: true, force: true });
     for (const [path, text] of Object.entries(files)) await writeFile(join(dir, "spec", path), text);
 
     const plan = await run(["-p", dir, "plan"], dir);
+    const planned = (plan.log.match(/^(?!REUSE\b)[A-Z]+ +\S+/gm) ?? []).length;
+    if (Number.isFinite(budget) && planned * ESTIMATE_PER_MODULE > budget) {
+      return { status: 429, body: { ok: false, neurons: 0, error: `This change needs ${planned} model ${planned === 1 ? "call" : "calls"}, and the workspace does not have enough of today's model budget left. Edits someone already compiled still work. The budget renews at 00:00 UTC.` } };
+    }
     const build = await run(["-p", dir, "build"], dir);
-    if (build.code === null) return { status: 503, body: { ok: false, error: "The compiler stopped before it finished. Press Save to try again." } };
-    const after = await tree(join(dir, "generated"));
+    const neurons = await neuronsUsed(dir, planned);
+    if (build.code === null) return { status: 503, body: { ok: false, neurons, error: "The compiler stopped before it finished. Press Save to try again." } };
+    const after = Object.fromEntries(Object.entries(await tree(join(dir, "generated"))).filter(([path]) => !HIDDEN(path)));
     const changed = [];
     for (const path of new Set([...Object.keys(generated), ...Object.keys(after)])) {
       if (generated[path] !== after[path]) changed.push({ path, before: generated[path] ?? null, after: after[path] ?? null });
@@ -89,7 +126,7 @@ async function compile(files) {
     if (build.code === 0) {
       for (const f of await walk(join(dir, "dist"))) dist[f] = (await readFile(join(dir, "dist", f))).toString("base64");
     }
-    return { status: 200, body: { ok: build.code === 0, plan: plan.log, log: build.log, changed, dist } };
+    return { status: 200, body: { ok: build.code === 0, neurons, plan: plan.log, log: build.log, changed, dist } };
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
@@ -120,8 +157,8 @@ createServer(async (req, res) => {
         raw += chunk;
         if (raw.length > 64_000) return send(413, { ok: false, error: "Request too large." });
       }
-      const { files } = JSON.parse(raw || "{}");
-      const result = await serial(() => compile(files));
+      const { files, budget } = JSON.parse(raw || "{}");
+      const result = await serial(() => compile(files, Number(budget)));
       return send(result.status, result.body);
     }
     send(404, { ok: false, error: "Not found." });
