@@ -22,6 +22,14 @@ depend on the request before it. With `isolate_prompt_cache = true`, LLMC first
 sends an unrelated one-token request, so each compilation evaluates its complete
 prompt. Set it to `false` to measure the effect.
 
+## Recording what produced a build
+
+Every build writes `generated/llmc-build.toml`: the compiler version and prompt digest,
+the model with its digest and quantization, the runtime and the machine, and every
+`[inference]` setting. To compile the same files, use the same llmc version and model on
+the same kind of machine, and copy the `[inference]` values into `compiler.toml`. The
+comments in each `compiler.toml` say what every setting does.
+
 ## How to measure
 
 ```bash

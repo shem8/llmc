@@ -8,8 +8,8 @@ use crate::diagnostics::{CompileError, Diagnostic, Result, Severity};
 use crate::graph::DependencyGraph;
 use crate::hashing::digest;
 use crate::inference::{
-    BackendFingerprint, CompilationResponse, InferenceBackend, InferenceError, InferenceRequest, InferenceResponse,
-    parse_response,
+    BackendFingerprint, CompilationResponse, GenerationOptions, InferenceBackend, InferenceError, InferenceRequest,
+    InferenceResponse, parse_response,
 };
 use crate::lockfile::{Difference, Lockfile};
 use crate::spec::{self, ModuleId, Specification};
@@ -136,6 +136,7 @@ pub struct Inspection {
 
 struct Environment {
     backend_hash: String,
+    fingerprint: BackendFingerprint,
     target_hash: String,
     /// Set when the backend could not be reached and the lockfile was used.
     offline: Option<InferenceError>,
@@ -197,7 +198,7 @@ impl Compiler {
             },
             Err(e) => return Err(e.to_diagnostic().into()),
         };
-        Ok(Environment { backend_hash: fingerprint.hash(), target_hash, offline })
+        Ok(Environment { backend_hash: fingerprint.hash(), fingerprint, target_hash, offline })
     }
 
     fn request(&self, ctx: &CompilationContext) -> InferenceRequest {
@@ -439,6 +440,7 @@ impl Compiler {
 
         if failed.is_empty() {
             let complete = self.retain(&graph, &order, &env, previous.as_ref(), &staging, &mut manifest_modules, &mut report)?;
+            write_build_record(&staging.dir, &env.fingerprint, &self.project.config.inference)?;
             report.tree = read_tree(&staging.dir);
             report.tree_hash = tree_hash(&report.tree);
             let proven = previous
@@ -639,4 +641,68 @@ impl Drop for Staging {
     fn drop(&mut self) {
         let _ = std::fs::remove_dir_all(&self.dir);
     }
+}
+
+/// The file, written into every generated tree, that names the model and the
+/// settings that produced it.
+pub const BUILD_RECORD: &str = "llmc-build.toml";
+
+#[derive(Serialize)]
+struct BuildRecord<'a> {
+    compiler: BuildCompiler,
+    model: BuildModel<'a>,
+    inference: GenerationOptions,
+}
+
+#[derive(Serialize)]
+struct BuildCompiler {
+    version: &'static str,
+    prompt_digest: String,
+    language_version: u32,
+    pipeline_revision: u32,
+}
+
+#[derive(Serialize)]
+struct BuildModel<'a> {
+    backend: &'a str,
+    model: &'a str,
+    digest: &'a str,
+    quantization: &'a str,
+    runtime_version: &'a str,
+    os: &'a str,
+    architecture: &'a str,
+    hardware: &'a str,
+}
+
+fn write_build_record(
+    dir: &std::path::Path,
+    model: &BackendFingerprint,
+    inference: &crate::config::InferenceConfig,
+) -> Result<()> {
+    let record = BuildRecord {
+        compiler: BuildCompiler {
+            version: crate::COMPILER_VERSION,
+            prompt_digest: crate::prompt::prompt_digest(),
+            language_version: crate::LANGUAGE_VERSION,
+            pipeline_revision: crate::PIPELINE_REVISION,
+        },
+        model: BuildModel {
+            backend: &model.backend,
+            model: &model.model,
+            digest: &model.digest,
+            quantization: &model.quantization,
+            runtime_version: &model.runtime_version,
+            os: &model.os,
+            architecture: &model.architecture,
+            hardware: &model.hardware,
+        },
+        inference: GenerationOptions::from(inference),
+    };
+    let text = format!(
+        "# Written by llmc on every build: the compiler, model and settings that produced these files.\n\
+         # To compile the same files, use this llmc version and the same model on the same kind of\n\
+         # machine, and copy the [inference] values into the [inference] section of compiler.toml.\n{}",
+        toml::to_string(&record).expect("build record serializes to TOML")
+    );
+    std::fs::write(dir.join(BUILD_RECORD), text).map_err(CompileError::io(format!("cannot write {BUILD_RECORD}")))
 }

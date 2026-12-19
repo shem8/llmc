@@ -11,20 +11,24 @@ strict = true
 styling = "css-modules"
 toolchain = "toolchain"
 
+# The model and the settings it runs with. The generated files depend on all of them:
+# with this llmc version, the same model and these values, the same specs compile to the
+# same files on the same kind of machine (see docs/reproducibility.md). Every build also
+# writes them, with the model's digest and the machine, to generated/llmc-build.toml.
 [inference]
-backend = "ollama"
-base_url = "http://localhost:11434"
-model = "qwen2.5-coder:14b"
-prompt_template = "chatml"
-isolate_prompt_cache = true
-temperature = 0.0
-seed = 42
-top_k = 1
-top_p = 1.0
-repeat_penalty = 1.0
-num_ctx = 8192
-num_predict = 4096
-parallelism = 1
+backend = "ollama"                      # where the model runs: "ollama" on this machine, or "workers-ai" on Cloudflare
+base_url = "http://localhost:11434"     # address of the backend
+model = "qwen2.5-coder:14b"             # run `ollama pull qwen2.5-coder:14b` first
+prompt_template = "chatml"              # llmc formats the prompt itself, so the model's own template is not used
+isolate_prompt_cache = true             # clear the backend's prompt cache before each request
+temperature = 0.0                       # no random sampling
+seed = 42                               # fixed seed for the backend's random number generator
+top_k = 1                               # always take the most likely next token
+top_p = 1.0                             # no nucleus sampling
+repeat_penalty = 1.0                    # no penalty for repeated text
+num_ctx = 8192                          # context window, in tokens
+num_predict = 4096                      # most tokens the model may write for one file
+parallelism = 1                         # one request at a time
 
 [compiler]
 ambiguity_policy = "error"

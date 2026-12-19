@@ -236,3 +236,15 @@ async fn manifests_are_byte_identical_for_identical_builds() {
     b.compile().await;
     assert_eq!(a.read(".llmc/manifest.json"), b.read(".llmc/manifest.json"));
 }
+
+#[tokio::test]
+async fn every_build_records_the_model_and_its_settings() {
+    let f = Fixture::new();
+    assert!(f.compile().await.success);
+    let record = f.read("generated/llmc-build.toml");
+    let config = f.project().config.inference;
+    assert!(record.contains(&format!("model = \"{}\"", config.model)), "{record}");
+    for setting in ["temperature", "seed", "top_k", "top_p", "num_ctx", "num_predict", "prompt_digest"] {
+        assert!(record.contains(&format!("{setting} = ")), "{setting} missing from {record}");
+    }
+}
