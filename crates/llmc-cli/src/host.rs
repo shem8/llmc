@@ -22,7 +22,12 @@ impl Host {
 
         let apps: Vec<_> = graph.specs().filter(|s| s.kind() == ModuleKind::App).collect();
         let component = match apps[..] {
-            [app] => app.metadata.exports.iter().find(|e| e.kind == ExportKind::Component).map(|e| (app, e.name.clone())),
+            [app] => app
+                .metadata
+                .exports
+                .iter()
+                .find(|e| matches!(e.kind, ExportKind::Component | ExportKind::Any))
+                .map(|e| (app, e.name.clone())),
             _ => None,
         };
         let Some((app, component)) = component else {

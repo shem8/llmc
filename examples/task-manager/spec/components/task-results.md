@@ -1,25 +1,11 @@
 ---
-id: components/task-results
-type: component
-output: components/TaskResults.tsx
-imports:
-  - models/task
-  - components/task-list
-  - components/empty-state
-exports:
-  - name: TaskResults
-    kind: component
-    props:
-      tasks: 'Task[]'
-      total: 'number'
-      onToggle: '(id: string) => void'
-      onDelete: '(id: string) => void'
+imports: [models/task, components/task-list, components/empty-state]
 ---
-
 # Task Results
 
-Show the tasks that match the current search and filter. tasks holds the matching tasks, and
-total is the number of all tasks.
+Show the tasks that match the current search and filter. It receives tasks, the
+matching tasks, total, the number of all tasks, and onToggle and onDelete, which take a
+task ID.
 - If total is zero, show an empty state with the title "No tasks yet" and the message
   "Add your first task to get started."
 - If total is not zero but tasks is empty, show an empty state with the title

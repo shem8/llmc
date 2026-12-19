@@ -1,18 +1,9 @@
 ---
-id: components/navbar
-type: component
-output: components/Navbar.tsx
-imports:
-  - styles/navbar
-exports:
-  - name: Navbar
-    kind: component
-    props: {}
+imports: [styles/navbar]
 ---
-
 # Navigation Bar
 
-Navigation shown on every page.
+Navigation shown on every page. It takes no props.
 - A header element.
 - A span with the text "Task Manager".
 - A nav element with the aria-label "Main".

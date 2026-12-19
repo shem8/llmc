@@ -1,25 +1,35 @@
 //! Splits a Markdown source file into frontmatter and body.
 
-use super::{Metadata, Specification};
+use super::Specification;
+use super::metadata::RawMetadata;
 use crate::diagnostics::{Diagnostic, Result};
 
-/// Parse a specification. `path` is only used for reporting.
+/// Parse a specification. `path` is used for reporting, and below `spec/`
+/// it gives the module ID when the frontmatter has none.
 pub fn parse(path: &str, text: &str) -> Result<Specification> {
+    let id = path.strip_prefix("spec/").unwrap_or(path);
+    parse_as(path, id.strip_suffix(".md").unwrap_or(id), text)
+}
+
+/// Parse a specification whose default module ID is `default_id`.
+pub fn parse_as(path: &str, default_id: &str, text: &str) -> Result<Specification> {
     let text = text.strip_prefix('\u{feff}').unwrap_or(text).replace("\r\n", "\n");
     let fail = |m: String| Diagnostic::error("LLMC002", "metadata", m).spec(path);
 
-    let rest = text.strip_prefix("---\n").ok_or_else(|| {
-        fail("Specification does not start with YAML frontmatter.".into())
-            .help("Begin the file with `---`, the module metadata, and a closing `---`.")
-    })?;
-    let (yaml, body) = match rest.find("\n---\n") {
-        Some(end) => (&rest[..end + 1], &rest[end + 5..]),
-        None => match rest.strip_suffix("\n---") {
-            Some(yaml) => (yaml, ""),
-            None => return Err(fail("Frontmatter is not closed with `---`.".into()).into()),
+    // Without frontmatter everything follows from the file's place.
+    let (yaml, body) = match text.strip_prefix("---\n") {
+        None => ("", text.as_str()),
+        Some(rest) if rest.starts_with("---\n") || rest == "---" => ("", rest.get(4..).unwrap_or("")),
+        Some(rest) => match rest.find("\n---\n") {
+            Some(end) => (&rest[..end + 1], &rest[end + 5..]),
+            None => match rest.strip_suffix("\n---") {
+                Some(yaml) => (yaml, ""),
+                None => return Err(fail("Frontmatter is not closed with `---`.".into()).into()),
+            },
         },
     };
-    let metadata: Metadata = serde_yaml_ng::from_str(yaml).map_err(|e| {
+    let yaml = if yaml.trim().is_empty() { "{}" } else { yaml };
+    let raw: RawMetadata = serde_yaml_ng::from_str(yaml).map_err(|e| {
         let d = fail(format!("Invalid metadata: {e}"));
         match e.location() {
             // +1 for the opening fence, which is not part of the YAML text.
@@ -27,6 +37,7 @@ pub fn parse(path: &str, text: &str) -> Result<Specification> {
             None => d,
         }
     })?;
+    let metadata = raw.resolve(default_id).map_err(fail)?;
     let body = body.lines().map(str::trim_end).collect::<Vec<_>>().join("\n").trim().to_string();
     if body.is_empty() {
         return Err(fail("Specification has no body.".into())
@@ -59,10 +70,19 @@ mod tests {
 
     #[test]
     fn rejects_malformed_sources() {
-        for bad in ["# no frontmatter", "---\nid: x\n", "---\nid: x\n---\nbody", &OK.replace("type: model", "type: widget")] {
+        for bad in ["---\nid: x\n", "---\nid: x\n---\nbody", &OK.replace("type: model", "type: widget")] {
             let d = parse("spec/a.md", bad).unwrap_err().into_diagnostics();
             assert_eq!(d[0].code, "LLMC002", "{bad}");
         }
         assert!(parse("a", "---\nid: a\ntype: model\noutput: a.ts\nimports: []\nexports: []\n---\n").is_err());
+    }
+
+    #[test]
+    fn frontmatter_can_be_left_out() {
+        let s = parse("spec/functions/filter-tasks.md", "# Filter Tasks\n\nBody.\n").unwrap();
+        assert_eq!((s.id().as_str(), s.output()), ("functions/filter-tasks", "functions/filterTasks.ts"));
+        let s = parse("spec/models/task.md", "---\nexports: [Task]\n---\n# Task\n").unwrap();
+        assert_eq!(s.output(), "models/task.ts");
+        assert_eq!(parse("spec/app.md", "---\n---\n# App\n").unwrap().output(), "App.tsx");
     }
 }

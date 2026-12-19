@@ -94,7 +94,21 @@ test("a declared stylesheet must be used", () => {
 
 test("type interfaces are extracted without implementation", () => {
   const r = module("type Id = string;\n/** doc */\nexport interface Item { id: Id }\n", [{ name: "Item", kind: "type" }], { output: "models/item.ts" });
-  assert.equal(r.types.Item, "type Id = string;\nexport interface Item {\n    id: Id;\n}");
+  assert.deepEqual(r.declarations.Item, { kind: "type", text: "type Id = string;\nexport interface Item {\n    id: Id;\n}" });
+});
+
+test("exports given only by name take their shape from the code", () => {
+  const code = `${header}import type * as React from "react";\ninterface Props { tasks: Task[]; onPick: (id: string) => void }\n` +
+    "export function count(tasks: Task[]): number { return tasks.length }\n" +
+    "export function List({ tasks }: Props): React.ReactNode { return <p>{tasks.length}</p>; }\nexport type Mode = \"a\" | \"b\";\n";
+  const names = ["count", "List", "Mode"].map((name) => ({ name, kind: "any" }));
+  const r = module(code, names, { output: "components/List.tsx" });
+  assert.deepEqual(r.diagnostics, []);
+  assert.deepEqual(r.declarations.count, { kind: "value", text: "export function count(tasks: Task[]): number;" });
+  assert.equal(r.declarations.List.kind, "value");
+  assert.match(r.declarations.List.text, /^interface Props \{[^]*\}\nexport function List\(\{ tasks \}: Props\): React.ReactNode;$/);
+  assert.deepEqual(r.declarations.Mode, { kind: "type", text: 'export type Mode = "a" | "b";' });
+  assert.deepEqual(codes(module(code, [{ name: "count", kind: "type" }, { name: "List", kind: "any" }, { name: "Mode", kind: "any" }], { output: "components/List.tsx" })), ["LLMC203"]);
 });
 
 test("stylesheets", () => {

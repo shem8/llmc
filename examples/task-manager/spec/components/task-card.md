@@ -1,22 +1,10 @@
 ---
-id: components/task-card
-type: component
-output: components/TaskCard.tsx
-imports:
-  - models/task
-  - styles/task-card
-exports:
-  - name: TaskCard
-    kind: component
-    props:
-      task: 'Task'
-      onToggle: '(id: string) => void'
-      onDelete: '(id: string) => void'
+imports: [models/task, styles/task-card]
 ---
-
 # Task Card
 
-Display an individual task.
+Display an individual task. It receives the task, and onToggle and onDelete, which take a
+task ID.
 
 ## Layout
 - The root is an article element.

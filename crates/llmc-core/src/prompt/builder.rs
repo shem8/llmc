@@ -75,14 +75,28 @@ pub fn build(ctx: &CompilationContext) -> Prompt {
             let _ = writeln!(u, "- {what}");
         }
     } else {
-        u.push_str("Export exactly these names and no others:\n\n```ts\n");
-        for d in &crate::target::declared_interface(m).declarations {
-            let _ = writeln!(u, "{}", d.text);
+        let declared = crate::target::declared_interface(m);
+        let mut code: Vec<String> = declared.declarations.iter().map(|d| d.text.clone()).collect();
+        let mut open = Vec::new();
+        for e in m.exports.iter().filter(|e| !declared.declarations.iter().any(|d| d.name == e.name)) {
+            match e.kind {
+                ExportKind::Type => code.push(format!("export type {} = /* defined by the specification below */;", e.name)),
+                ExportKind::Function => open.push(format!("- `{}`: a function", e.name)),
+                ExportKind::Component => open.push(format!("- `{}`: a React component", e.name)),
+                _ => open.push(format!("- `{}`: a component, function or type, whichever the specification describes", e.name)),
+            }
         }
-        for e in m.exports.iter().filter(|e| e.kind == ExportKind::Type && e.definition.is_none()) {
-            let _ = writeln!(u, "export type {} = /* defined by the specification below */;", e.name);
+        u.push_str("Export exactly these names and no others.\n");
+        if !code.is_empty() {
+            let _ = writeln!(u, "\n```ts\n{}\n```", code.join("\n"));
         }
-        u.push_str("```\n");
+        if !open.is_empty() {
+            let _ = writeln!(
+                u,
+                "\nThe specification below describes these. Choose their parameters, props and types from it:\n{}",
+                open.join("\n")
+            );
+        }
     }
     for g in &m.guarantees {
         let _ = writeln!(u, "- guarantee: {g}");

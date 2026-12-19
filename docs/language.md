@@ -1,42 +1,56 @@
 # The specification language
 
-Language version 1. One Markdown file is one module. The YAML frontmatter fixes
-the compilation boundary; the body describes behavior in natural language.
+Language version 1. One Markdown file is one module. The file's place in `spec/` names
+the module and the file it becomes; a short header lists what it uses; the body describes
+it in plain English.
 
 ```markdown
 ---
-id: functions/calculate-progress
-type: function
-output: functions/calculateProgress.ts
-imports:
-  - models/task
-exports:
-  - name: calculateProgress
-    kind: function
-    signature: "(tasks: Task[]) => number"
+imports: [models/task]
 ---
 
 # Calculate Task Completion Progress
 
-Return the percentage of tasks whose status is completed.
+Take a list of tasks and return the percentage of them whose status is completed.
 - Return zero if the list is empty.
 - Round to the nearest integer.
 ```
 
-## Frontmatter
+This is `spec/functions/calculate-progress.md`. It becomes
+`generated/functions/calculateProgress.ts`, which exports `calculateProgress`.
 
-| Field | Required | Meaning |
-|---|---|---|
-| `id` | yes | Unique module ID, used in `imports` |
-| `type` | yes | Module type, see below |
-| `output` | yes | Path of the artifact inside the generated directory |
-| `imports` | yes | IDs of the modules this one may use. May be empty |
-| `exports` | yes | The public contract. Empty only for tests and global stylesheets |
-| `guarantees` | no | Behavior that consumers may rely on. Part of the public interface |
-| `allow` | no | Exceptions to the defaults. The only one is `inline-styles` |
-| `externals` | no | Narrows or requests external packages. Must be a subset of `compiler.toml` |
+## Where a file goes
 
-Unknown fields are errors.
+The folder gives the module type, and the file name gives the output and the export:
+
+| File | Type | Output | Export, when not listed |
+|---|---|---|---|
+| `models/task-view.md` | `model` | `models/taskView.ts` | none; list the types |
+| `functions/filter-tasks.md` | `function` | `functions/filterTasks.ts` | `filterTasks` |
+| `state/task-store.md` | `state` | `state/TaskStore.tsx` | none; list the names |
+| `components/task-card.md` | `component` | `components/TaskCard.tsx` | `TaskCard` |
+| `pages/dashboard.md` | `page` | `pages/Dashboard.tsx` | `Dashboard` |
+| `app.md` | `app` | `App.tsx` | `App` |
+| `styles/task-card.md` | `style` | `styles/task-card.module.css`, or `styles/task-card.css` when it exports no classes | none |
+| `tests/task-card.md` | `test` | `tests/TaskCard.test.tsx`, or `tests/taskCard.test.ts` when it uses no component, page or state | none |
+
+A function, component or page with one listed export is written to a file named after
+that export, so `exports: [StatusFilterButtons]` in `components/status-filter.md` gives
+`components/StatusFilterButtons.tsx`.
+
+## The header
+
+| Field | Meaning |
+|---|---|
+| `imports` | IDs of the modules this one may use, such as `models/task`. The ID of a module is its path in `spec/` without `.md` |
+| `exports` | The names other modules can use: the types of a model, the names a state module provides, the classes of a stylesheet, or the custom properties of a theme. Leave it out when the module exports one name that follows from the file name |
+| `guarantees` | Behavior that consumers may rely on. Part of the public interface |
+| `allow` | Exceptions to the defaults. The only one is `inline-styles` |
+| `externals` | Narrows or requests external packages. Must be a subset of `compiler.toml` |
+| `id`, `type`, `output` | Override what the file's place gives |
+
+All fields are optional, and a file without any can leave out the header. Unknown fields
+are errors.
 
 ## Module types
 
@@ -51,20 +65,33 @@ Unknown fields are errors.
 
 ## Exports
 
-| `kind` | Extra fields |
+An export is a name. Its parameters, props and types come from the body: say what a
+function takes and returns, and what a component receives. The compiler reads the shape
+the model chose from the generated code with TypeScript's declaration emitter, and shows
+it to every module that imports this one. Consumers are compiled after their imports, so
+they always see the real shape.
+
+**Exact contracts.** Where the shape must not move, give the export as an object with
+a TypeScript shape. Consumers then see exactly this, and the build fails if the
+generated code does not match it:
+
+```yaml
+exports:
+  - name: calculateProgress
+    kind: function
+    signature: "(tasks: Task[]) => number"
+```
+
+| `kind` | Field with the exact shape |
 |---|---|
-| `type` | optional `definition`, the exact structural type |
+| `type` | `definition`, the exact structural type |
 | `function` | `signature`, a TypeScript function type |
 | `component` | `props`, a map from name to type. `name?` marks an optional prop |
 | `css-class` | none |
 | `css-custom-property` | none; the name starts with `--` |
 
-**Declared or inferred.** Everything except a `type` without a `definition` is
-fully declared: consumers see exactly the frontmatter, whatever the generated
-code looks like. The shape of an undeclared type is inferred from the generated
-code with TypeScript's declaration emitter. `llmc plan` can therefore predict
-consumers of declared contracts, but must report consumers of a recompiled
-inferred type as `PENDING`.
+`llmc plan` can predict consumers of exact contracts, but must report consumers of a
+recompiled module whose shape comes from its code as `PENDING`.
 
 Custom property *values* are private. A consumer sees `--color-primary`, not its
 value, so changing a color recompiles only the stylesheet that defines it.

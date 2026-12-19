@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \".button {\\n  font-family: var(--font-family);\\n  font-size: var(--font-size-body);\\n  font-weight: bold;\\n  padding: var(--space-xs) var(--space-sm);\\n  border-radius: var(--radius-sm);\\n  border: 1px solid var(--color-border);\\n  background-color: var(--color-background);\\n  color: var(--color-text);\\n  cursor: pointer;\\n  outline: none;\\n  transition: background-color 0.2s, border-color 0.2s, color 0.2s;\\n}\\n\\n.button:focus-visible {\\n  outline: 2px solid var(--color-focus);\\n  outline-offset: 2px;\\n}\\n\\n.button.primary {\\n  background-color: var(--color-primary);\\n  color: var(--color-on-primary);\\n  border-color: var(--color-primary);\\n}\\n\\n.button.primary:hover {\\n  background-color: var(--color-primary-hover);\\n  border-color: var(--color-primary-hover);\\n}\\n\\n.button.secondary {\\n  background-color: var(--color-surface);\\n  color: var(--color-text);\\n  border-color: var(--color-border);\\n}\\n\\n.button.secondary:hover {\\n  background-color: var(--color-surface);\\n  color: var(--color-text-secondary);\\n  border-color: var(--color-border);\\n}\\n\\n.button.danger {\\n  background-color: var(--color-danger);\\n  color: var(--color-text);\\n  border-color: var(--color-danger);\\n}\\n\\n.button.danger:hover {\\n  background-color: var(--color-danger-hover);\\n  border-color: var(--color-danger-hover);\\n}\\n\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 1182,
-  "output_tokens": 386,
-  "duration_ms": 48194,
-  "retries": 0
-}

@@ -1,12 +1,6 @@
 ---
-id: styles/global
-type: style
-output: styles/global.css
-imports:
-  - styles/theme
-exports: []
+imports: [styles/theme]
 ---
-
 # Global Styles
 
 - For every element, padding and borders count inside its width and height, and the font

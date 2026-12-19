@@ -1,15 +1,7 @@
 ---
-id: styles/progress-bar
-type: style
-output: styles/progress-bar.module.css
-imports:
-  - styles/theme
-exports:
-  - {name: wrapper, kind: css-class}
-  - {name: header, kind: css-class}
-  - {name: bar, kind: css-class}
+imports: [styles/theme]
+exports: [wrapper, header, bar]
 ---
-
 # Progress Bar Styling
 
 - wrapper: a column with the header above the bar, close together.

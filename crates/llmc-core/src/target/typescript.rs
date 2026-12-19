@@ -20,9 +20,16 @@ struct HelperResult {
     code: String,
     #[serde(default)]
     companions: BTreeMap<String, String>,
+    /// Shapes of the exports that the frontmatter names without fixing them.
     #[serde(default)]
-    types: BTreeMap<String, String>,
+    declarations: BTreeMap<String, ExtractedDeclaration>,
     diagnostics: Vec<HelperDiagnostic>,
+}
+
+#[derive(Deserialize)]
+struct ExtractedDeclaration {
+    kind: String,
+    text: String,
 }
 
 #[derive(Deserialize)]
@@ -115,10 +122,10 @@ impl CompilationTarget for TypeScriptReactTarget {
             }
             let allowed = match m.kind {
                 K::Model => matches!(e.kind, E::Type),
-                K::Function => matches!(e.kind, E::Function | E::Type),
+                K::Function => matches!(e.kind, E::Function | E::Type | E::Any),
                 K::Style => matches!(e.kind, E::CssClass | E::CssCustomProperty),
                 K::Test => false,
-                K::State | K::Component | K::Page | K::App => matches!(e.kind, E::Component | E::Function | E::Type),
+                K::State | K::Component | K::Page | K::App => matches!(e.kind, E::Component | E::Function | E::Type | E::Any),
             };
             if !allowed {
                 err("LLMC009", format!("A {} module cannot export `{n}` of this kind.", m.kind.as_str()));
@@ -134,14 +141,8 @@ impl CompilationTarget for TypeScriptReactTarget {
             if !valid_name {
                 err("LLMC009", format!("`{n}` is not a valid name for this kind of export."));
             }
-            match e.kind {
-                E::Function if e.signature.as_deref().is_none_or(|s| !s.contains("=>")) => {
-                    err("LLMC009", format!("Function `{n}` needs a `signature` such as \"(id: string) => void\"."));
-                }
-                E::Component if e.props.is_none() => {
-                    err("LLMC009", format!("Component `{n}` needs `props`; use `props: {{}}` when it takes none."));
-                }
-                _ => {}
+            if e.signature.as_deref().is_some_and(|s| !s.contains("=>")) {
+                err("LLMC009", format!("The signature of `{n}` must be a function type such as \"(id: string) => void\"."));
             }
             if (e.signature.is_some() && e.kind != E::Function)
                 || (e.props.is_some() && e.kind != E::Component)
@@ -263,24 +264,21 @@ impl CompilationTarget for TypeScriptReactTarget {
                 .collect();
             return Err(diagnostics.into());
         }
-        // Declared contracts are authoritative; only undeclared type shapes
-        // are taken from the generated code, in frontmatter order.
+        // Declared contracts are authoritative; the shapes of exports that are
+        // only named are taken from the generated code, in frontmatter order.
         let mut interface = declared_interface(m);
         let declared = std::mem::take(&mut interface.declarations);
         for e in &m.exports {
             if let Some(d) = declared.iter().find(|d| d.name == e.name) {
                 interface.declarations.push(d.clone());
-            } else if let Some(text) = r.types.get(&e.name) {
-                interface.declarations.push(PublicDeclaration {
-                    name: e.name.clone(),
-                    kind: DeclarationKind::Type,
-                    text: text.clone(),
-                });
+            } else if let Some(x) = r.declarations.get(&e.name) {
+                let kind = if x.kind == "type" { DeclarationKind::Type } else { DeclarationKind::Value };
+                interface.declarations.push(PublicDeclaration { name: e.name.clone(), kind, text: x.text.clone() });
             } else {
                 return Err(Diagnostic::error(
                     "LLMC201",
                     "interface extraction",
-                    format!("No type declaration was emitted for `{}`.", e.name),
+                    format!("No declaration was emitted for `{}`.", e.name),
                 )
                 .spec(&ctx.specification.path)
                 .module(&m.id)

@@ -1,22 +1,9 @@
 ---
-id: components/task-form
-type: component
-output: components/TaskForm.tsx
-imports:
-  - functions/validate-task
-  - components/input
-  - components/button
-  - styles/task-form
-exports:
-  - name: TaskForm
-    kind: component
-    props:
-      onAdd: '(title: string, description: string) => void'
+imports: [functions/validate-task, components/input, components/button, styles/task-form]
 ---
-
 # Task Form
 
-A form for creating a task.
+A form for creating a task. It receives onAdd, which takes a title and a description.
 
 ## Layout
 - A form element with the aria-label "Add task".

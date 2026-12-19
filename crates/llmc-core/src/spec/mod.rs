@@ -6,7 +6,8 @@ mod parser;
 
 pub use loader::load_dir;
 pub use metadata::{ExportContract, ExportKind, Metadata, ModuleId, ModuleKind};
-pub use parser::parse;
+pub use metadata::{camel, kind_of, pascal};
+pub use parser::{parse, parse_as};
 
 use serde::Serialize;
 

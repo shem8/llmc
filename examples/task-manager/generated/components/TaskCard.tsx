@@ -2,13 +2,15 @@ import type * as React from "react";
 import { type Task } from "../models/task";
 import styles from "../styles/task-card.module.css";
 
-export function TaskCard(props: {
+export function TaskCard({
+  task,
+  onToggle,
+  onDelete,
+}: {
   task: Task;
   onToggle: (id: string) => void;
   onDelete: (id: string) => void;
 }): React.ReactNode {
-  const { task, onToggle, onDelete } = props;
-
   return (
     <article className={styles.card}>
       <input

@@ -3,13 +3,17 @@
   border-radius: var(--radius-md);
   padding: var(--space-lg);
   text-align: center;
+  background-color: var(--color-background);
 }
 
 .heading {
   font-weight: bold;
+  font-size: var(--font-size-large);
   color: var(--color-text);
+  margin-bottom: var(--space-sm);
 }
 
 .message {
+  font-size: var(--font-size-body);
   color: var(--color-text-secondary);
 }

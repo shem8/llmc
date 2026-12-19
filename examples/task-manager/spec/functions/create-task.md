@@ -1,19 +1,11 @@
 ---
-id: functions/create-task
-type: function
-output: functions/createTask.ts
-imports:
-  - models/task
-exports:
-  - name: createTask
-    kind: function
-    signature: "(id: string, title: string, description: string, createdAt: string) => Task"
+imports: [models/task]
 ---
-
 # Create Task
 
-Return a new pending task.
-- Use the given id and createdAt unchanged.
+Take an ID, a title, a description and a creation time, in that order, and return a new
+pending task.
+- The ID and the creation time become id and createdAt unchanged.
 - Remove leading and trailing whitespace from the title and the description.
 - The status is pending and completedAt is null.
 - The function must be pure.

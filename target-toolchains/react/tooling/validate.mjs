@@ -5,7 +5,7 @@ import ts from "typescript";
 import prettier from "prettier";
 import postcss from "postcss";
 import path from "node:path";
-import { extractTypes } from "./extract-interface.mjs";
+import { extractDeclarations } from "./extract-interface.mjs";
 
 export const PRETTIER_OPTIONS = {
   printWidth: 88, tabWidth: 2, semi: true, singleQuote: false,
@@ -186,9 +186,9 @@ function contractSource(req) {
   const owner = new Map();
   const mark = (text, name) => { owner.set(lines.length + 1, name); lines.push(text); };
   req.module.exports.forEach((e, n) => {
-    if (e.kind === "function") {
+    if (e.kind === "function" && e.signature) {
       mark(`export const check${n}: ${e.signature} = Self.${e.name};`, e.name);
-    } else if (e.kind === "component") {
+    } else if (e.kind === "component" && e.props) {
       const props = Object.entries(e.props ?? {}).map(([k, v]) => `${k}: ${v}`).join("; ");
       lines.push(`type Props${n} = { ${props} };`);
       mark(`export const check${n}: (props: Props${n}) => React.ReactNode = Self.${e.name};`, e.name);
@@ -200,6 +200,13 @@ function contractSource(req) {
     }
   });
   return { text: lines.join("\n") + "\n", owner };
+}
+
+/** Exports whose shape the frontmatter leaves to the generated code. */
+function openExports(exports) {
+  return exports.filter((e) =>
+    e.kind === "any" || (e.kind === "type" && !e.definition) || (e.kind === "function" && !e.signature) || (e.kind === "component" && !e.props)
+  ).map((e) => e.name);
 }
 
 async function typescriptModule(req) {
@@ -220,7 +227,10 @@ async function typescriptModule(req) {
   const sf = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true, kind);
   const names = exportedNames(sf);
   for (const e of req.module.exports) {
-    if (!names.has(e.name)) diagnostics.push(diag("LLMC201", `Declared export \`${e.name}\` is missing from the generated module.`));
+    const got = names.get(e.name);
+    if (!got) diagnostics.push(diag("LLMC201", `Declared export \`${e.name}\` is missing from the generated module.`));
+    else if (got !== "unknown" && e.kind !== "any" && (e.kind === "type") !== (got === "type"))
+      diagnostics.push(diag("LLMC203", `\`${e.name}\` must be ${e.kind === "type" ? "a type" : `a ${e.kind}, not a type`}.`));
   }
   for (const n of names.keys()) {
     if (!req.module.exports.some((e) => e.name === n))
@@ -244,7 +254,7 @@ async function typescriptModule(req) {
     }
   }
   if (diagnostics.length) return { ok: false, code, diagnostics };
-  return { ok: true, code, companions: {}, types: extractTypes(file, code, req.module.exports, COMPILER_OPTIONS, host), diagnostics };
+  return { ok: true, code, companions: {}, declarations: extractDeclarations(file, code, openExports(req.module.exports), COMPILER_OPTIONS, host), diagnostics };
 }
 
 async function cssModule(req) {
@@ -296,7 +306,7 @@ async function cssModule(req) {
   const body = isModule
     ? `declare const styles: {\n${[...wantClass].sort().map((c) => `  readonly ${JSON.stringify(c)}: string;\n`).join("")}};\nexport default styles;\n`
     : "export {};\n";
-  return { ok: true, code, companions: { [`${req.module.output}.d.ts`]: `// Compiler-owned declarations for ${req.module.id}.\n${body}` }, types: {}, diagnostics };
+  return { ok: true, code, companions: { [`${req.module.output}.d.ts`]: `// Compiler-owned declarations for ${req.module.id}.\n${body}` }, declarations: {}, diagnostics };
 }
 
 function project(req) {

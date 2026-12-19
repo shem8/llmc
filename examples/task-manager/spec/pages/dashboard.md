@@ -1,32 +1,13 @@
 ---
-id: pages/dashboard
-type: page
-output: pages/Dashboard.tsx
-imports:
-  - state/task-store
-  - models/task-view
-  - components/dashboard-header
-  - components/task-form
-  - components/filter-bar
-  - components/task-results
-  - functions/calculate-statistics
-  - functions/filter-tasks
-  - functions/search-tasks
-  - functions/sort-tasks
-  - styles/dashboard
-exports:
-  - name: Dashboard
-    kind: component
-    props: {}
+imports: [state/task-store, models/task-view, components/dashboard-header, components/task-form, components/filter-bar, components/task-results, functions/calculate-statistics, functions/filter-tasks, functions/search-tasks, functions/sort-tasks, styles/dashboard]
 ---
-
 # Dashboard Page
 
-Display and manage the user's tasks.
+Display and manage the user's tasks. The page takes no props.
 
 ## Layout
 - A main element.
-- Dashboard header with the statistics of all tasks.
+- The dashboard header, which receives the statistics of all tasks.
 - Task creation form.
 - Filter bar with the search text, the status filter and the sort direction.
 - Task results with the matching tasks and the total number of tasks.

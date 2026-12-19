@@ -20,7 +20,33 @@ const models = {}; // "spec/<path>" -> Monaco model of the spec
 const expanded = new Set(["spec", "spec/components"]);
 
 const escape = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const output = (specText) => specText.match(/^output:\s*(\S+)/m)?.[1];
+const pascal = (s) => s.split(/[-_. ]/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join("");
+const camel = (s) => { const p = pascal(s); return p && p[0].toLowerCase() + p.slice(1); };
+const KINDS = { models: "model", functions: "function", state: "state", components: "component", pages: "page", styles: "style", tests: "test" };
+const kindOf = (id) => (id === "app" ? "app" : KINDS[id.split("/")[0]]);
+// The generated file of a spec, by the same rules as the compiler (docs/language.md).
+function output(path, text) {
+  const head = text.startsWith("---\n") ? text.slice(4).split(/\n---(\n|$)/)[0] : "";
+  const field = (name) => head.match(new RegExp(`^${name}:\\s*(\\S+)`, "m"))?.[1];
+  if (field("output")) return field("output");
+  const id = field("id") ?? path.replace(/\.md$/, "");
+  const kind = field("type") ?? kindOf(id);
+  const list = (name) => (head.match(new RegExp(`^${name}:\\s*\\[([^\\]]*)\\]`, "m"))?.[1] ?? "").split(",").map((n) => n.trim()).filter(Boolean);
+  const exports = list("exports"), imports = list("imports");
+  const slash = id.lastIndexOf("/"), dir = slash < 0 ? "" : id.slice(0, slash + 1), name = id.slice(slash + 1);
+  const single = ["function", "component", "page"].includes(kind) && exports.length === 1 ? exports[0] : null;
+  const file = {
+    model: `${camel(name)}.ts`,
+    function: `${single ?? camel(name)}.ts`,
+    component: `${single ?? pascal(name)}.tsx`,
+    page: `${single ?? pascal(name)}.tsx`,
+    state: `${pascal(name)}.tsx`,
+    app: `${pascal(name)}.tsx`,
+    style: exports.some((e) => !e.startsWith("--")) ? `${name}.module.css` : `${name}.css`,
+    test: imports.some((i) => ["component", "page", "state", "app"].includes(kindOf(i))) ? `${pascal(name)}.test.tsx` : `${camel(name)}.test.ts`,
+  }[kind];
+  return file && dir + file;
+}
 const isSpec = (file) => file?.startsWith("spec/");
 const specPath = (file) => file.slice(5);
 const language = (path) => ({ md: "markdown", ts: "typescript", tsx: "typescript", js: "javascript", css: "css", json: "json", html: "html" })[path.split(".").pop()] ?? "plaintext";
@@ -134,7 +160,7 @@ function refresh() {
 }
 
 function renderCode() {
-  const out = isSpec(current) ? output(models[current].getValue()) : current.slice(10);
+  const out = isSpec(current) ? output(specPath(current), models[current].getValue()) : current.slice(10);
   $("code-path").textContent = out ? `generated/${out}` : "";
   const text = out ? (generated[out] ?? "// This module has no output file.") : "";
   codeView.setModel(monaco.editor.createModel(text, language(out ?? "x.txt")));

@@ -1,17 +1,22 @@
+import type * as React from "react";
 import { type Task } from "../models/task";
 import styles from "../styles/task-list.module.css";
 import { TaskCard } from "./TaskCard";
 
-export function TaskList(props: {
+export function TaskList({
+  tasks,
+  onToggle,
+  onDelete,
+}: {
   tasks: Task[];
   onToggle: (id: string) => void;
   onDelete: (id: string) => void;
 }): React.ReactNode {
   return (
-    <ul className={styles.list} aria-label="Tasks">
-      {props.tasks.map((task) => (
+    <ul aria-label="Tasks" className={styles.list}>
+      {tasks.map((task) => (
         <li key={task.id}>
-          <TaskCard task={task} onToggle={props.onToggle} onDelete={props.onDelete} />
+          <TaskCard task={task} onToggle={onToggle} onDelete={onDelete} />
         </li>
       ))}
     </ul>

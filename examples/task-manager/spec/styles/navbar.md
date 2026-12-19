@@ -1,17 +1,7 @@
 ---
-id: styles/navbar
-type: style
-output: styles/navbar.module.css
-imports:
-  - styles/theme
-exports:
-  - {name: navbar, kind: css-class}
-  - {name: brand, kind: css-class}
-  - {name: links, kind: css-class}
-  - {name: link, kind: css-class}
-  - {name: active, kind: css-class}
+imports: [styles/theme]
+exports: [navbar, brand, links, link, active]
 ---
-
 # Navigation Bar Styling
 
 - navbar: a white bar, in the theme's surface color, across the top with a grey line under it, the brand on the left and

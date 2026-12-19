@@ -1,13 +1,6 @@
 ---
-id: models/statistics
-type: model
-output: models/statistics.ts
-imports: []
-exports:
-  - name: Statistics
-    kind: type
+exports: [Statistics]
 ---
-
 # Statistics
 
 Statistics summarize a list of tasks:

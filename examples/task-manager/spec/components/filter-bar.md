@@ -1,27 +1,11 @@
 ---
-id: components/filter-bar
-type: component
-output: components/FilterBar.tsx
-imports:
-  - models/task-view
-  - components/input
-  - components/status-filter
-  - styles/filter-bar
-exports:
-  - name: FilterBar
-    kind: component
-    props:
-      search: 'string'
-      onSearchChange: '(search: string) => void'
-      status: 'StatusFilter'
-      onStatusChange: '(status: StatusFilter) => void'
-      direction: 'SortDirection'
-      onDirectionChange: '(direction: SortDirection) => void'
+imports: [models/task-view, components/input, components/status-filter, styles/filter-bar]
 ---
-
 # Filter Bar
 
-Controls that decide which tasks are shown, and in which order.
+Controls that decide which tasks are shown, and in which order. It receives the search
+text, the status filter and the sort direction, each with a function to call when it
+changes: onSearchChange, onStatusChange and onDirectionChange.
 
 ## Layout
 - A wrapper element with the role "search".

@@ -1,46 +1,27 @@
 ---
-id: state/task-store
-type: state
-output: state/TaskStore.tsx
-imports:
-  - models/task
-  - functions/create-task
-  - functions/parse-tasks
-  - functions/toggle-task
-exports:
-  - name: TaskProvider
-    kind: component
-    props:
-      children: React.ReactNode
-  - name: useTasks
-    kind: function
-    signature: "() => TaskStore"
-  - name: TaskStore
-    kind: type
+imports: [models/task, functions/create-task, functions/parse-tasks, functions/toggle-task]
+exports: [TaskProvider, useTasks, TaskStore]
 ---
-
 # Task Store
 
-Provide shared state using React Context.
+Share the tasks between pages, using React Context.
 
-## Public state
-TaskStore is an interface with:
-- tasks: Task[]
-
-## Public operations
-TaskStore also contains these functions:
-- addTask(title: string, description: string): void
-- toggleTask(id: string): void
-- deleteTask(id: string): void
+## What it provides
+- TaskProvider wraps the part of the application that uses the tasks. It receives that
+  part as its children.
+- useTasks returns a TaskStore, with:
+  - tasks, the list of tasks
+  - addTask, which adds a task from a title and a description
+  - toggleTask, which switches a task between pending and completed, by its ID
+  - deleteTask, which removes a task, by its ID
+- None of the operations return anything.
 
 ## Behavior
-- Initialize with the result of parseTasks for the localStorage value of key "llmc.tasks.v1".
+- Start with the tasks parseTasks reads from the localStorage value of key "llmc.tasks.v1".
 - Persist the tasks to localStorage as JSON whenever they change.
-- Use the imported functions for creation and toggling. The imported toggleTask works on
+- Create and toggle tasks with the imported functions. The imported toggleTask works on
   one task, so import it under the local name toggleTaskStatus to avoid a conflict with
   the operation of the same name.
 - New tasks are added at the end of the list.
-- Generate task IDs at runtime with crypto.randomUUID.
-- Generate timestamps at runtime with new Date().toISOString().
-- Update state immutably.
-- useTasks exposes the public state and operations.
+- New task IDs come from crypto.randomUUID, and times from new Date().toISOString().
+- Never change the task list in place: replace it.

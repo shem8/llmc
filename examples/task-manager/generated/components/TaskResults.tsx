@@ -1,15 +1,19 @@
+import type * as React from "react";
 import { type Task } from "../models/task";
 import { EmptyState } from "./EmptyState";
 import { TaskList } from "./TaskList";
 
-export function TaskResults(props: {
+export function TaskResults({
+  tasks,
+  total,
+  onToggle,
+  onDelete,
+}: {
   tasks: Task[];
   total: number;
   onToggle: (id: string) => void;
   onDelete: (id: string) => void;
 }): React.ReactNode {
-  const { tasks, total, onToggle, onDelete } = props;
-
   if (total === 0) {
     return (
       <EmptyState title="No tasks yet" message="Add your first task to get started." />

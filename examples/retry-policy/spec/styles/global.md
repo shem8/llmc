@@ -1,12 +1,6 @@
 ---
-id: styles/global
-type: style
-output: styles/global.css
-imports:
-  - styles/theme
-exports: []
+imports: [styles/theme]
 ---
-
 # Global Styles
 
 - The size of every element includes its padding and border.

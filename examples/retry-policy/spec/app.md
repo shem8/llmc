@@ -1,16 +1,6 @@
 ---
-id: app
-type: app
-output: App.tsx
-imports:
-  - functions/retry-delay
-  - styles/global
-exports:
-  - name: App
-    kind: component
-    props: {}
+imports: [functions/retry-delay, styles/global]
 ---
-
 # Retry schedule
 
 Show what the retry policy does, starting at retry 1 and stopping at the first

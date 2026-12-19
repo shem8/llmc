@@ -47,7 +47,8 @@ pub trait CompilationTarget: Send + Sync {
     fn validate_project(&self, staging: &Path, modules: &[&Specification]) -> Result<()>;
 }
 
-/// The part of a module's interface that is fixed by its frontmatter.
+/// The part of a module's interface that is fixed by its frontmatter. Exports
+/// given only by name take their shape from the generated code.
 pub fn declared_interface(m: &Metadata) -> PublicInterface {
     let declarations = m
         .exports
@@ -56,17 +57,18 @@ pub fn declared_interface(m: &Metadata) -> PublicInterface {
             let n = &e.name;
             let (kind, text) = match e.kind {
                 ExportKind::Function => {
-                    let signature = e.signature.as_deref().unwrap_or_default();
+                    let signature = e.signature.as_deref()?;
                     (DeclarationKind::Value, format!("export function {n}{};", function_form(signature)))
                 }
                 ExportKind::Component => {
-                    let props = e.props.iter().flatten().map(|(k, v)| format!("{k}: {v}")).collect::<Vec<_>>();
+                    let props = e.props.as_ref()?.iter().map(|(k, v)| format!("{k}: {v}")).collect::<Vec<_>>();
                     let params = if props.is_empty() { String::new() } else { format!("props: {{ {} }}", props.join("; ")) };
                     (DeclarationKind::Value, format!("export function {n}({params}): React.ReactNode;"))
                 }
                 ExportKind::Type => (DeclarationKind::Type, format!("export type {n} = {};", e.definition.as_ref()?)),
                 ExportKind::CssClass => (DeclarationKind::CssClass, n.clone()),
                 ExportKind::CssCustomProperty => (DeclarationKind::CssCustomProperty, n.clone()),
+                ExportKind::Any => return None,
             };
             Some(PublicDeclaration { name: n.clone(), kind, text })
         })
@@ -76,7 +78,7 @@ pub fn declared_interface(m: &Metadata) -> PublicInterface {
 
 /// Whether the interface is known without compiling the module.
 pub fn is_fully_declared(m: &Metadata) -> bool {
-    m.exports.iter().all(|e| e.kind != ExportKind::Type || e.definition.is_some())
+    declared_interface(m).declarations.len() == m.exports.len()
 }
 
 /// `(a: A) => B` to `(a: A): B`, splitting at the top-level arrow only.

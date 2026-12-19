@@ -1,13 +1,6 @@
 ---
-id: tests/task-card
-type: test
-output: tests/TaskCard.test.tsx
-imports:
-  - models/task
-  - components/task-card
-exports: []
+imports: [models/task, components/task-card]
 ---
-
 # Task Card Tests
 
 Use a pending task with the id "a" and the title "Write tests". Verify:

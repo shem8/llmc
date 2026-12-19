@@ -1,12 +1,6 @@
 ---
-id: tests/retry-delay
-type: test
-output: tests/retryDelay.test.ts
-imports:
-  - functions/retry-delay
-exports: []
+imports: [functions/retry-delay]
 ---
-
 # Retry policy tests
 
 - The first retry waits 1000 ms.

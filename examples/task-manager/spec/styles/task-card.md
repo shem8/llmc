@@ -1,19 +1,7 @@
 ---
-id: styles/task-card
-type: style
-output: styles/task-card.module.css
-imports:
-  - styles/theme
-exports:
-  - {name: card, kind: css-class}
-  - {name: content, kind: css-class}
-  - {name: title, kind: css-class}
-  - {name: completed, kind: css-class}
-  - {name: description, kind: css-class}
-  - {name: deleteButton, kind: css-class}
-  - {name: checkbox, kind: css-class}
+imports: [styles/theme]
+exports: [card, content, title, completed, description, deleteButton, checkbox]
 ---
-
 # Task Card Styling
 
 - card: each task sits on its own white card, in the theme's surface color, with a thin grey border, slightly rounded

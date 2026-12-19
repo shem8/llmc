@@ -1,15 +1,6 @@
 ---
-id: models/task
-type: model
-output: models/task.ts
-imports: []
-exports:
-  - name: Task
-    kind: type
-  - name: TaskStatus
-    kind: type
+exports: [Task, TaskStatus]
 ---
-
 # Task
 
 A task contains:

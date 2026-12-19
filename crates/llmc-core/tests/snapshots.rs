@@ -76,7 +76,10 @@ fn metadata_rules() {
     assert_eq!(code(&FUNCTION.replace("output: functions/progress.ts", "output: ../progress.ts")).as_deref(), Some("LLMC007"));
     assert_eq!(code(&FUNCTION.replace("output: functions/progress.ts", "output: /etc/progress.ts")).as_deref(), Some("LLMC007"));
     assert_eq!(code(&FUNCTION.replace("progress.ts", "progress.py")).as_deref(), Some("LLMC008"));
-    assert_eq!(code(&FUNCTION.replace("    signature: \"(tasks: Task[]) => number\"\n", "")).as_deref(), Some("LLMC009"));
+    assert_eq!(code(&FUNCTION.replace("    signature: \"(tasks: Task[]) => number\"\n", "")), None);
+    assert_eq!(code(&FUNCTION.replace("(tasks: Task[]) => number", "number")).as_deref(), Some("LLMC009"));
+    let bare = llmc_core::spec::parse("spec/functions/count.md", "# Count\n\nCount the tasks.\n").unwrap();
+    assert!(target.validate_spec(&bare, &[]).is_empty());
     assert_eq!(code(&MODEL.replace("kind: type", "kind: css-class")).as_deref(), Some("LLMC009"));
     assert_eq!(code(&FUNCTION.replace("\nexports:", "\nexternals: [left-pad]\nexports:")).as_deref(), Some("LLMC104"));
 }

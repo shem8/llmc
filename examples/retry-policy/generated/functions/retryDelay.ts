@@ -1,6 +1,6 @@
-export function retryDelay(retry: number): number | null {
-  if (retry < 1 || retry > 3) {
+export function retryDelay(retryNumber: number): number | null {
+  if (retryNumber < 1 || retryNumber > 3) {
     return null;
   }
-  return Math.pow(2, retry - 1) * 1000;
+  return Math.pow(2, retryNumber - 1) * 1000;
 }

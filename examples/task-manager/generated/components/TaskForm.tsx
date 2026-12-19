@@ -1,14 +1,16 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { validateTask } from "../functions/validateTask";
 import styles from "../styles/task-form.module.css";
 import { Button } from "./Button";
 import { Input } from "./Input";
 
-export function TaskForm(props: {
+export function TaskForm({
+  onAdd,
+}: {
   onAdd: (title: string, description: string) => void;
 }): React.ReactNode {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
+  const [title, setTitle] = useState<string>("");
+  const [description, setDescription] = useState<string>("");
   const [titleError, setTitleError] = useState<string | null>(null);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -17,7 +19,7 @@ export function TaskForm(props: {
     if (error) {
       setTitleError(error);
     } else {
-      props.onAdd(title, description);
+      onAdd(title, description);
       setTitle("");
       setDescription("");
       setTitleError(null);

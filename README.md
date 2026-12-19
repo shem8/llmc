@@ -83,10 +83,11 @@ spec/*.md ──> llmc ──> generated/*.ts, *.tsx, *.css ──> Vite ──>
           local model, one request per changed file
 ```
 
-Each Markdown file has a typed contract and an English body. LLMC resolves the
-dependency graph, asks the model to translate one file at a time, checks every
-answer against its contract, and publishes the result only if the whole project
-type-checks. [More about the architecture](docs/architecture.md).
+Each Markdown file is an English description with a short header that lists the
+files it uses and the names it exports. LLMC resolves the dependency graph, asks the
+model to translate one file at a time, checks that every answer exports exactly those
+names, shows each file the real shape of what it imports, and publishes the result
+only if the whole project type-checks. [More about the architecture](docs/architecture.md).
 
 ## Commands
 

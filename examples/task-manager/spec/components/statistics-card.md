@@ -1,20 +1,9 @@
 ---
-id: components/statistics-card
-type: component
-output: components/StatisticsCard.tsx
-imports:
-  - styles/statistics-card
-exports:
-  - name: StatisticsCard
-    kind: component
-    props:
-      label: 'string'
-      value: 'string'
+imports: [styles/statistics-card]
 ---
-
 # Statistics Card
 
-Show one labelled figure.
+Show one labelled figure. It receives a label and a value, both as text.
 - A wrapper element.
 - A paragraph that shows the label.
 - A paragraph that shows the value.

@@ -1,14 +1,7 @@
 ---
-id: styles/dashboard
-type: style
-output: styles/dashboard.module.css
-imports:
-  - styles/theme
-exports:
-  - {name: page, kind: css-class}
-  - {name: summary, kind: css-class}
+imports: [styles/theme]
+exports: [page, summary]
 ---
-
 # Dashboard Styling
 
 - page: one column of sections, no wider than about 760 pixels, centered on the screen with

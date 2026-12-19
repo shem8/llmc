@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"import { type Task, type TaskStatus } from \\\"../models/task\\\";\\n\\nexport function toggleTask(task: Task, now: string): Task {\\n  if (task.status === \\\"pending\\\") {\\n    return {\\n      ...task,\\n      status: \\\"completed\\\",\\n      completedAt: now,\\n    };\\n  } else {\\n    return {\\n      ...task,\\n      status: \\\"pending\\\",\\n      completedAt: null,\\n    };\\n  }\\n}\\n\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 836,
-  "output_tokens": 125,
-  "duration_ms": 19533,
-  "retries": 0
-}

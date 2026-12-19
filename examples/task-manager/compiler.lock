@@ -3,8 +3,8 @@ lockfile_version = 1
 
 [compiler]
 version = "0.1.0"
-binary_digest = "sha256:1a33dd43915e5e8756e5fe6444de74d910b3714be542ab80b2c5e963ff41ef42"
-prompt_digest = "sha256:49ae8a77d565822b4cdfd04fe3261be63773cf9b97c39780dcbe248ab29fa6f9"
+binary_digest = "sha256:204ec53a4b220d915d647b6930f93a7d62932243623dae84946e02872967363c"
+prompt_digest = "sha256:5a6e61bf6fe16ceab2b236e16f9e55bd2aa60dbab9ccc36aff66ec6659a63f01"
 language_version = 1
 pipeline_revision = 1
 
@@ -45,4 +45,4 @@ typescript_version = "6.0.3"
 prettier_version = "3.10.2"
 vite_version = "8.4.2"
 dependency_lock_digest = "sha256:57a233f2c6a4852115794ed2c2bb96b7f0f15d011859396df405a2c38227f7d2"
-tooling_digest = "sha256:6ec32c748c57447ea03f8610d5ecf58d3b87b4f18185e0baa5443e0bc376b77e"
+tooling_digest = "sha256:fa3cfe76bd244d2077f13e8d69aeb46ef55fea9c9eebd4ffa95b4232e4a6ab5b"

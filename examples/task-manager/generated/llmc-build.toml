@@ -3,7 +3,7 @@
 # machine, and copy the [inference] values into the [inference] section of compiler.toml.
 [compiler]
 version = "0.1.0"
-prompt_digest = "sha256:8c39e3b3bdb51c36f92c5fdb16a6646b1827340f1ff98b69dd91e5280b659ae7"
+prompt_digest = "sha256:5a6e61bf6fe16ceab2b236e16f9e55bd2aa60dbab9ccc36aff66ec6659a63f01"
 language_version = 1
 pipeline_revision = 1
 

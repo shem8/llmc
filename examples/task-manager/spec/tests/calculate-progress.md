@@ -1,13 +1,6 @@
 ---
-id: tests/calculate-progress
-type: test
-output: tests/calculateProgress.test.ts
-imports:
-  - models/task
-  - functions/calculate-progress
-exports: []
+imports: [models/task, functions/calculate-progress]
 ---
-
 # Completion Progress Tests
 
 Verify:

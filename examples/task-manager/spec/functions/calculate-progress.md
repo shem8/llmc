@@ -1,18 +1,9 @@
 ---
-id: functions/calculate-progress
-type: function
-output: functions/calculateProgress.ts
-imports:
-  - models/task
-exports:
-  - name: calculateProgress
-    kind: function
-    signature: "(tasks: Task[]) => number"
+imports: [models/task]
 ---
-
 # Calculate Task Completion Progress
 
-Return the percentage of tasks whose status is completed.
+Take a list of tasks and return the percentage of them whose status is completed.
 - Return zero if the list is empty.
 - Divide completed tasks by total tasks and multiply by 100.
 - Round to the nearest integer.

@@ -1,22 +1,9 @@
 ---
-id: pages/statistics
-type: page
-output: pages/Statistics.tsx
-imports:
-  - state/task-store
-  - components/statistics-card
-  - components/progress-bar
-  - functions/calculate-statistics
-  - styles/statistics
-exports:
-  - name: Statistics
-    kind: component
-    props: {}
+imports: [state/task-store, components/statistics-card, components/progress-bar, functions/calculate-statistics, styles/statistics]
 ---
-
 # Statistics Page
 
-Summarize the user's progress.
+Summarize the user's progress. The page takes no props.
 
 ## Layout
 - A main element.

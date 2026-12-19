@@ -1,16 +1,7 @@
 ---
-id: styles/button
-type: style
-output: styles/button.module.css
-imports:
-  - styles/theme
-exports:
-  - {name: button, kind: css-class}
-  - {name: primary, kind: css-class}
-  - {name: secondary, kind: css-class}
-  - {name: danger, kind: css-class}
+imports: [styles/theme]
+exports: [button, primary, secondary, danger]
 ---
-
 # Button Styling
 
 - button: every button is compact, with small rounded corners and a bold label.

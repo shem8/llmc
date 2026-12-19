@@ -1,13 +1,7 @@
 ---
-id: styles/task-form
-type: style
-output: styles/task-form.module.css
-imports:
-  - styles/theme
-exports:
-  - {name: form, kind: css-class}
+imports: [styles/theme]
+exports: [form]
 ---
-
 # Task Form Styling
 
 - form: a white panel, in the theme's surface color, with a grey border and medium rounded corners, its fields stacked

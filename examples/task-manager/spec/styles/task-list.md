@@ -1,13 +1,7 @@
 ---
-id: styles/task-list
-type: style
-output: styles/task-list.module.css
-imports:
-  - styles/theme
-exports:
-  - {name: list, kind: css-class}
+imports: [styles/theme]
+exports: [list]
 ---
-
 # Task List Styling
 
 - list: the tasks stacked with a small gap, without bullets or indentation.

@@ -1,16 +1,7 @@
 ---
-id: styles/input
-type: style
-output: styles/input.module.css
-imports:
-  - styles/theme
-exports:
-  - {name: field, kind: css-class}
-  - {name: label, kind: css-class}
-  - {name: input, kind: css-class}
-  - {name: error, kind: css-class}
+imports: [styles/theme]
+exports: [field, label, input, error]
 ---
-
 # Input Styling
 
 - field: the label above the input, close together.

@@ -13,27 +13,27 @@ import styles from "../styles/dashboard.module.css";
 
 export function Dashboard(): React.ReactNode {
   const { tasks, addTask, toggleTask, deleteTask } = useTasks();
-  const [search, setSearch] = useState("");
-  const [status, setStatus] = useState<StatusFilter>("all");
-  const [direction, setDirection] = useState<SortDirection>("newest");
+  const [searchValue, setSearchValue] = useState("");
+  const [currentStatus, setCurrentStatus] = useState<StatusFilter>("all");
+  const [sortDirection, setSortDirection] = useState<SortDirection>("newest");
+
+  const filteredTasks = filterTasks(tasks, currentStatus);
+  const searchedTasks = searchTasks(filteredTasks, searchValue);
+  const sortedTasks = sortTasks(searchedTasks, sortDirection);
 
   const statistics = calculateStatistics(tasks);
-
-  const filteredTasks = filterTasks(tasks, status);
-  const searchedTasks = searchTasks(filteredTasks, search);
-  const sortedTasks = sortTasks(searchedTasks, direction);
 
   return (
     <main className={styles.page}>
       <DashboardHeader statistics={statistics} />
       <TaskForm onAdd={addTask} />
       <FilterBar
-        search={search}
-        onSearchChange={setSearch}
-        status={status}
-        onStatusChange={setStatus}
-        direction={direction}
-        onDirectionChange={setDirection}
+        searchValue={searchValue}
+        onSearchChange={setSearchValue}
+        currentStatus={currentStatus}
+        onStatusChange={setCurrentStatus}
+        sortDirection={sortDirection}
+        onDirectionChange={setSortDirection}
       />
       <TaskResults
         tasks={sortedTasks}

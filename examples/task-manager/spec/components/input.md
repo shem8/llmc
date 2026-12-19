@@ -1,24 +1,11 @@
 ---
-id: components/input
-type: component
-output: components/Input.tsx
-imports:
-  - styles/input
-exports:
-  - name: Input
-    kind: component
-    props:
-      id: 'string'
-      label: 'string'
-      value: 'string'
-      onChange: '(value: string) => void'
-      type: '"text" | "search"'
-      error: 'string | null'
+imports: [styles/input]
 ---
-
 # Input
 
-A labelled single-line text input.
+A labelled single-line text input. It receives an id, a label, the current value,
+onChange, a type, which is "text" or "search", and an error message, which is null when
+there is no error.
 
 ## Layout
 - A wrapper element.

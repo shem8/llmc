@@ -1,20 +1,6 @@
 ---
-id: app
-type: app
-output: App.tsx
-imports:
-  - styles/theme
-  - styles/global
-  - pages/dashboard
-  - pages/statistics
-  - components/navbar
-  - state/task-store
-exports:
-  - name: App
-    kind: component
-    props: {}
+imports: [styles/theme, styles/global, pages/dashboard, pages/statistics, components/navbar, state/task-store]
 ---
-
 # Task Manager Application
 
 Routes:

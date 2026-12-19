@@ -1,14 +1,7 @@
 ---
-id: styles/statistics
-type: style
-output: styles/statistics.module.css
-imports:
-  - styles/theme
-exports:
-  - {name: page, kind: css-class}
-  - {name: grid, kind: css-class}
+imports: [styles/theme]
+exports: [page, grid]
 ---
-
 # Statistics Styling
 
 - page: one column of sections, no wider than about 760 pixels, centered on the screen with

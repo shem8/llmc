@@ -1,6 +1,6 @@
 //! Discovers specification files in a stable order.
 
-use super::{Specification, parse};
+use super::{Specification, parse_as};
 use crate::diagnostics::{CompileError, Diagnostic, Result};
 use std::path::{Path, PathBuf};
 
@@ -15,7 +15,9 @@ pub fn load_dir(root: &Path, dir: &Path) -> Result<Vec<Specification>> {
         let rel = file.strip_prefix(root).unwrap_or(&file);
         let name = rel.components().map(|c| c.as_os_str().to_string_lossy()).collect::<Vec<_>>().join("/");
         let text = std::fs::read_to_string(&file).map_err(CompileError::io(format!("cannot read {name}")))?;
-        match parse(&name, &text) {
+        let below = file.strip_prefix(dir).unwrap_or(&file).with_extension("");
+        let id = below.components().map(|c| c.as_os_str().to_string_lossy()).collect::<Vec<_>>().join("/");
+        match parse_as(&name, &id, &text) {
             Ok(s) => specs.push(s),
             Err(e) => errors.extend(e.into_diagnostics()),
         }

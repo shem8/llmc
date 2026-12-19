@@ -1,9 +1,13 @@
 import React from "react";
 import styles from "../styles/progress-bar.module.css";
 
-export function ProgressBar(props: { value: number; label: string }): React.ReactNode {
-  const { value, label } = props;
-
+export function ProgressBar({
+  value,
+  label,
+}: {
+  value: number;
+  label: string;
+}): React.ReactNode {
   return (
     <div className={styles.wrapper}>
       <div className={styles.header}>

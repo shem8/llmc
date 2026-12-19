@@ -1,11 +1,11 @@
 import { type Task } from "../models/task";
 
-export function toggleTask(task: Task, now: string): Task {
+export function toggleTask(task: Task, currentTime: string): Task {
   if (task.status === "pending") {
     return {
       ...task,
       status: "completed",
-      completedAt: now,
+      completedAt: currentTime,
     };
   } else {
     return {

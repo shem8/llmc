@@ -1,0 +1,7 @@
+{
+  "content": "{\n  \"code\": \".field {\\n  display: flex;\\n  flex-direction: column;\\n  gap: var(--space-xs);\\n}\\n\\n.label {\\n  font-family: var(--font-family);\\n  font-size: var(--font-size-small);\\n  font-weight: bold;\\n  color: var(--color-text);\\n}\\n\\n.input {\\n  width: 100%;\\n  padding: var(--space-sm);\\n  border: 1px solid var(--color-border);\\n  border-radius: var(--radius-sm);\\n  background-color: var(--color-surface);\\n  color: var(--color-text);\\n  outline: none;\\n}\\n\\n.input:focus-visible {\\n  border-color: var(--color-focus);\\n  box-shadow: 0 0 0 2px var(--color-focus);\\n}\\n\\n.input[aria-invalid=\\\"true\\\"] {\\n  border-color: var(--color-danger);\\n}\\n\\n.error {\\n  font-family: var(--font-family);\\n  font-size: var(--font-size-small);\\n  color: var(--color-danger);\\n}\\n\"\n  , \"status\": \"success\"\n}",
+  "prompt_tokens": 1185,
+  "output_tokens": 256,
+  "duration_ms": 34342,
+  "retries": 0
+}

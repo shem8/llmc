@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"export type Statistics = {\\n  total: number;\\n  completed: number;\\n  pending: number;\\n  completionPercentage: number;\\n};\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 753,
-  "output_tokens": 49,
-  "duration_ms": 11415,
-  "retries": 0
-}

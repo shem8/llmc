@@ -6,8 +6,3 @@
   padding: 0;
   margin: 0;
 }
-
-.list > li {
-  min-width: 0;
-  word-wrap: break-word;
-}

@@ -1,13 +1,6 @@
 ---
-id: tests/filter-tasks
-type: test
-output: tests/filterTasks.test.ts
-imports:
-  - models/task
-  - functions/filter-tasks
-exports: []
+imports: [models/task, functions/filter-tasks]
 ---
-
 # Filter Tasks Tests
 
 Use a list with one pending task followed by one completed task. Verify:
