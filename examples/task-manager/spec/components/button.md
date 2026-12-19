@@ -19,4 +19,4 @@ exports:
 A reusable button.
 - Render a native button element with the given type and children.
 - Call onClick when the button is activated, if it is provided.
-- The button has two classes: the button class, and the class selected by the variant.
+- Every button has the common button look, plus the look of its variant.

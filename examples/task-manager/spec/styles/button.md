@@ -13,12 +13,8 @@ exports:
 
 # Button Styling
 
-- The button class: padding of --space-sm vertically and --space-md horizontally, 1px solid
-  transparent border, --radius-sm radius, font weight 600, pointer cursor.
-- primary: primary background with the on-primary text color, and the primary hover color
-  as background on hover.
-- secondary: surface background, text color, border color, and the theme background color
-  as background on hover.
-- danger: danger background with the on-primary text color, and the danger hover color as
-  background on hover.
-- Keyboard focus shows a 3px solid outline in the focus color with a 2px offset.
+- button: every button is compact, with small rounded corners and a bold label.
+- primary: blue with white text, darker blue on hover.
+- secondary: white with a grey border and dark text, light grey on hover.
+- danger: red with white text, darker red on hover.
+- Keyboard focus shows a focus ring just outside the button.

@@ -11,7 +11,7 @@ export function Navbar(): React.ReactNode {
           to="/"
           end
           className={({ isActive }) =>
-            `${styles.link} ${isActive ? styles.active : ""}`
+            isActive ? `${styles.link} ${styles.active}` : styles.link
           }
         >
           Dashboard
@@ -19,7 +19,7 @@ export function Navbar(): React.ReactNode {
         <NavLink
           to="/statistics"
           className={({ isActive }) =>
-            `${styles.link} ${isActive ? styles.active : ""}`
+            isActive ? `${styles.link} ${styles.active}` : styles.link
           }
         >
           Statistics

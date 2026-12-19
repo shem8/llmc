@@ -19,7 +19,7 @@ exports:
 A form for creating a task.
 
 ## Layout
-- A form element with the form class and the aria-label "Add task".
+- A form element with the aria-label "Add task".
 - An Input labelled "Title" with id "task-title" and type "text".
 - An Input labelled "Description" with id "task-description", type "text" and no error.
 - A primary submit Button with the text "Add task".

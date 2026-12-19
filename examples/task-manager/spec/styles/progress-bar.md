@@ -12,11 +12,8 @@ exports:
 
 # Progress Bar Styling
 
-- wrapper: vertical flex layout with a gap of --space-xs.
-- header: horizontal flex layout that places its two children at opposite ends, with font
-  size 14px and font weight 600.
-- bar: a native progress element. Full width, 10px high, no border, native appearance
-  removed, fully rounded corners with hidden overflow, border color as background.
-- The filled part of bar uses the success color as background. Style it in two separate rules:
-  one for .bar::-webkit-progress-value and one for .bar::-moz-progress-bar.
-- A third rule for .bar::-webkit-progress-bar uses the border color as background.
+- wrapper: the header above the bar, close together.
+- header: the label on the left and the percentage on the right, in small bold text.
+- bar: a thin, fully rounded track across the full width, without the browser's own
+  progress bar look. The empty part of the track is in the theme's border color, and the
+  filled part is the success green.

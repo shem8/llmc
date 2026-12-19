@@ -10,6 +10,5 @@ exports:
 
 # Theme
 
-Design tokens, defined once on the :root selector:
-- --color-background is #ffffff
-- --color-text is #1f2430
+Two colors for the whole page: the background is white, #ffffff, and the text is a dark
+navy, #1f2430. The theme only defines these values. It styles nothing itself.

@@ -10,6 +10,6 @@ exports:
 
 # Task Form Styling
 
-- form: grid with a gap of --space-md, padding of --space-md, surface background, 1px solid
-  border in the border color, --radius-md radius.
-- The last child of form is aligned to the start horizontally with justify-self.
+- form: a white panel, in the theme's surface color, with a grey border and medium rounded corners, its fields stacked
+  with comfortable space. The submit button sits on the left at its natural width instead
+  of stretching.

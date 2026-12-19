@@ -1,0 +1,31 @@
+# Written by llmc on every build: the compiler, model and settings that produced these files.
+# To compile the same files, use this llmc version and the same model on the same kind of
+# machine, and copy the [inference] values into the [inference] section of compiler.toml.
+[compiler]
+version = "0.1.0"
+prompt_digest = "sha256:8c39e3b3bdb51c36f92c5fdb16a6646b1827340f1ff98b69dd91e5280b659ae7"
+language_version = 1
+pipeline_revision = 1
+
+[model]
+backend = "ollama"
+model = "qwen2.5-coder:14b"
+digest = "sha256:9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849"
+quantization = "Q4_K_M"
+runtime_version = "0.20.2"
+os = "macos"
+architecture = "aarch64"
+hardware = "Apple M1 Pro"
+
+[inference]
+model = "qwen2.5-coder:14b"
+prompt_template = "chatml"
+isolate_prompt_cache = true
+temperature = 0.0
+seed = 42
+top_k = 1
+top_p = 1.0
+repeat_penalty = 1.0
+num_ctx = 8192
+num_predict = 4096
+parallelism = 1

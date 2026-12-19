@@ -10,4 +10,4 @@ exports:
 
 # Task List Styling
 
-- list: vertical flex layout with a gap of --space-sm, no list markers, no margin and no padding.
+- list: the tasks stacked with a small gap, without bullets or indentation.

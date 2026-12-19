@@ -3,7 +3,7 @@ import styles from "../styles/dashboard.module.css";
 import { ProgressBar } from "./ProgressBar";
 
 export function DashboardHeader(props: { statistics: Statistics }): React.ReactNode {
-  const { total, completed, completionPercentage } = props.statistics;
+  const { total, completed } = props.statistics;
 
   return (
     <>
@@ -11,7 +11,7 @@ export function DashboardHeader(props: { statistics: Statistics }): React.ReactN
       <p className={styles.summary}>
         {completed} of {total} tasks completed
       </p>
-      <ProgressBar value={completionPercentage} label="Completion" />
+      <ProgressBar value={props.statistics.completionPercentage} label="Completion" />
     </>
   );
 }

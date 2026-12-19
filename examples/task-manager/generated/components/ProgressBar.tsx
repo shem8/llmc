@@ -1,3 +1,4 @@
+import React from "react";
 import styles from "../styles/progress-bar.module.css";
 
 export function ProgressBar(props: { value: number; label: string }): React.ReactNode {
@@ -5,10 +6,10 @@ export function ProgressBar(props: { value: number; label: string }): React.Reac
 
   return (
     <div className={styles.wrapper}>
-      <header className={styles.header}>
+      <div className={styles.header}>
         <span>{label}</span>
         <span>{value}%</span>
-      </header>
+      </div>
       <progress className={styles.bar} value={value} max={100} aria-label={label} />
     </div>
   );

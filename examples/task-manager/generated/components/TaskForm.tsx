@@ -31,10 +31,10 @@ export function TaskForm(props: {
 
   return (
     <form
-      className={styles.form}
       aria-label="Add task"
       noValidate
       onSubmit={handleSubmit}
+      className={styles.form}
     >
       <Input
         id="task-title"

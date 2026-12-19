@@ -26,7 +26,7 @@ export function FilterBar(props: {
   };
 
   return (
-    <div className={styles.bar} role="search">
+    <div role="search" className={styles.bar}>
       <Input
         id="task-search"
         label="Search tasks"
@@ -36,7 +36,7 @@ export function FilterBar(props: {
         error={null}
       />
       <StatusFilterButtons status={status} onStatusChange={onStatusChange} />
-      <button className={styles.sort} type="button" onClick={toggleSortDirection}>
+      <button type="button" className={styles.sort} onClick={toggleSortDirection}>
         {direction === "newest" ? "Newest first" : "Oldest first"}
       </button>
     </div>

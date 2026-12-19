@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"import { type Task } from \\\"../models/task\\\";\\nimport { TaskCard } from \\\"./TaskCard\\\";\\nimport styles from \\\"../styles/task-list.module.css\\\";\\n\\nexport function TaskList(props: { tasks: Task[]; onToggle: (id: string) => void; onDelete: (id: string) => void }): React.ReactNode {\\n  return (\\n    <ul className={styles.list} aria-label=\\\"Tasks\\\">\\n      {props.tasks.map(task => (\\n        <li key={task.id}>\\n          <TaskCard task={task} onToggle={props.onToggle} onDelete={props.onDelete} />\\n        </li>\\n      ))}\\n    </ul>\\n  );\\n}\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 1055,
-  "output_tokens": 172,
-  "duration_ms": 25051,
-  "retries": 0
-}

@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"import styles from \\\"../styles/button.module.css\\\";\\nimport type * as React from \\\"react\\\";\\n\\nexport function Button(props: { children: React.ReactNode; variant: \\\"primary\\\" | \\\"secondary\\\" | \\\"danger\\\"; type: \\\"button\\\" | \\\"submit\\\"; onClick?: () => void }): React.ReactNode {\\n  const { children, variant, type, onClick } = props;\\n\\n  return (\\n    <button\\n      type={type}\\n      className={`${styles.button} ${styles[variant]}`}\\n      onClick={onClick}\\n    >\\n      {children}\\n    </button>\\n  );\\n}\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 918,
-  "output_tokens": 154,
-  "duration_ms": 22238,
-  "retries": 0
-}

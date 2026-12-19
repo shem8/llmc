@@ -16,15 +16,16 @@ exports:
 
 # Task Card Styling
 
-- card: horizontal flex layout with vertically centered elements, 16px internal padding and
-  12px gap, surface background, 1px solid border in the border color, and a border radius of exactly 8px
-  (a literal value, not a theme variable).
-- content: fills the available horizontal space and has a minimum width of zero.
-- title: font size 16px, and long words wrap with overflow-wrap anywhere.
-- completed: strikethrough text in the secondary text color.
-- description: secondary text color, font size 14px, long words wrap.
-- checkbox: 20px wide and high, does not shrink, accent color is the primary color.
-- deleteButton: transparent background, danger color, 1px solid border in the border color,
-  --radius-sm radius, padding of --space-xs vertically and --space-sm horizontally, pointer
-  cursor. On hover the border uses the danger color.
-- checkbox and deleteButton show a 3px solid outline in the focus color on keyboard focus.
+- card: each task sits on its own white card, in the theme's surface color, with a thin grey border, slightly rounded
+  corners and comfortable padding. Its parts are in a row, vertically centered: the
+  checkbox on the left, the text in the middle and the Delete button on the right.
+- content: the text takes the remaining width and may shrink, so long text wraps instead
+  of widening the card.
+- title: body-size text. Very long words break onto the next line.
+- completed: added to the title itself when the task is completed. The title is then
+  crossed out and greyed.
+- description: small secondary text. Long words break.
+- checkbox: a little larger than the browser default, never squeezed, checked in blue.
+- deleteButton: a quiet button with red text, no background and a thin grey border that
+  turns red on hover.
+- checkbox and deleteButton show a focus ring on keyboard focus.

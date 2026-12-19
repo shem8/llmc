@@ -18,6 +18,6 @@ exports:
 # Task List
 
 Display tasks in the given order.
-- Render an unordered list with the list class and the aria-label "Tasks".
+- Render an unordered list with the aria-label "Tasks".
 - Render one list item per task, keyed by the task ID, containing a TaskCard.
 - Pass onToggle and onDelete to every TaskCard.

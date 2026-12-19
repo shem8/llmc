@@ -19,9 +19,9 @@ exports:
 Summarize the user's progress.
 
 ## Layout
-- A main element with the page class.
+- A main element.
 - Level-one heading: "Statistics".
-- An element with the grid class containing four statistics cards, in this order:
+- A grid of four statistics cards, in this order:
   "Total tasks", "Completed tasks", "Pending tasks" and "Completion rate".
 - The completion rate is shown with a percent sign, such as 75%.
 - Below the grid, a progress bar with the label "Overall progress".

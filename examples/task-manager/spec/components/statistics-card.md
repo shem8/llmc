@@ -15,6 +15,6 @@ exports:
 # Statistics Card
 
 Show one labelled figure.
-- A wrapper element with the card class.
-- A paragraph with the label class that shows the label.
-- A paragraph with the value class that shows the value.
+- A wrapper element.
+- A paragraph that shows the label.
+- A paragraph that shows the value.

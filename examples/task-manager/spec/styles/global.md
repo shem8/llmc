@@ -9,8 +9,8 @@ exports: []
 
 # Global Styles
 
-- All elements, and their ::before and ::after pseudo-elements, use border-box sizing.
-- body: no margin, the theme background color, the theme text color, the theme font family
-  and a line height of 1.5.
-- h1, h2, h3 and p: no margin.
-- button and input: inherit the font.
+- For every element, padding and borders count inside its width and height.
+- The page has no margin around it, uses the theme background, text color and font, and
+  has comfortable line spacing.
+- Headings and paragraphs have no margins of their own. The layouts space them.
+- Buttons and inputs use the page font.

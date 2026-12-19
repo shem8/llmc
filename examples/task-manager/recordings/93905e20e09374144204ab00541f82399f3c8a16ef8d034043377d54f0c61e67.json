@@ -1,0 +1,7 @@
+{
+  "content": "{\n  \"code\": \"import React from \\\"react\\\";\\nimport { NavLink } from \\\"react-router-dom\\\";\\nimport styles from \\\"../styles/navbar.module.css\\\";\\n\\nexport function Navbar(): React.ReactNode {\\n  return (\\n    <header className={styles.navbar}>\\n      <span className={styles.brand}>Task Manager</span>\\n      <nav aria-label=\\\"Main\\\" className={styles.links}>\\n        <NavLink\\n          to=\\\"/\\\"\\n          end\\n          className={({ isActive }) => isActive ? `${styles.link} ${styles.active}` : styles.link}\\n        >\\n          Dashboard\\n        </NavLink>\\n        <NavLink\\n          to=\\\"/statistics\\\"\\n          className={({ isActive }) => isActive ? `${styles.link} ${styles.active}` : styles.link}\\n        >\\n          Statistics\\n        </NavLink>\\n      </nav>\\n    </header>\\n  );\\n}\"\n  , \"status\": \"success\"\n}",
+  "prompt_tokens": 1000,
+  "output_tokens": 204,
+  "duration_ms": 27701,
+  "retries": 0
+}

@@ -11,10 +11,9 @@ exports:
 
 # Statistics Styling
 
-- page: vertical grid with a gap of --space-lg, maximum width 760px, centered on the page with
-  automatic side margins while its children use its full width,
-  padding of --space-xl vertically and --space-md horizontally. Its single column has a
-  minimum width of zero.
-- grid: grid with four equal columns and a gap of --space-md.
-- On screens up to 700px wide, page has a vertical padding of --space-lg and grid has two
-  equal columns.
+- page: one column of sections, no wider than about 760 pixels, centered on the screen with
+  roomy space between the sections and around the column, and tighter spacing on phones.
+  The sections are not centered inside the column: each one stretches across its full
+  width, and content never makes the column wider than the screen.
+- grid: the four cards side by side in equal columns, with comfortable gaps. On phones,
+  two columns.

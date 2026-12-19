@@ -21,10 +21,10 @@ exports:
 A labelled single-line text input.
 
 ## Layout
-- A wrapper element with the field class.
-- A label element with the label class, associated with the input through id.
-- An input element with the input class, and the given id, type and value.
-- If error is not null, a paragraph with the error class, the role "alert" and the id
+- A wrapper element.
+- A label element, associated with the input through id.
+- An input element with the given id, type and value.
+- If error is not null, a paragraph with the role "alert" and the id
   formed by the input id followed by "-error". Otherwise render no paragraph.
 
 ## Behavior

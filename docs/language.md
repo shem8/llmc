@@ -93,7 +93,13 @@ enforced by the validator.
 The compiler does not repair output. When a module is rejected, the remedy is a
 more precise specification. These habits helped most in the demonstration:
 
-- Say which element a class belongs to, not only that the class exists.
+- Describe how things look, not the CSS: "a white card with a thin grey border and
+  slightly rounded corners", not "1px solid border, 8px radius". The model chooses the
+  values, and the theme supplies colors, spacing and sizes.
+- Name classes after what they style, such as `card`, `title` or `deleteButton`. The
+  compiler puts each class on the element its name describes, so component specifications
+  do not mention classes. Say so when the name is not enough, such as "the sort button is
+  never shown as active".
 - Give exact texts for headings, labels and messages.
 - Write out the empty, invalid and boundary cases.
 - Name a collision before the model meets it, such as an imported function and

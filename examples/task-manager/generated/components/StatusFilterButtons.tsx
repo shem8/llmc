@@ -8,28 +8,28 @@ export function StatusFilterButtons(props: {
   const { status, onStatusChange } = props;
 
   return (
-    <div className={styles.group} role="group" aria-label="Filter by status">
+    <div role="group" aria-label="Filter by status" className={styles.group}>
       <button
-        className={`${styles.option} ${status === "all" ? styles.active : ""}`}
         type="button"
-        onClick={() => onStatusChange("all")}
+        className={`${styles.option} ${status === "all" ? styles.active : ""}`}
         aria-pressed={status === "all"}
+        onClick={() => onStatusChange("all")}
       >
         All
       </button>
       <button
-        className={`${styles.option} ${status === "pending" ? styles.active : ""}`}
         type="button"
-        onClick={() => onStatusChange("pending")}
+        className={`${styles.option} ${status === "pending" ? styles.active : ""}`}
         aria-pressed={status === "pending"}
+        onClick={() => onStatusChange("pending")}
       >
         Pending
       </button>
       <button
-        className={`${styles.option} ${status === "completed" ? styles.active : ""}`}
         type="button"
-        onClick={() => onStatusChange("completed")}
+        className={`${styles.option} ${status === "completed" ? styles.active : ""}`}
         aria-pressed={status === "completed"}
+        onClick={() => onStatusChange("completed")}
       >
         Completed
       </button>

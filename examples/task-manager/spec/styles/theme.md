@@ -24,28 +24,27 @@ exports:
   - {name: "--radius-sm", kind: css-custom-property}
   - {name: "--radius-md", kind: css-custom-property}
   - {name: "--font-family", kind: css-custom-property}
+  - {name: "--font-size-small", kind: css-custom-property}
+  - {name: "--font-size-body", kind: css-custom-property}
+  - {name: "--font-size-large", kind: css-custom-property}
 ---
 
 # Theme
 
-Design tokens, defined once on the :root selector:
-- --color-background is #f4f5f7
-- --color-surface is #ffffff
-- --color-border is #d9dce3
-- --color-text is #1c2130
-- --color-text-secondary is #5a6275
-- --color-primary is #3454d1
-- --color-primary-hover is #2741a8
-- --color-on-primary is #ffffff
-- --color-success is #1f7a4d
-- --color-danger is #b3261e
-- --color-danger-hover is #8c1d17
-- --color-focus is #7b93f5
-- --space-xs is 4px
-- --space-sm is 8px
-- --space-md is 16px
-- --space-lg is 24px
-- --space-xl is 40px
-- --radius-sm is 6px
-- --radius-md is 10px
-- --font-family is system-ui, sans-serif
+A calm, plain look: a light grey page with white panels, dark navy text and one blue for
+the main actions. The theme only defines these values for the whole page. It styles
+nothing itself.
+
+Colors:
+- The page is a light cool grey, #f4f5f7. Panels and cards are white.
+- Borders are a soft grey, #d9dce3.
+- Text is a dark navy, #1c2130. Secondary text, such as descriptions and labels, is a
+  slate grey, #5a6275.
+- Main actions are blue, #3454d1, with white text, and a darker blue on hover.
+- Success is green, #1f7a4d.
+- Destructive actions are red, #b3261e, and a darker red on hover.
+- The keyboard focus ring is a light blue, #7b93f5.
+
+Spacing comes in five steps, from tight to roomy. Corners come in two sizes, small and
+medium, both only slightly rounded. Text uses the system font, in three sizes: small, body
+and large.

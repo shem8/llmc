@@ -11,8 +11,8 @@ exports:
 
 # Dashboard Styling
 
-- page: vertical grid with a gap of --space-lg, maximum width 760px, centered horizontally,
-  padding of --space-xl vertically and --space-md horizontally. Its single column has a
-  minimum width of zero.
-- summary: secondary text color.
-- On screens up to 600px wide, page uses a gap of --space-md and a vertical padding of --space-lg.
+- page: one column of sections, no wider than about 760 pixels, centered on the screen with
+  roomy space between the sections and around the column, and tighter spacing on phones.
+  The sections are not centered inside the column: each one stretches across its full
+  width, and content never makes the column wider than the screen.
+- summary: secondary text.

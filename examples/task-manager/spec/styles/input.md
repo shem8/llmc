@@ -13,10 +13,9 @@ exports:
 
 # Input Styling
 
-- field: vertical flex layout with a gap of --space-xs.
-- label: font size 14px, font weight 600.
-- input: full width, padding of --space-sm, 1px solid border in the border color,
-  --radius-sm radius, surface background and text color.
-- input with the attribute aria-invalid="true": border in the danger color.
-- input with keyboard focus: 3px solid outline in the focus color.
-- error: danger color, font size 14px.
+- field: the label above the input, close together.
+- label: small bold text.
+- input: full width, white, with a grey border, small rounded corners and a little
+  padding. Its border is red when its aria-invalid attribute is "true", and it shows a
+  focus ring on keyboard focus.
+- error: small red text.

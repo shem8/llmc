@@ -1,19 +1,21 @@
 .page {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-lg);
   max-width: 760px;
   margin: 0 auto;
-  padding: var(--space-xl) var(--space-md);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .page {
-    gap: var(--space-md);
-    padding: var(--space-lg) var(--space-md);
+    padding: var(--space-md);
+    gap: var(--space-sm);
   }
 }
 
 .summary {
   color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+  font-family: var(--font-family);
 }

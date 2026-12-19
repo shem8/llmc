@@ -26,4 +26,4 @@ total is the number of all tasks.
   "No matching tasks" and the message "Try a different search or filter."
 - Otherwise show the task list.
 
-TaskResults has no styles of its own and passes no class names.
+TaskResults has no styles of its own.

@@ -25,7 +25,7 @@ exports:
 Display and manage the user's tasks.
 
 ## Layout
-- A main element with the page class.
+- A main element.
 - Dashboard header with the statistics of all tasks.
 - Task creation form.
 - Filter bar with the search text, the status filter and the sort direction.

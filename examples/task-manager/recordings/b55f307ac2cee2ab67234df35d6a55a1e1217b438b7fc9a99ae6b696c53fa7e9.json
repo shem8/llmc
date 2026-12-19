@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"import styles from \\\"../styles/progress-bar.module.css\\\";\\n\\nexport function ProgressBar(props: { value: number; label: string }): React.ReactNode {\\n  const { value, label } = props;\\n\\n  return (\\n    <div className={styles.wrapper}>\\n      <header className={styles.header}>\\n        <span>{label}</span>\\n        <span>{value}%</span>\\n      </header>\\n      <progress className={styles.bar} value={value} max={100} aria-label={label} />\\n    </div>\\n  );\\n}\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 931,
-  "output_tokens": 144,
-  "duration_ms": 21519,
-  "retries": 0
-}

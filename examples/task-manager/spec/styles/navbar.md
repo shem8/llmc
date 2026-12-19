@@ -14,12 +14,11 @@ exports:
 
 # Navigation Bar Styling
 
-- navbar: horizontal flex layout, vertically centered, with its children at opposite ends.
-  It wraps, with a gap of --space-md, padding of --space-md vertically and --space-lg
-  horizontally, surface background and a 1px solid bottom border in the border color.
-- brand: font weight 700, font size 18px.
-- links: horizontal flex layout with a gap of --space-sm.
-- link: secondary text color, no underline, font weight 600, padding of --space-xs
-  vertically and --space-sm horizontally, --radius-sm radius. Text color on hover.
-- link together with active: primary color and theme background color as background.
-- link shows a 3px solid outline in the focus color on keyboard focus.
+- navbar: a white bar, in the theme's surface color, across the top with a grey line under it, the brand on the left and
+  the links on the right. On narrow screens they wrap.
+- brand: bold, a little larger than body text.
+- links: the links in a row, close together.
+- link: bold secondary text without underline, with small rounded corners. Dark text on
+  hover.
+- link with active: the link of the current page is blue on the grey page color.
+- link shows a focus ring on keyboard focus.

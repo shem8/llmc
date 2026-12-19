@@ -12,7 +12,6 @@ exports:
 
 # Statistics Card Styling
 
-- card: padding of --space-lg, surface background, 1px solid border in the border color,
-  --radius-md radius.
-- label: secondary text color, font size 14px.
-- value: font size 32px, font weight 700.
+- card: a white panel, in the theme's surface color, with a grey border, medium rounded corners and roomy padding.
+- label: small secondary text.
+- value: a large bold number.
