@@ -1,0 +1,16 @@
+{
+  "key": "sha256:cefebb9c7f8249be3f78e412fe582242362b57079df2a3950f5782ac6ebb1108",
+  "module_id": "components/empty-state",
+  "output": "components/EmptyState.tsx",
+  "artifact_hash": "sha256:21b7f39bc1c9ba397f1dd748b109a30164860b47a21fb0938540e690d4b196d9",
+  "interface_hash": "sha256:0677dabf7431f8f9a9a43c227fcb9b1b14b334294834735743435eb56d963b77",
+  "raw_hash": "sha256:86f64d7aaf7441dfc74c0256d23dd1fadc4c317f387135b9e8a73d95deacd307",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:b93cf14b18bd8500980a369e648f88103afb80a37ec95bebb3d4325626904a12",
+    "request_hash": "sha256:7d3e74a2684a008079d5002ed6b9ed98a4c578415922516cf147bdfe68bd5fd7",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

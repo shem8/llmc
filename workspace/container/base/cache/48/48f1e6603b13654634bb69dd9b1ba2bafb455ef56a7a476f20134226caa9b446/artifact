@@ -1,0 +1,38 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-small);
+  font-weight: bold;
+  color: var(--color-text-secondary);
+}
+
+.bar {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background-color: var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.bar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  background-color: var(--color-success);
+  border-radius: var(--radius-md);
+  transition: width 0.3s ease;
+}
+
+.bar[aria-valuenow]::before {
+  width: calc((var(aria-valuenow) / var(aria-valuemax)) * 100%);
+}

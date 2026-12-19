@@ -30,7 +30,7 @@ Display an individual task.
 - Checkbox reflects task completion status.
 - Changing the checkbox calls onToggle with the task ID.
 - Clicking delete calls onDelete with the task ID.
-- The title of a completed task looks completed.
+- The title heading of a completed task is shown as completed.
 - Do not mutate the task or maintain application state.
 
 ## Accessibility

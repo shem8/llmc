@@ -1,0 +1,48 @@
+import type * as React from "react";
+import { type SortDirection, type StatusFilter } from "../models/taskView";
+import styles from "../styles/filter-bar.module.css";
+import { Input } from "./Input";
+import { StatusFilterButtons } from "./StatusFilterButtons";
+
+export function FilterBar({
+  search,
+  onSearchChange,
+  status,
+  onStatusChange,
+  direction,
+  onDirectionChange,
+}: {
+  search: string;
+  onSearchChange: (search: string) => void;
+  status: StatusFilter;
+  onStatusChange: (status: StatusFilter) => void;
+  direction: SortDirection;
+  onDirectionChange: (direction: SortDirection) => void;
+}): React.ReactNode {
+  const toggleDirection = () => {
+    onDirectionChange(direction === "newest" ? "oldest" : "newest");
+  };
+
+  return (
+    <div role="search" className={styles.bar}>
+      <div className={styles.group}>
+        <Input
+          id="task-search"
+          label="Search tasks"
+          value={search}
+          onChange={onSearchChange}
+          type="search"
+          error={null}
+        />
+      </div>
+      <div className={styles.group}>
+        <StatusFilterButtons status={status} onStatusChange={onStatusChange} />
+      </div>
+      <div className={styles.group}>
+        <button type="button" className={styles.sort} onClick={toggleDirection}>
+          {direction === "newest" ? "Newest first" : "Oldest first"}
+        </button>
+      </div>
+    </div>
+  );
+}

@@ -32,7 +32,7 @@ exports:
 # Theme
 
 A calm, plain look: a light grey page with white panels, dark navy text and one blue for
-the main actions. The theme only defines these values for the whole page. It styles
+the main actions. The theme only defines these values, on the root element. It styles
 nothing itself.
 
 Colors:

@@ -4,7 +4,7 @@
   "output": "functions/calculateStatistics.ts",
   "artifact_hash": "sha256:f99f2d5238d9e5ab46b6add68347f1b45988cf499771b4bc2697ef3ef08ba621",
   "interface_hash": "sha256:b22427afa88af3db9629d706020853036dd8a517836fc5b7972ce88480d232d5",
-  "raw_hash": "sha256:25483c1ef7085ad7401c3058345822fe46e83cd0bcd6824180b37611415ef70e",
+  "raw_hash": "sha256:125a8e1fabd74ffc5ea3270b8252414b99efd990ed93aeefde9bd116830bb258",
   "companions": {},
   "provenance": {
     "source_hash": "sha256:d01b7cb38e7caf99c94353a92225f84acf2fb66821460b2ff1091b18d3327547",

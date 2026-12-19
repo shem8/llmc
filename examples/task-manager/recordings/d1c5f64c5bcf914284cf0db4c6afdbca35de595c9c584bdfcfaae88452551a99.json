@@ -1,0 +1,7 @@
+{
+  "content": "{\n  \"code\": \".wrapper {\\n  display: flex;\\n  flex-direction: column;\\n  gap: var(--space-xs);\\n}\\n\\n.header {\\n  display: flex;\\n  justify-content: space-between;\\n  font-family: var(--font-family);\\n  font-size: var(--font-size-small);\\n  font-weight: bold;\\n  color: var(--color-text);\\n}\\n\\n.bar {\\n  width: 100%;\\n  height: 0.5rem;\\n  border-radius: var(--radius-md);\\n  background-color: var(--color-border);\\n  overflow: hidden;\\n}\\n\\n.bar::-webkit-progress-bar {\\n  background-color: var(--color-border);\\n}\\n\\n.bar::-webkit-progress-value {\\n  background-color: var(--color-success);\\n}\\n\\n.bar::-moz-progress-bar {\\n  background-color: var(--color-success);\\n}\\n\"\n  , \"status\": \"success\"\n}",
+  "prompt_tokens": 1198,
+  "output_tokens": 213,
+  "duration_ms": 30368,
+  "retries": 0
+}

@@ -1,0 +1,18 @@
+{
+  "key": "sha256:7d9c642f646ca4f7e3340b45cc1a92d5fac008e95fef422897577505643d0604",
+  "module_id": "styles/dashboard",
+  "output": "styles/dashboard.module.css",
+  "artifact_hash": "sha256:57e4cd7be81d4b32c1766b1e0a5fc29cd88af610abd26c9e44dfdafacba5fe55",
+  "interface_hash": "sha256:a06ed41dd1384e3ec21d0c3bfcd034605e1529ec94d45e7288f8740d8b8291a9",
+  "raw_hash": "sha256:923abcf0daa267bcaec8e0bb1d01c2ec18a11dcae673a79232f8deda37ee2b8f",
+  "companions": {
+    "styles/dashboard.module.css.d.ts": "// Compiler-owned declarations for styles/dashboard.\ndeclare const styles: {\n  readonly \"page\": string;\n  readonly \"summary\": string;\n};\nexport default styles;\n"
+  },
+  "provenance": {
+    "source_hash": "sha256:b1b086b23fa8e8a54542ab966c76be9f844a55781864bdfb1c0367a0d4d11a25",
+    "request_hash": "sha256:fe03f0f5c31c2c2e476d522546b429602012cf38e3f52ac33408d8e32af54970",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

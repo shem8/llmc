@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"* {\\n  box-sizing: border-box;\\n}\\n\\nhtml, body {\\n  margin: 0;\\n  padding: 0;\\n  background-color: var(--color-background);\\n  color: var(--color-text);\\n  font-family: var(--font-family);\\n  line-height: 1.6;\\n}\\n\\nh1, h2, h3, h4, h5, h6, p {\\n  margin: 0;\\n}\\n\\nbutton, input {\\n  font-family: var(--font-family);\\n}\\n\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 1153,
-  "output_tokens": 139,
-  "duration_ms": 23778,
-  "retries": 0
-}

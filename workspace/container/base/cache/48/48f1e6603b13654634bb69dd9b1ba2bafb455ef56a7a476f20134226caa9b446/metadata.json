@@ -1,0 +1,18 @@
+{
+  "key": "sha256:48f1e6603b13654634bb69dd9b1ba2bafb455ef56a7a476f20134226caa9b446",
+  "module_id": "styles/progress-bar",
+  "output": "styles/progress-bar.module.css",
+  "artifact_hash": "sha256:8351e2ece523608084c24a6390ce4ac898ad1bb797e3dfdd9530be7415c99f3a",
+  "interface_hash": "sha256:b43afe1884dfdc47988be6df6f6e45d8cb8014780ba4006cea0aa22e04635219",
+  "raw_hash": "sha256:351f0edae1349112d2ab9344dffc208f18fee6926b987a7eaced409215899949",
+  "companions": {
+    "styles/progress-bar.module.css.d.ts": "// Compiler-owned declarations for styles/progress-bar.\ndeclare const styles: {\n  readonly \"bar\": string;\n  readonly \"header\": string;\n  readonly \"wrapper\": string;\n};\nexport default styles;\n"
+  },
+  "provenance": {
+    "source_hash": "sha256:8f4c5b7b6dc0210391e5a996b617badcd5194b8e863f2d45e18552902e0e2be6",
+    "request_hash": "sha256:fecb5dcee2566d3ed3648bd7bbc8a0f85d5316340e2c12af465f45c37ff957e8",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:54b525a7b2a8beb57a6c114f9e7d4ceb716f38acfc733c91eaf224033b9a86f6"
+  },
+  "validation": "module"
+}

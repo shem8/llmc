@@ -20,9 +20,7 @@ export function TaskCard(props: {
       />
       <div className={styles.content}>
         <h3
-          className={
-            styles.title + (task.status === "completed" ? ` ${styles.completed}` : "")
-          }
+          className={`${styles.title} ${task.status === "completed" ? styles.completed : ""}`}
         >
           {task.title}
         </h3>

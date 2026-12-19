@@ -12,8 +12,8 @@ exports:
 
 # Progress Bar Styling
 
-- wrapper: the header above the bar, close together.
+- wrapper: a column with the header above the bar, close together.
 - header: the label on the left and the percentage on the right, in small bold text.
-- bar: a thin, fully rounded track across the full width, without the browser's own
-  progress bar look. The empty part of the track is in the theme's border color, and the
-  filled part is the success green.
+- bar: set on the native progress element itself, which loses the browser's own look and
+  border. It is a thin, fully rounded track across the full width in the theme's border
+  color, and its filled part is the success green.

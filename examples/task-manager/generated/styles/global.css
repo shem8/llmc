@@ -1,15 +1,14 @@
 * {
   box-sizing: border-box;
-}
-
-html,
-body {
   margin: 0;
   padding: 0;
-  background-color: var(--color-background);
-  color: var(--color-text);
   font-family: var(--font-family);
   line-height: 1.6;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
 }
 
 h1,
@@ -20,9 +19,4 @@ h5,
 h6,
 p {
   margin: 0;
-}
-
-button,
-input {
-  font-family: var(--font-family);
 }
