@@ -1,0 +1,16 @@
+{
+  "key": "sha256:02ca9f9c037b2dcda86da9a1104abc4c46fb7a303018a68ae2809b0385c5f657",
+  "module_id": "functions/sort-tasks",
+  "output": "functions/sortTasks.ts",
+  "artifact_hash": "sha256:c8539a56a8116db9693435edf9093740b687aa59346201b907e6c59ce18b7880",
+  "interface_hash": "sha256:8a627da8dcf342a28617d56f0ce268f314e2875f4aa871588b8ec21a28d499b2",
+  "raw_hash": "sha256:172b970a47be56feba7abe2591deb2149e429aaae70308ffd33f921295072738",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:88141dab09b1d7720b019a6afe217f092580cec12f61b81a50e37bb2ce99892d",
+    "request_hash": "sha256:eaf18bef485efde2e1a5463c765dfe8d42039a6ce1215d4748c193cd9a4ce407",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:9a5147855458b5d18a34228a382c339eb6fdd1cbd96e51c526457b586ca9161b"
+  },
+  "validation": "module"
+}

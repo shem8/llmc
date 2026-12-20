@@ -1,0 +1,11 @@
+import { type Task, type TaskStatus } from "../models/task";
+
+export function toggleTask(task: Task, currentTime: string): Task {
+  const newStatus: TaskStatus = task.status === "pending" ? "completed" : "pending";
+  const newCompletedAt = task.status === "pending" ? currentTime : null;
+  return {
+    ...task,
+    status: newStatus,
+    completedAt: newCompletedAt,
+  };
+}

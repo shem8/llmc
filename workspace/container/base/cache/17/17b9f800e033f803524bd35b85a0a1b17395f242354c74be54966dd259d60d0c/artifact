@@ -1,0 +1,49 @@
+* {
+  box-sizing: border-box;
+  font-family: var(--font-family);
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--font-size-large);
+}
+
+h2 {
+  font-size: calc(var(--font-size-large) * 0.875);
+}
+
+h3 {
+  font-size: calc(var(--font-size-large) * 0.75);
+}
+
+h4 {
+  font-size: calc(var(--font-size-large) * 0.625);
+}
+
+h5 {
+  font-size: calc(var(--font-size-large) * 0.5);
+}
+
+h6 {
+  font-size: calc(var(--font-size-large) * 0.4375);
+}
+
+p {
+  font-size: var(--font-size-body);
+}

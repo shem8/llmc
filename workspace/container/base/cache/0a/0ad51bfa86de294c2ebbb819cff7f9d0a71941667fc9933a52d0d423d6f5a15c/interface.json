@@ -1,0 +1,11 @@
+{
+  "module_id": "functions/filter-tasks",
+  "declarations": [
+    {
+      "name": "filterTasks",
+      "kind": "value",
+      "text": "export function filterTasks(tasks: Task[], statusFilter: StatusFilter): Task[];"
+    }
+  ],
+  "behavioral_contracts": []
+}

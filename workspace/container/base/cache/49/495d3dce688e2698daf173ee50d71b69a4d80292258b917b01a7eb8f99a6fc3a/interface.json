@@ -1,0 +1,11 @@
+{
+  "module_id": "components/statistics-card",
+  "declarations": [
+    {
+      "name": "StatisticsCard",
+      "kind": "value",
+      "text": "export function StatisticsCard({ label, value, }: {\n    label: string;\n    value: string;\n}): React.ReactNode;"
+    }
+  ],
+  "behavioral_contracts": []
+}

@@ -1,0 +1,17 @@
+import type * as React from "react";
+import styles from "../styles/statistics-card.module.css";
+
+export function StatisticsCard({
+  label,
+  value,
+}: {
+  label: string;
+  value: string;
+}): React.ReactNode {
+  return (
+    <div className={styles.card}>
+      <p className={styles.label}>{label}</p>
+      <p className={styles.value}>{value}</p>
+    </div>
+  );
+}

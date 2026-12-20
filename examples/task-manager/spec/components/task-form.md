@@ -10,7 +10,8 @@ a title and a description.
 - A primary submit @components/button with the text "Add task".
 
 ## Behavior
-- The component keeps the title, the description and the current title error in state.
+- The component keeps the title, the description and the current title error in state,
+  with useState imported from react.
   All start empty; the error starts as null.
 - Disable native browser validation with the noValidate attribute.
 - On submit, prevent the default action and validate the title with

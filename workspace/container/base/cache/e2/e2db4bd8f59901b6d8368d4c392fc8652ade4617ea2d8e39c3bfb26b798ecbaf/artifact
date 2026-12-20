@@ -1,0 +1,65 @@
+import { createContext, useContext, useEffect, useState } from "react";
+import { createTask } from "../functions/createTask";
+import { parseTasks } from "../functions/parseTasks";
+import { toggleTask as toggleTaskStatus } from "../functions/toggleTask";
+import { type Task } from "../models/task";
+
+export interface TaskStore {
+  tasks: Task[];
+  addTask: (title: string, description: string) => void;
+  toggleTask: (id: string) => void;
+  deleteTask: (id: string) => void;
+}
+
+const StoreContext = createContext<TaskStore | null>(null);
+
+export function TaskProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}): React.ReactNode {
+  const [tasks, setTasks] = useState<Task[]>(() => {
+    const storedTasks = localStorage.getItem("llmc.tasks.v1");
+    return parseTasks(storedTasks);
+  });
+
+  useEffect(() => {
+    localStorage.setItem("llmc.tasks.v1", JSON.stringify(tasks));
+  }, [tasks]);
+
+  const addTask = (title: string, description: string) => {
+    const newTask = createTask(
+      crypto.randomUUID(),
+      title,
+      description,
+      new Date().toISOString(),
+    );
+    setTasks((prevTasks) => [...prevTasks, newTask]);
+  };
+
+  const toggleTask = (id: string) => {
+    setTasks((prevTasks) =>
+      prevTasks.map((task) =>
+        task.id === id ? toggleTaskStatus(task, new Date().toISOString()) : task,
+      ),
+    );
+  };
+
+  const deleteTask = (id: string) => {
+    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
+  };
+
+  return (
+    <StoreContext.Provider value={{ tasks, addTask, toggleTask, deleteTask }}>
+      {children}
+    </StoreContext.Provider>
+  );
+}
+
+export function useTasks(): TaskStore {
+  const context = useContext(StoreContext);
+  if (context === null) {
+    throw new Error("useTasks must be used within a TaskProvider");
+  }
+  return context;
+}

@@ -8,7 +8,8 @@ props.
 - @components/dashboard-header, which receives the statistics of all tasks.
 - @components/task-form.
 - @components/filter-bar with the search text, the status filter and the sort direction.
-- @components/task-results with the matching tasks and the total number of tasks.
+- @components/task-results with the matching tasks, and as total the number of all tasks,
+  not only the matching ones.
 
 ## Behavior
 - Read tasks and operations from @state/task-store with the useTasks hook. The

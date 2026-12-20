@@ -1,0 +1,11 @@
+{
+  "module_id": "components/input",
+  "declarations": [
+    {
+      "name": "Input",
+      "kind": "value",
+      "text": "export function Input({ id, label, value, onChange, type, error, }: {\n    id: string;\n    label: string;\n    value: string;\n    onChange: (value: string) => void;\n    type: \"text\" | \"search\";\n    error: string | null;\n}): React.ReactNode;"
+    }
+  ],
+  "behavioral_contracts": []
+}

@@ -1,0 +1,11 @@
+{
+  "module_id": "components/task-form",
+  "declarations": [
+    {
+      "name": "TaskForm",
+      "kind": "value",
+      "text": "export function TaskForm({ onAdd, }: {\n    onAdd: (title: string, description: string) => void;\n}): React.ReactNode;"
+    }
+  ],
+  "behavioral_contracts": []
+}

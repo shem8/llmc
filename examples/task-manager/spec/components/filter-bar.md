@@ -10,6 +10,8 @@ onSearchChange, onStatusChange and onDirectionChange.
 - First, directly inside the wrapper, an @components/input labelled "Search tasks" with
   id "task-search", type "search" and no error.
 - The buttons of @components/status-filter, with the current status.
+- Give the input and the status buttons only the props they take. Neither takes a
+  className.
 - A sort button that shows "Newest first" when the direction is "newest"
   and "Oldest first" when the direction is "oldest". It is a plain sort button: it is never
   shown as active or as a status option.

@@ -10,8 +10,8 @@ exports: [
 # Theme
 
 A calm, plain look: a light grey page with white panels, dark navy text and one blue for
-the main actions. The theme only defines these values, on the root element. It styles
-nothing itself.
+the main actions. The theme only defines these values, all inside one rule for the root
+element, :root. It styles nothing itself.
 
 Colors:
 - The page is a light cool grey, #f4f5f7. Panels and cards are white.

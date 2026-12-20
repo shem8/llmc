@@ -1,0 +1,16 @@
+{
+  "key": "sha256:0ad51bfa86de294c2ebbb819cff7f9d0a71941667fc9933a52d0d423d6f5a15c",
+  "module_id": "functions/filter-tasks",
+  "output": "functions/filterTasks.ts",
+  "artifact_hash": "sha256:2bcf8dd9e8834d4b4b8add7d35b2bcc03852d5f88dbf5f0c822e0cead3afb7fd",
+  "interface_hash": "sha256:9c53dccc5b3ece13c3f71d4376a85fd08b4028f8e3f024cbcf44b716f58680e8",
+  "raw_hash": "sha256:85a0eb51e18d87069adffcf1d15144879b57f20e7db20d52a89cb3345488359f",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:462c8b2f6a318e2a5ac10ff28f4d16936319f068deb3b1df68fa9c13152c6eb6",
+    "request_hash": "sha256:5527d9db5d17a828abcda04817e5ec2a56e6f73637e9097e31d08b6d438f8784",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:9a5147855458b5d18a34228a382c339eb6fdd1cbd96e51c526457b586ca9161b"
+  },
+  "validation": "module"
+}

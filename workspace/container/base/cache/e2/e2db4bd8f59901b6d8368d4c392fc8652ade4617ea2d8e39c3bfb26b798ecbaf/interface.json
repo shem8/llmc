@@ -1,0 +1,21 @@
+{
+  "module_id": "state/task-store",
+  "declarations": [
+    {
+      "name": "TaskProvider",
+      "kind": "value",
+      "text": "export function TaskProvider({ children, }: {\n    children: React.ReactNode;\n}): React.ReactNode;"
+    },
+    {
+      "name": "useTasks",
+      "kind": "value",
+      "text": "export function useTasks(): TaskStore;"
+    },
+    {
+      "name": "TaskStore",
+      "kind": "type",
+      "text": "export interface TaskStore {\n    tasks: Task[];\n    addTask: (title: string, description: string) => void;\n    toggleTask: (id: string) => void;\n    deleteTask: (id: string) => void;\n}"
+    }
+  ],
+  "behavioral_contracts": []
+}

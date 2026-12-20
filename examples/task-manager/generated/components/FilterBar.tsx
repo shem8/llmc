@@ -19,10 +19,6 @@ export function FilterBar({
   onStatusChange: (status: StatusFilter) => void;
   onDirectionChange: (direction: SortDirection) => void;
 }): React.ReactNode {
-  const handleSortClick = () => {
-    onDirectionChange(sortDirection === "newest" ? "oldest" : "newest");
-  };
-
   return (
     <div role="search" className={styles.bar}>
       <Input
@@ -37,7 +33,13 @@ export function FilterBar({
         currentStatus={statusFilter}
         onStatusChange={onStatusChange}
       />
-      <button type="button" className={styles.sort} onClick={handleSortClick}>
+      <button
+        type="button"
+        className={styles.sort}
+        onClick={() =>
+          onDirectionChange(sortDirection === "newest" ? "oldest" : "newest")
+        }
+      >
         {sortDirection === "newest" ? "Newest first" : "Oldest first"}
       </button>
     </div>

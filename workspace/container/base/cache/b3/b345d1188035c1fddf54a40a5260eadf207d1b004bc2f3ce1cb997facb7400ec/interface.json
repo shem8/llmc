@@ -1,0 +1,11 @@
+{
+  "module_id": "components/filter-bar",
+  "declarations": [
+    {
+      "name": "FilterBar",
+      "kind": "value",
+      "text": "export function FilterBar({ searchText, status, sortDirection, onSearchChange, onStatusChange, onDirectionChange, }: {\n    searchText: string;\n    status: StatusFilter;\n    sortDirection: SortDirection;\n    onSearchChange: (value: string) => void;\n    onStatusChange: (status: StatusFilter) => void;\n    onDirectionChange: (direction: SortDirection) => void;\n}): React.ReactNode;"
+    }
+  ],
+  "behavioral_contracts": []
+}

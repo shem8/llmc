@@ -1,0 +1,11 @@
+{
+  "module_id": "components/empty-state",
+  "declarations": [
+    {
+      "name": "EmptyState",
+      "kind": "value",
+      "text": "export function EmptyState({ title, message, }: {\n    title: string;\n    message: string;\n}): React.ReactNode;"
+    }
+  ],
+  "behavioral_contracts": []
+}

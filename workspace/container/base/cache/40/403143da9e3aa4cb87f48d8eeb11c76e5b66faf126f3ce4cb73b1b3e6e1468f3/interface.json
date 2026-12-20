@@ -1,0 +1,11 @@
+{
+  "module_id": "components/progress-bar",
+  "declarations": [
+    {
+      "name": "ProgressBar",
+      "kind": "value",
+      "text": "export function ProgressBar({ value, label, }: {\n    value: number;\n    label: string;\n}): React.ReactNode;"
+    }
+  ],
+  "behavioral_contracts": []
+}

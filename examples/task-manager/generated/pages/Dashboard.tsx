@@ -13,6 +13,7 @@ import styles from "../styles/dashboard.module.css";
 
 export function Dashboard(): React.ReactNode {
   const { tasks, addTask, toggleTask, deleteTask } = useTasks();
+
   const [searchText, setSearchText] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [sortDirection, setSortDirection] = useState<SortDirection>("newest");

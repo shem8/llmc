@@ -1,0 +1,16 @@
+{
+  "key": "sha256:d632fd0367f21f4d0ebad03b5c504c91369b3c89188b702be8a60edfa643519f",
+  "module_id": "functions/toggle-task",
+  "output": "functions/toggleTask.ts",
+  "artifact_hash": "sha256:dec4e23c6a8ea1e37f8f94b70b1205bfdb82ab396e0fd932299f59c1c9f9a699",
+  "interface_hash": "sha256:7a18d9f859e2b625932b39c2a450f9929a025c4037130b3518ced7b96f91f608",
+  "raw_hash": "sha256:f47ae2a8580b2bd7d5f11a5209d246abef78a865c1269a80c2266e2328c9bc75",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:3a3dc1e06569afac82751b99bf67de670fa83c8769d14f6fca53f2ff488f9500",
+    "request_hash": "sha256:45257f3c21019432f2d57ffc450d8973cc9063e9790c474d5b9597eedbccd264",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:9a5147855458b5d18a34228a382c339eb6fdd1cbd96e51c526457b586ca9161b"
+  },
+  "validation": "module"
+}
