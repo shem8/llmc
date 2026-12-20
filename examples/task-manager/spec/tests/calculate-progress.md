@@ -1,9 +1,6 @@
----
-imports: [models/task, functions/calculate-progress]
----
 # Completion Progress Tests
 
-Verify:
+Test @functions/calculate-progress, with lists of @models/task values. Verify:
 - Empty list returns zero.
 - Three completed tasks out of four return 75.
 - One completed task out of three returns 33.

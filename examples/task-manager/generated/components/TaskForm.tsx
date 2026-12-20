@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { validateTask } from "../functions/validateTask";
 import styles from "../styles/task-form.module.css";
 import { Button } from "./Button";
@@ -9,8 +9,8 @@ export function TaskForm({
 }: {
   onAdd: (title: string, description: string) => void;
 }): React.ReactNode {
-  const [title, setTitle] = useState<string>("");
-  const [description, setDescription] = useState<string>("");
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
   const [titleError, setTitleError] = useState<string | null>(null);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -33,10 +33,10 @@ export function TaskForm({
 
   return (
     <form
+      className={styles.form}
       aria-label="Add task"
       noValidate
       onSubmit={handleSubmit}
-      className={styles.form}
     >
       <Input
         id="task-title"

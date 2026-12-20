@@ -1,0 +1,7 @@
+{
+  "content": "{\n  \"code\": \"export type Task = {\\n  id: string;\\n  title: string;\\n  description: string;\\n  status: TaskStatus;\\n  createdAt: string;\\n  completedAt: string | null;\\n};\\n\\nexport type TaskStatus = \\\"pending\\\" | \\\"completed\\\";\\n\"\n  , \"status\": \"success\"\n}",
+  "prompt_tokens": 832,
+  "output_tokens": 81,
+  "duration_ms": 17310,
+  "retries": 0
+}

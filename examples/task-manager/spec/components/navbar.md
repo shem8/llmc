@@ -1,9 +1,6 @@
----
-imports: [styles/navbar]
----
 # Navigation Bar
 
-Navigation shown on every page. It takes no props.
+Navigation shown on every page, styled with @styles/navbar. It takes no props.
 - A header element.
 - A span with the text "Task Manager".
 - A nav element with the aria-label "Main".

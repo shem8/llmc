@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"import { type Task, type TaskStatus } from \\\"../models/task\\\";\\nimport { TaskList } from \\\"./TaskList\\\";\\nimport { EmptyState } from \\\"./EmptyState\\\";\\nimport type * as React from \\\"react\\\";\\n\\nexport function TaskResults({ tasks, total, onToggle, onDelete }: {\\n  tasks: Task[];\\n  total: number;\\n  onToggle: (id: string) => void;\\n  onDelete: (id: string) => void;\\n}): React.ReactNode {\\n  if (total === 0) {\\n    return (\\n      <EmptyState\\n        title=\\\"No tasks yet\\\"\\n        message=\\\"Add your first task to get started.\\\"\\n      />\\n    );\\n  }\\n\\n  if (tasks.length === 0) {\\n    return (\\n      <EmptyState\\n        title=\\\"No matching tasks\\\"\\n        message=\\\"Try a different search or filter.\\\"\\n      />\\n    );\\n  }\\n\\n  return <TaskList tasks={tasks} onToggle={onToggle} onDelete={onDelete} />;\\n}\\n\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 1252,
-  "output_tokens": 257,
-  "duration_ms": 35014,
-  "retries": 0
-}

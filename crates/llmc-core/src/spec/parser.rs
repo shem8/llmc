@@ -37,6 +37,8 @@ pub fn parse_as(path: &str, default_id: &str, text: &str) -> Result<Specificatio
             None => d,
         }
     })?;
+    let mut raw = raw;
+    raw.mention(super::mentions::mentions(body));
     let metadata = raw.resolve(default_id).map_err(fail)?;
     let body = body.lines().map(str::trim_end).collect::<Vec<_>>().join("\n").trim().to_string();
     if body.is_empty() {
@@ -84,5 +86,14 @@ mod tests {
         let s = parse("spec/models/task.md", "---\nexports: [Task]\n---\n# Task\n").unwrap();
         assert_eq!(s.output(), "models/task.ts");
         assert_eq!(parse("spec/app.md", "---\n---\n# App\n").unwrap().output(), "App.tsx");
+    }
+
+    #[test]
+    fn mentions_in_the_body_are_imports() {
+        let text = "---\nimports: [models/task]\n---\n# Card test\n\nTest @components/task-card with a @models/task.\n";
+        let s = parse("spec/tests/task-card.md", text).unwrap();
+        let ids: Vec<_> = s.metadata.imports.iter().map(|i| i.as_str()).collect();
+        assert_eq!(ids, ["models/task", "components/task-card"]);
+        assert_eq!(s.output(), "tests/TaskCard.test.tsx");
     }
 }

@@ -32,7 +32,10 @@ function output(path, text) {
   const id = field("id") ?? path.replace(/\.md$/, "");
   const kind = field("type") ?? kindOf(id);
   const list = (name) => (head.match(new RegExp(`^${name}:\\s*\\[([^\\]]*)\\]`, "m"))?.[1] ?? "").split(",").map((n) => n.trim()).filter(Boolean);
-  const exports = list("exports"), imports = list("imports");
+  const exports = list("exports");
+  const body = text.replace(/^---\n[\s\S]*?\n---(\n|$)/, "").replace(/```[\s\S]*?```|`[^`\n]*`/g, "");
+  const mentioned = [...body.matchAll(/(?<![\w.@\/-])@((?:models|functions|state|components|pages|styles|tests)\/[a-z0-9\/-]*[a-z0-9]|app)(?![\w-])/g)].map((m) => m[1]);
+  const imports = [...list("imports"), ...mentioned];
   const slash = id.lastIndexOf("/"), dir = slash < 0 ? "" : id.slice(0, slash + 1), name = id.slice(slash + 1);
   const single = ["function", "component", "page"].includes(kind) && exports.length === 1 ? exports[0] : null;
   const file = {

@@ -1,4 +1,4 @@
-import type * as React from "react";
+import React from "react";
 import { type Task } from "../models/task";
 import styles from "../styles/task-card.module.css";
 
@@ -11,13 +11,21 @@ export function TaskCard({
   onToggle: (id: string) => void;
   onDelete: (id: string) => void;
 }): React.ReactNode {
+  const handleToggle = () => {
+    onToggle(task.id);
+  };
+
+  const handleDelete = () => {
+    onDelete(task.id);
+  };
+
   return (
     <article className={styles.card}>
       <input
         type="checkbox"
         className={styles.checkbox}
         checked={task.status === "completed"}
-        onChange={() => onToggle(task.id)}
+        onChange={handleToggle}
         aria-label={`Mark ${task.title} as completed`}
       />
       <div className={styles.content}>
@@ -31,7 +39,7 @@ export function TaskCard({
       <button
         type="button"
         className={styles.deleteButton}
-        onClick={() => onDelete(task.id)}
+        onClick={handleDelete}
         aria-label={`Delete ${task.title}`}
       >
         Delete

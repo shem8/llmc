@@ -113,6 +113,20 @@ pub fn build(ctx: &CompilationContext) -> Prompt {
         }
         write_interface(&mut u, &import.interface);
     }
+    // The local model tends to leave out import statements. Components don't get the
+    // list: as a closed list, it keeps the model from importing React itself. Pages are
+    // told to import their hooks after it.
+    let statements: Vec<&str> = ctx.imports.iter().filter_map(|i| i.statement.as_deref()).collect();
+    if !statements.is_empty() && matches!(m.kind, ModuleKind::Function | ModuleKind::Model | ModuleKind::Page) {
+        let _ = writeln!(
+            u,
+            "## All import statements\n\nStart the file with all of these lines:\n\n```ts\n{}\n```\n",
+            statements.join("\n")
+        );
+        if m.kind == ModuleKind::Page {
+            u.push_str("After them, import every React hook you use, such as `import { useState } from \"react\";`.\n\n");
+        }
+    }
     if !ctx.referenced_types.is_empty() {
         u.push_str("## Types referenced by the contracts above (for information; they cannot be imported)\n\n```ts\n");
         for d in &ctx.referenced_types {

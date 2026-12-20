@@ -5,18 +5,18 @@ import { Input } from "./Input";
 import { StatusFilterButtons } from "./StatusFilterButtons";
 
 export function FilterBar({
-  searchValue,
-  onSearchChange,
-  currentStatus,
-  onStatusChange,
+  searchText,
+  statusFilter,
   sortDirection,
+  onSearchChange,
+  onStatusChange,
   onDirectionChange,
 }: {
-  searchValue: string;
-  onSearchChange: (value: string) => void;
-  currentStatus: StatusFilter;
-  onStatusChange: (status: StatusFilter) => void;
+  searchText: string;
+  statusFilter: StatusFilter;
   sortDirection: SortDirection;
+  onSearchChange: (value: string) => void;
+  onStatusChange: (status: StatusFilter) => void;
   onDirectionChange: (direction: SortDirection) => void;
 }): React.ReactNode {
   const handleSortClick = () => {
@@ -28,13 +28,13 @@ export function FilterBar({
       <Input
         id="task-search"
         label="Search tasks"
-        value={searchValue}
+        value={searchText}
         onChange={onSearchChange}
         type="search"
         error={null}
       />
       <StatusFilterButtons
-        currentStatus={currentStatus}
+        currentStatus={statusFilter}
         onStatusChange={onStatusChange}
       />
       <button type="button" className={styles.sort} onClick={handleSortClick}>

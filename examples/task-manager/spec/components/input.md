@@ -1,9 +1,7 @@
----
-imports: [styles/input]
----
 # Input
 
-A labelled single-line text input. It receives an id, a label, the current value,
+A labelled single-line text input, styled with @styles/input. It receives an id, a label,
+the current value,
 onChange, a type, which is "text" or "search", and an error message, which is null when
 there is no error.
 

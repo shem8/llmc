@@ -1,0 +1,7 @@
+{
+  "content": "{\n  \"code\": \"export function retryDelay(retryNumber: number): number | null {\\n  if (retryNumber < 1 || retryNumber > 3) {\\n    return null;\\n  }\\n  return Math.pow(2, retryNumber - 1) * 1000;\\n}\\n\"\n  , \"status\": \"success\"\n}",
+  "prompt_tokens": 843,
+  "output_tokens": 80,
+  "duration_ms": 15236,
+  "retries": 0
+}

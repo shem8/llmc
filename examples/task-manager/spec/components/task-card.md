@@ -1,10 +1,7 @@
----
-imports: [models/task, styles/task-card]
----
 # Task Card
 
-Display an individual task. It receives the task, and onToggle and onDelete, which take a
-task ID.
+Display an individual task, styled with @styles/task-card. It receives task, a
+@models/task, and onToggle and onDelete, which take a task ID.
 
 ## Layout
 - The root is an article element.

@@ -3,6 +3,7 @@ Language defaults (version 1):
 - Export only the names in the public contract. Keep helpers private.
 - Strict TypeScript. Never use `any`, type assertions on untrusted data, or comments that suppress type errors.
 - Import other modules only with the exact import statements listed under "Imported public contracts". Never import anything else.
+- In the specification, `@` followed by a module ID, such as `@models/task`, means that imported module.
 - Import every React hook you use from "react", for example `import { useState } from "react";`. Import React types the same way, for example `import type { ReactNode } from "react";`.
 - When you write `React.ReactNode`, import it with `import type * as React from "react";`.
 - Do not mutate inputs. Do not keep hidden global state.

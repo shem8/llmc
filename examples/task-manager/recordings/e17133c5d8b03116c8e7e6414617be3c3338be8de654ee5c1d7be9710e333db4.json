@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"import { type Task } from \\\"../models/task\\\";\\n\\nexport function sortTasks(tasks: Task[], sortDirection: \\\"newest\\\" | \\\"oldest\\\"): Task[] {\\n  return tasks.slice().sort((a, b) => {\\n    const order = a.createdAt.localeCompare(b.createdAt);\\n    return sortDirection === \\\"newest\\\" ? -order : order;\\n  });\\n}\\n\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 998,
-  "output_tokens": 104,
-  "duration_ms": 18386,
-  "retries": 0
-}

@@ -1,4 +1,3 @@
-import React from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Dashboard } from "./pages/Dashboard";
@@ -7,7 +6,7 @@ import { TaskProvider } from "./state/TaskStore";
 import "./styles/global.css";
 import "./styles/theme.css";
 
-export function App(): React.ReactNode {
+export function App() {
   return (
     <TaskProvider>
       <BrowserRouter>

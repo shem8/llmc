@@ -13,7 +13,7 @@ export function TaskList({
   onDelete: (id: string) => void;
 }): React.ReactNode {
   return (
-    <ul aria-label="Tasks" className={styles.list}>
+    <ul className={styles.list} aria-label="Tasks">
       {tasks.map((task) => (
         <li key={task.id}>
           <TaskCard task={task} onToggle={onToggle} onDelete={onDelete} />

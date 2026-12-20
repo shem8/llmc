@@ -134,6 +134,15 @@ enum RawExport {
 }
 
 impl RawMetadata {
+    /// Add imports the body names with `@` mentions, after those in the header.
+    pub(crate) fn mention(&mut self, ids: Vec<String>) {
+        for id in ids {
+            if !self.imports.iter().any(|i| i.as_str() == id) {
+                self.imports.push(ModuleId(id));
+            }
+        }
+    }
+
     /// Fill in what the file leaves out. `default_id` is the file's path below
     /// the specification directory, without `.md`.
     pub(crate) fn resolve(self, default_id: &str) -> Result<Metadata, String> {

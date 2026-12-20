@@ -1,16 +1,15 @@
----
-imports: [models/task-view, components/input, components/status-filter, styles/filter-bar]
----
 # Filter Bar
 
-Controls that decide which tasks are shown, and in which order. It receives the search
-text, the status filter and the sort direction, each with a function to call when it
-changes: onSearchChange, onStatusChange and onDirectionChange.
+Controls that decide which tasks are shown, and in which order, styled with
+@styles/filter-bar. It receives the search text, the status filter and the sort direction,
+typed as in @models/task-view, each with a function to call when it changes:
+onSearchChange, onStatusChange and onDirectionChange.
 
 ## Layout
 - A wrapper element with the role "search".
-- First, directly inside the wrapper, an Input labelled "Search tasks" with id "task-search", type "search" and no error.
-- StatusFilterButtons with the current status.
+- First, directly inside the wrapper, an @components/input labelled "Search tasks" with
+  id "task-search", type "search" and no error.
+- The buttons of @components/status-filter, with the current status.
 - A sort button that shows "Newest first" when the direction is "newest"
   and "Oldest first" when the direction is "oldest". It is a plain sort button: it is never
   shown as active or as a status option.

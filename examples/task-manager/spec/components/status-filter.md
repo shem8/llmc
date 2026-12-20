@@ -1,11 +1,10 @@
 ---
-imports: [models/task-view, styles/filter-bar]
 exports: [StatusFilterButtons]
 ---
 # Status Filter
 
-Choose which tasks are shown by their status. It receives the current status and
-onStatusChange.
+Choose which tasks are shown by their status, styled with @styles/filter-bar. It receives
+the current status, a status filter from @models/task-view, and onStatusChange.
 - The buttons sit in a group of their own, not in the whole bar: a wrapper element with the
   role "group" and the aria-label "Filter by status".
 - It contains three buttons with the texts "All", "Pending" and "Completed", in this order.

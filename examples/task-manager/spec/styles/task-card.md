@@ -1,8 +1,9 @@
 ---
-imports: [styles/theme]
 exports: [card, content, title, completed, description, deleteButton, checkbox]
 ---
 # Task Card Styling
+
+Use the values of @styles/theme.
 
 - card: each task sits on its own white card, in the theme's surface color, with a thin grey border, slightly rounded
   corners and comfortable padding. Its parts are in a row, vertically centered: the

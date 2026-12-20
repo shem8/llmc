@@ -1,8 +1,9 @@
 ---
-imports: [styles/theme]
 exports: [wrapper, header, bar]
 ---
 # Progress Bar Styling
+
+Use the values of @styles/theme.
 
 - wrapper: a column with the header above the bar, close together.
 - header: the label on the left and the percentage on the right, in small bold text.

@@ -1,7 +1,6 @@
----
-imports: [styles/theme]
----
 # Global Styles
+
+Use the values of @styles/theme.
 
 - The size of every element includes its padding and border.
 - The page has no margin around it, the theme background color, the theme text color and

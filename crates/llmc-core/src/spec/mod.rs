@@ -1,6 +1,7 @@
 //! Specification source files.
 
 mod loader;
+mod mentions;
 mod metadata;
 mod parser;
 

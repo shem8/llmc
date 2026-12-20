@@ -1,8 +1,9 @@
 ---
-imports: [styles/theme]
 exports: [navbar, brand, links, link, active]
 ---
 # Navigation Bar Styling
+
+Use the values of @styles/theme.
 
 - navbar: a white bar, in the theme's surface color, across the top with a grey line under it, the brand on the left and
   the links on the right. On narrow screens they wrap.

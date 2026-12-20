@@ -106,7 +106,7 @@ describe("calculateProgress", () => {
     expect(calculateProgress(tasks)).toBe(100);
   });
 
-  it("does not modify the input array", () => {
+  it("does not mutate the input array", () => {
     const tasks: Task[] = [
       {
         id: "1",
@@ -125,7 +125,8 @@ describe("calculateProgress", () => {
         completedAt: null,
       },
     ];
+    const originalTasks = [...tasks];
     calculateProgress(tasks);
-    expect(tasks.length).toBe(2);
+    expect(tasks).toEqual(originalTasks);
   });
 });

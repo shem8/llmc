@@ -52,20 +52,20 @@ export function TaskProvider({
     setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
   };
 
-  const taskStore: TaskStore = {
+  const value: TaskStore = {
     tasks,
     addTask,
     toggleTask,
     deleteTask,
   };
 
-  return <TaskContext.Provider value={taskStore}>{children}</TaskContext.Provider>;
+  return <TaskContext.Provider value={value}>{children}</TaskContext.Provider>;
 }
 
 export function useTasks(): TaskStore {
-  const taskStore = useContext(TaskContext);
-  if (!taskStore) {
+  const context = useContext(TaskContext);
+  if (!context) {
     throw new Error("useTasks must be used within a TaskProvider");
   }
-  return taskStore;
+  return context;
 }

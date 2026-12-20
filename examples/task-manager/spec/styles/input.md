@@ -1,8 +1,9 @@
 ---
-imports: [styles/theme]
 exports: [field, label, input, error]
 ---
 # Input Styling
+
+Use the values of @styles/theme.
 
 - field: the label above the input, close together.
 - label: small bold text.

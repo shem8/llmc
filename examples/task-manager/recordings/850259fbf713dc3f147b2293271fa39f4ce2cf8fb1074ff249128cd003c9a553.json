@@ -1,0 +1,7 @@
+{
+  "content": "{\n  \"code\": \"import { type Task, type TaskStatus } from \\\"../models/task\\\";\\n\\nexport function searchTasks(tasks: Task[], query: string): Task[] {\\n  if (query.trim() === \\\"\\\") {\\n    return [...tasks];\\n  }\\n\\n  const lowerCaseQuery = query.trim().toLowerCase();\\n\\n  return tasks.filter(task =>\\n    task.title.toLowerCase().includes(lowerCaseQuery)\\n  );\\n}\"\n  , \"status\": \"success\"\n}",
+  "prompt_tokens": 943,
+  "output_tokens": 110,
+  "duration_ms": 18818,
+  "retries": 0
+}

@@ -2,7 +2,6 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: var(--space-sm);
   background-color: var(--color-background);
   padding: var(--space-sm);
 }

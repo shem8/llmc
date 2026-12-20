@@ -1,7 +1,6 @@
----
-imports: [styles/theme]
----
 # Global Styles
+
+Use the values of @styles/theme.
 
 - For every element, padding and borders count inside its width and height, and the font
   is the page's font.

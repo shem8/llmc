@@ -1,17 +1,14 @@
 # The specification language
 
 Language version 1. One Markdown file is one module. The file's place in `spec/` names
-the module and the file it becomes; a short header lists what it uses; the body describes
-it in plain English.
+the module and the file it becomes, and the body describes it in plain English. Writing
+`@` and another module's ID in the body imports that module.
 
 ```markdown
----
-imports: [models/task]
----
-
 # Calculate Task Completion Progress
 
-Take a list of tasks and return the percentage of them whose status is completed.
+Take a list of @models/task values and return the percentage of them whose status is
+completed.
 - Return zero if the list is empty.
 - Round to the nearest integer.
 ```
@@ -38,11 +35,38 @@ A function, component or page with one listed export is written to a file named 
 that export, so `exports: [StatusFilterButtons]` in `components/status-filter.md` gives
 `components/StatusFilterButtons.tsx`.
 
+## Using other modules
+
+Mention a module where the body uses it, with `@` and its ID. The ID of a module is its
+path in `spec/` without `.md`:
+
+```markdown
+Display tasks in the given order, styled with @styles/task-list. Each list item contains
+a @components/task-card.
+```
+
+Every mention imports the module it names, once, however often it appears. A mention
+starts with `@app` or `@` and one of the spec folders (`models`, `functions`, `state`,
+`components`, `pages`, `styles`, `tests`); other text after `@`, such as `@media`, is
+ordinary text, and so is everything in code spans and code blocks. A mention of a
+module that does not exist is an error. The order of the first mentions is the order of
+the imports, which matters for global stylesheets: mention the theme before the styles
+that use it.
+
 ## The header
+
+A header between `---` lines is needed only for what the file's place and the body don't
+give, usually the exports of a model, a state module or a stylesheet:
+
+```markdown
+---
+exports: [Task, TaskStatus]
+---
+```
 
 | Field | Meaning |
 |---|---|
-| `imports` | IDs of the modules this one may use, such as `models/task`. The ID of a module is its path in `spec/` without `.md` |
+| `imports` | Modules to import besides those the body mentions, as a list of IDs such as `[models/task]` |
 | `exports` | The names other modules can use: the types of a model, the names a state module provides, the classes of a stylesheet, or the custom properties of a theme. Leave it out when the module exports one name that follows from the file name |
 | `guarantees` | Behavior that consumers may rely on. Part of the public interface |
 | `allow` | Exceptions to the defaults. The only one is `inline-styles` |

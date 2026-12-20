@@ -1,10 +1,7 @@
----
-imports: [styles/progress-bar]
----
 # Progress Bar
 
-Show a completion percentage. It receives the percentage, from 0 to 100, as value, and a
-label.
+Show a completion percentage, styled with @styles/progress-bar. It receives the
+percentage, from 0 to 100, as value, and a label.
 - A wrapper element.
 - A header element, containing one span with the label and one span
   with the value followed by a percent sign, such as 75%.

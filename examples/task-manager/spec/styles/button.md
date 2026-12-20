@@ -1,8 +1,9 @@
 ---
-imports: [styles/theme]
 exports: [button, primary, secondary, danger]
 ---
 # Button Styling
+
+Use the values of @styles/theme.
 
 - button: every button is compact, with small rounded corners and a bold label.
 - primary: blue with white text, darker blue on hover.

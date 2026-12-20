@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"import { describe, expect, it, vi } from \\\"vitest\\\";\\nimport { retryDelay } from \\\"../functions/retryDelay\\\";\\n\\ndescribe(\\\"retryDelay\\\", () => {\\n  it(\\\"should return 1000 ms for the first retry\\\", () => {\\n    expect(retryDelay(1)).toBe(1000);\\n  });\\n\\n  it(\\\"should return 4000 ms for the third retry\\\", () => {\\n    expect(retryDelay(3)).toBe(4000);\\n  });\\n\\n  it(\\\"should return null for the fourth retry\\\", () => {\\n    expect(retryDelay(4)).toBeNull();\\n  });\\n});\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 953,
-  "output_tokens": 176,
-  "duration_ms": 24634,
-  "retries": 0
-}

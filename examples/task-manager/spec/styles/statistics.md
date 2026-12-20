@@ -1,8 +1,9 @@
 ---
-imports: [styles/theme]
 exports: [page, grid]
 ---
 # Statistics Styling
+
+Use the values of @styles/theme.
 
 - page: one column of sections, no wider than about 760 pixels, centered on the screen with
   roomy space between the sections and around the column, and tighter spacing on phones.

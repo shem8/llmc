@@ -1,8 +1,12 @@
 import { type Task } from "../models/task";
+import { type SortDirection } from "../models/taskView";
 
-export function sortTasks(tasks: Task[], sortDirection: "newest" | "oldest"): Task[] {
+export function sortTasks(tasks: Task[], sortDirection: SortDirection): Task[] {
   return tasks.slice().sort((a, b) => {
-    const order = a.createdAt.localeCompare(b.createdAt);
-    return sortDirection === "newest" ? -order : order;
+    if (sortDirection === "newest") {
+      return b.createdAt.localeCompare(a.createdAt);
+    } else {
+      return a.createdAt.localeCompare(b.createdAt);
+    }
   });
 }

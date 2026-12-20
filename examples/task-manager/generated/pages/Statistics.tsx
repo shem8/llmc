@@ -1,4 +1,3 @@
-import type * as React from "react";
 import { ProgressBar } from "../components/ProgressBar";
 import { StatisticsCard } from "../components/StatisticsCard";
 import { calculateStatistics } from "../functions/calculateStatistics";

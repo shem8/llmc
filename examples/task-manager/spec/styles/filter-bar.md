@@ -1,18 +1,9 @@
 ---
-id: styles/filter-bar
-type: style
-output: styles/filter-bar.module.css
-imports:
-  - styles/theme
-exports:
-  - {name: bar, kind: css-class}
-  - {name: group, kind: css-class}
-  - {name: option, kind: css-class}
-  - {name: active, kind: css-class}
-  - {name: sort, kind: css-class}
+exports: [bar, group, option, active, sort]
 ---
-
 # Filter Bar Styling
+
+Use the values of @styles/theme.
 
 - bar: the search field, the status buttons and the sort button in one row, aligned at the
   bottom, wrapping onto more rows when there is no room. The first element inside the

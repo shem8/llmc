@@ -35,7 +35,7 @@ pnpm install --frozen-lockfile --dir target-toolchains/react</span></pre></div><
     <div><div class="term"><button type="button" class="copy">Copy</button><pre tabindex="0"><span class="cmd">llmc -p examples/retry-policy \
   --replay examples/retry-policy/recordings test</span><span class="out">
 5 compiled, 0 reused, 0 failed, 0 skipped
-tree sha256:d008f2b1af72…
+tree sha256:ba8d2cd30a5d…
 
 ✓ should return 1000 ms for the first retry
 ✓ should return 4000 ms for the third retry
@@ -78,7 +78,7 @@ It takes the number of the retry, starting at 1, and returns how many millisecon
 wait before it, or null when no retries are left.</pre></div>
     <dl class="parts-list">
       <div><dt>Where it is</dt><dd>The folder and the file name give the file it becomes, <code>functions/retryDelay.ts</code>, and the function it exports, <code>retryDelay</code>.</dd></div>
-      <div><dt>A short header</dt><dd>Files that use others list them, such as <code>imports: [functions/retry-delay]</code>. This is how LLMC knows what a change reaches. This one uses nothing, so it has no header.</dd></div>
+      <div><dt>Other files</dt><dd>A file that uses another names it with <code>@</code>, such as <code>@functions/retry-delay</code> in the app’s description. This is how LLMC knows what a change reaches. This one uses nothing.</dd></div>
       <div><dt>The English</dt><dd>What it should do, what it takes and what it returns. Be as precise as you’d be with a colleague.</dd></div>
     </dl>
   </div>
