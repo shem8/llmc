@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 
 const IDEAS = {
   heading: { path: "components/dashboard-header.md", from: '"My Tasks"', to: '"Today\'s Plan"' },
-  color: { path: "styles/theme.md", from: "--color-primary is #3454d1", to: "--color-primary is #1f7a4d" },
+  color: { path: "styles/theme.md", from: "Main actions are blue, #3454d1", to: "Main actions are green, #1f7a4d" },
   sort: { path: "pages/dashboard.md", from: '"all" and "newest"', to: '"all" and "oldest"' },
   empty: { path: "components/task-results.md", from: '"Add your first task to get started."', to: '"Nothing here yet. What is the first thing on your list?"' },
 };
