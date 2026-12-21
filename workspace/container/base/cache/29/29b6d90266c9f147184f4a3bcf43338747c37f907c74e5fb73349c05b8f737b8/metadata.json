@@ -1,0 +1,16 @@
+{
+  "key": "sha256:29b6d90266c9f147184f4a3bcf43338747c37f907c74e5fb73349c05b8f737b8",
+  "module_id": "tests/calculate-progress",
+  "output": "tests/calculateProgress.test.ts",
+  "artifact_hash": "sha256:46bcfd5348ca9f6ee13c9312baeeab49fd9db03cedc14d600490703a35283547",
+  "interface_hash": "sha256:246a9939ad9af8e6991cb794b106d288a0fcb10ca12a497c6ff1097ac5abc74c",
+  "raw_hash": "sha256:d2f3d6426a35330ba71fe13bd2ca926dbc416e0d1a5e3be3e99182eeee3aa925",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:f6cb18c07ff00ff30ab0a2fb3d6472c70fa28517f0c183d09ca9b09728569674",
+    "request_hash": "sha256:f073f4f88aa5eacf90bd25d5c47f6cf1c7a5f7e22aeff6f85bdaed9cc5e2fd7c",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:f4e6166142366d0145ff37ab84788166489d82c1591d1da3fea836f206beebdf"
+  },
+  "validation": "module"
+}

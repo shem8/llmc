@@ -286,6 +286,8 @@ async function cssModule(req) {
   });
   root.walkDecls((d) => {
     const line = d.source.start.line;
+    const inside = d.parent?.type === "rule" || (d.parent?.type === "atrule" && ["font-face", "property"].includes(d.parent.name));
+    if (!inside) diagnostics.push(diag("LLMC101", `Declaration \`${d.prop}\` is outside any rule; put it inside a selector such as \`:root\`.`, line));
     if (d.prop.startsWith("--")) defined.add(d.prop);
     if (d.prop === "composes") diagnostics.push(diag("LLMC205", "`composes` is not permitted.", line));
     for (const m of d.value.matchAll(/var\(\s*(--[\w-]+)/g)) if (!used.has(m[1])) used.set(m[1], line);

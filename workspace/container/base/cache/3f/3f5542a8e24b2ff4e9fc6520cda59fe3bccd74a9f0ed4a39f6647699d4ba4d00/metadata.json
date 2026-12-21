@@ -1,0 +1,18 @@
+{
+  "key": "sha256:3f5542a8e24b2ff4e9fc6520cda59fe3bccd74a9f0ed4a39f6647699d4ba4d00",
+  "module_id": "styles/input",
+  "output": "styles/input.module.css",
+  "artifact_hash": "sha256:6e142daf0fe95d9d7cf055b78745f11eebc1848af97d4b5bc278805d9f042dfe",
+  "interface_hash": "sha256:a68810c4166aa88f188a1dd0a8cabbab49ed2bb408c3c85f3b65f218b91eef78",
+  "raw_hash": "sha256:f527a2e5fe9b9732d9427cfa37bc26414095bd3bb523905b939513eec8fa1d3a",
+  "companions": {
+    "styles/input.module.css.d.ts": "// Compiler-owned declarations for styles/input.\ndeclare const styles: {\n  readonly \"error\": string;\n  readonly \"field\": string;\n  readonly \"input\": string;\n  readonly \"label\": string;\n};\nexport default styles;\n"
+  },
+  "provenance": {
+    "source_hash": "sha256:224d2e7a36ec88ad9ec97abd04ad1e916fe8f08e0a6aec00f06c2b5df5bfff24",
+    "request_hash": "sha256:fc9ee181bccd5ce44096fc73af0bc2d1eff5e292bc151f5987e0ff73a76d9db7",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:f4e6166142366d0145ff37ab84788166489d82c1591d1da3fea836f206beebdf"
+  },
+  "validation": "module"
+}

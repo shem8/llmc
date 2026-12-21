@@ -127,4 +127,13 @@ test("stylesheets", () => {
   assert.deepEqual(codes(css('@import "https://x.test/a.css"; .card{}')), ["LLMC104"]);
   assert.deepEqual(codes(css(".card{background:url(https://x.test/a.png)}")), ["LLMC104"]);
   assert.deepEqual(codes(css(".card{")), ["LLMC101"]);
+  assert.deepEqual(codes(css(".card{} color: red;")), ["LLMC101"]);
+  assert.deepEqual(codes(css("@media (min-width: 1px) { color: red; } .card{}")), ["LLMC101"]);
+  const theme = (code) => run({
+    op: "module", root, code, imports: [], externals: [], cssVariables: [],
+    module: { id: "t", output: "styles/theme.css", exports: [{ name: "--color", kind: "css-custom-property" }] },
+  });
+  assert.deepEqual(theme(":root { --color: red; }").diagnostics, []);
+  assert.deepEqual(codes(theme("--color: red;")), ["LLMC101"]);
+  assert.deepEqual(codes(css("@font-face { font-family: x; } .card{}")), []);
 });

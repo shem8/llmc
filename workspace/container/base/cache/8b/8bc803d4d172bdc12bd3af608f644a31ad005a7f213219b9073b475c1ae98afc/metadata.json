@@ -1,0 +1,18 @@
+{
+  "key": "sha256:8bc803d4d172bdc12bd3af608f644a31ad005a7f213219b9073b475c1ae98afc",
+  "module_id": "styles/statistics",
+  "output": "styles/statistics.module.css",
+  "artifact_hash": "sha256:e9c135c30fc8e995f79a9b34712f7628c9c895bc634d2584ce6c23efe78ebcc0",
+  "interface_hash": "sha256:4084332bd49ec35294a5243409254677d32c1bd058d7d925526dda558c77eb22",
+  "raw_hash": "sha256:608e864b120d564fe439612d3ef652c2a349c9ad472aa83a0e5a20df6f80e4e8",
+  "companions": {
+    "styles/statistics.module.css.d.ts": "// Compiler-owned declarations for styles/statistics.\ndeclare const styles: {\n  readonly \"grid\": string;\n  readonly \"page\": string;\n};\nexport default styles;\n"
+  },
+  "provenance": {
+    "source_hash": "sha256:8e41f547ec3e2c28bb08e540f8e21b95941463b96c4f1a9507865abc8a0425e6",
+    "request_hash": "sha256:01cdeb498c9e1b462527b0f3162a9976b36660834b9c39174c43f402703356b9",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:f4e6166142366d0145ff37ab84788166489d82c1591d1da3fea836f206beebdf"
+  },
+  "validation": "module"
+}

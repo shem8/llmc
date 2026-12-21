@@ -1,0 +1,16 @@
+{
+  "key": "sha256:b240c8ada8e206857a424a83faf85c3ce3d5d1b369c727ec5f19cd8d3e9ddcdb",
+  "module_id": "components/statistics-card",
+  "output": "components/StatisticsCard.tsx",
+  "artifact_hash": "sha256:67eb06cb7dcea9da384ba8e190c098ede215bb839a2401f60b09b0aa9743a55f",
+  "interface_hash": "sha256:91bd621874584ca2a15422b87fe09ce47b78f4310b423a37cd949aa5eedf1699",
+  "raw_hash": "sha256:16767dc6f0f8daa2d20e98a60e35a60175108f40ee29491f167188ff07f3c6c2",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:4b6ac4565fa993eec61929b942259aba773c94b8282b03c6988b38cd9d587c69",
+    "request_hash": "sha256:fe3676dfeda15b3711c925cd460afbe6617d6f40a30eda7461550a3ec1871574",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:f4e6166142366d0145ff37ab84788166489d82c1591d1da3fea836f206beebdf"
+  },
+  "validation": "module"
+}
