@@ -90,6 +90,20 @@ are errors.
 | `style` | `.module.css`, `.css` | CSS classes, custom properties | none |
 | `test` | `.test.ts`, `.test.tsx` | nothing | test dependencies |
 
+## Command-line programs
+
+With `framework = "node"` and `styling = "none"` under `[target]` in `compiler.toml`, a
+project is a command-line program instead of a web application. It has models,
+functions, tests and `app.md`, which is the program: it becomes `generated/app.ts`,
+exporting `main`, which takes the words typed after the program's name and returns the
+text the program prints. The program has no access to files, the network, the clock or
+the console, so the same input always prints the same text.
+
+`llmc build` writes `dist/cli.mjs`, run with `node dist/cli.mjs ARGUMENTS`, and
+`dist/index.html`, a terminal page that runs the same program in the browser. The
+command's name in that page is `command` under `[project]`, or else the project name in
+lower case with hyphens. See [examples/game-of-life](../examples/game-of-life).
+
 ## Exports
 
 An export is a name. Its parameters, props and types come from the body: say what a

@@ -32,6 +32,23 @@ pub struct ProjectConfig {
     pub generated_dir: String,
     #[serde(default = "d_cache")]
     pub cache_dir: String,
+    /// The name a command-line program is run by. Defaults to the project name,
+    /// in lower case with hyphens.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub command: Option<String>,
+}
+
+impl ProjectConfig {
+    pub fn command(&self) -> String {
+        self.command.clone().unwrap_or_else(|| {
+            self.name
+                .split(|c: char| !c.is_ascii_alphanumeric())
+                .filter(|w| !w.is_empty())
+                .collect::<Vec<_>>()
+                .join("-")
+                .to_lowercase()
+        })
+    }
 }
 
 fn d_spec() -> String {
@@ -53,6 +70,13 @@ pub struct TargetConfig {
     pub styling: String,
     /// Directory of the pinned target toolchain, relative to the project.
     pub toolchain: String,
+}
+
+impl TargetConfig {
+    /// Whether the project is a command-line program rather than a web application.
+    pub fn is_node(&self) -> bool {
+        self.framework == "node"
+    }
 }
 
 impl Default for TargetConfig {
@@ -163,15 +187,22 @@ impl Config {
                 bad(format!("`{key}` must be a relative path inside the project, got `{value}`."));
             }
         }
+        // A command-line program has no stylesheets.
+        let styling = if self.target.framework == "node" { "none" } else { "css-modules" };
         for (key, value, only) in [
             ("target.language", &self.target.language, "typescript"),
-            ("target.framework", &self.target.framework, "react"),
-            ("target.styling", &self.target.styling, "css-modules"),
+            ("target.styling", &self.target.styling, styling),
             ("compiler.ambiguity_policy", &self.compiler.ambiguity_policy, "error"),
         ] {
             if value != only {
                 bad(format!("`{key} = \"{value}\"` is not supported; the only supported value is \"{only}\"."));
             }
+        }
+        if !["react", "node"].contains(&self.target.framework.as_str()) {
+            bad(format!(
+                "`target.framework = \"{}\"` is not supported; use \"react\" for a web application or \"node\" for a command-line program.",
+                self.target.framework
+            ));
         }
         if !self.target.strict {
             bad("`target.strict = false` is not supported; strict TypeScript is a language default.".into());

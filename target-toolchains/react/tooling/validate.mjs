@@ -32,6 +32,25 @@ const FORBIDDEN_GLOBALS = new Set([
   "require", "importScripts",
 ]);
 
+// A command-line program runs in Node.js and in the browser preview, and returns
+// what it prints, so it may not reach the process, the console, the page or the clock.
+const NODE_FORBIDDEN = new Set([
+  "process", "console", "globalThis", "window", "document", "navigator", "localStorage",
+  "sessionStorage", "setTimeout", "setInterval", "setImmediate", "Date", "Deno", "Bun",
+]);
+
+/** Whether an identifier refers to a global, not a property or a declared name. */
+function isReference(node) {
+  const p = node.parent;
+  if (!p) return true;
+  if ((ts.isPropertyAccessExpression(p) || ts.isQualifiedName(p)) && p.name === node) return false;
+  if ((ts.isPropertyAssignment(p) || ts.isPropertySignature(p) || ts.isPropertyDeclaration(p)
+    || ts.isMethodDeclaration(p) || ts.isVariableDeclaration(p) || ts.isParameter(p) || ts.isFunctionDeclaration(p)
+    || ts.isBindingElement(p) || ts.isTypeAliasDeclaration(p) || ts.isInterfaceDeclaration(p)
+    || ts.isEnumMember(p) || ts.isImportSpecifier(p)) && p.name === node) return false;
+  return true;
+}
+
 const diag = (code, message, line, hint) => ({ code, message, line: line ?? null, hint: hint ?? null });
 const flat = (m) => ts.flattenDiagnosticMessageText(m, "\n");
 const isTsx = (p) => p.endsWith(".tsx");
@@ -87,6 +106,15 @@ function organizeImports(file, code, overlay) {
 
 function checkSyntaxTree(sf, req) {
   const out = [];
+  // Names the file declares itself shadow the globals of the same name.
+  const local = new Set();
+  const collect = (n) => {
+    const declares = ts.isVariableDeclaration(n) || ts.isParameter(n) || ts.isFunctionDeclaration(n)
+      || ts.isBindingElement(n) || ts.isClassDeclaration(n) || ts.isImportSpecifier(n);
+    if (declares && n.name && ts.isIdentifier(n.name)) local.add(n.name.text);
+    ts.forEachChild(n, collect);
+  };
+  if (req.node) collect(sf);
   const declared = new Map(req.imports.map((i) => [i.specifier, i]));
   const allow = new Set(req.module.allow ?? []);
   const checkSpecifier = (node, spec) => {
@@ -126,6 +154,10 @@ function checkSyntaxTree(sf, req) {
     if ((ts.isCallExpression(node) || ts.isNewExpression(node)) && ts.isIdentifier(node.expression)
       && FORBIDDEN_GLOBALS.has(node.expression.text))
       out.push(diag("LLMC102", `Use of \`${node.expression.text}\` is not permitted by the language defaults.`, line()));
+    if (req.node && ts.isIdentifier(node) && NODE_FORBIDDEN.has(node.text) && isReference(node) && !local.has(node.text))
+      out.push(diag("LLMC102", `A command-line program cannot use \`${node.text}\`: return what it prints, and use no clock.`, line()));
+    if (req.node && ts.isPropertyAccessExpression(node) && node.getText(sf) === "Math.random")
+      out.push(diag("LLMC102", "A command-line program gives the same output for the same input, so `Math.random` is not permitted.", line()));
     if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && node.tagName.getText(sf) === "button"
       && !node.attributes.properties.some((p) => ts.isJsxSpreadAttribute(p) || p.name.getText(sf) === "type"))
       out.push(diag("LLMC106", "A button needs an explicit `type`.", line()));

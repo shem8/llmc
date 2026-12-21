@@ -27,6 +27,12 @@ embedded!(
     "templates/vite.config.mjs",
     "templates/vitest.config.mjs",
     "templates/playwright.config.mjs",
+    "templates/node/index.html",
+    "templates/node/main.ts",
+    "templates/node/cli.ts",
+    "templates/node/vite.config.mjs",
+    "templates/node/vite.cli.config.mjs",
+    "templates/node/vitest.config.mjs",
 );
 
 #[derive(Debug, Clone)]

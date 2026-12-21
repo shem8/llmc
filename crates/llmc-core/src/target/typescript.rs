@@ -11,6 +11,8 @@ pub struct TypeScriptReactTarget {
     toolchain: Toolchain,
     allowed: Vec<String>,
     test_allowed: Vec<String>,
+    /// A command-line program instead of a web application.
+    node: bool,
 }
 
 #[derive(Deserialize)]
@@ -47,6 +49,7 @@ impl TypeScriptReactTarget {
             toolchain: Toolchain::new(project.toolchain_dir()),
             allowed: project.config.dependencies.allowed.clone(),
             test_allowed: project.config.test_dependencies.allowed.clone(),
+            node: project.config.target.is_node(),
         }
     }
     pub fn toolchain(&self) -> &Toolchain {
@@ -98,9 +101,19 @@ impl CompilationTarget for TypeScriptReactTarget {
         if !crate::config::is_contained(Path::new(&m.output)) || m.output.contains('\\') {
             err("LLMC007", format!("Output path `{}` must stay inside the generated directory.", m.output));
         }
+        if self.node && matches!(m.kind, K::State | K::Component | K::Page | K::Style) {
+            err(
+                "LLMC009",
+                format!(
+                    "A command-line program has no {} modules. Use models, functions, tests and the app, which is the program.",
+                    m.kind.as_str()
+                ),
+            );
+        }
         let extensions: &[&str] = match m.kind {
             K::Model | K::Function => &[".ts"],
             K::State => &[".tsx", ".ts"],
+            K::App if self.node => &[".ts"],
             K::Component | K::Page | K::App => &[".tsx"],
             K::Style => &[".css"],
             K::Test => &[".test.ts", ".test.tsx"],
@@ -216,7 +229,7 @@ impl CompilationTarget for TypeScriptReactTarget {
     }
 
     fn build_prompt(&self, context: &CompilationContext) -> Prompt {
-        crate::prompt::build(context)
+        if self.node { crate::prompt::build_node(context) } else { crate::prompt::build(context) }
     }
 
     fn finalize(&self, code: &str, ctx: &CompilationContext, staging: &Path) -> Result<Finalized> {
@@ -243,7 +256,7 @@ impl CompilationTarget for TypeScriptReactTarget {
             .collect();
         let request = json!({
             "op": "module", "root": staging, "module": m, "code": code, "imports": imports,
-            "externals": ctx.externals, "cssVariables": css_variables,
+            "externals": ctx.externals, "cssVariables": css_variables, "node": self.node,
         });
         let r: HelperResult = self.toolchain.helper("validate.mjs", &request)?;
         if !r.ok {

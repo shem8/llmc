@@ -175,7 +175,10 @@ impl Compiler {
 
     /// Load and validate all sources without any inference.
     pub fn check(&self) -> Result<DependencyGraph> {
-        let specs = spec::load_dir(&self.project.root, &self.project.spec_dir())?;
+        let mut specs = spec::load_dir(&self.project.root, &self.project.spec_dir())?;
+        if self.project.config.target.is_node() {
+            spec::as_command_line(&mut specs);
+        }
         let graph = DependencyGraph::build(specs)?;
         let errors: Vec<_> = graph
             .specs()

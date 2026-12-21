@@ -176,6 +176,7 @@ impl RawMetadata {
                 })
                 .collect(),
             None => match kind {
+                ModuleKind::Model => vec![named(pascal(name), ExportKind::Type)],
                 ModuleKind::Function => vec![named(camel(name), ExportKind::Function)],
                 ModuleKind::Component | ModuleKind::Page | ModuleKind::App => vec![named(pascal(name), ExportKind::Component)],
                 _ => Vec::new(),

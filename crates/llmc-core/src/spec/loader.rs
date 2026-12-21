@@ -1,6 +1,6 @@
 //! Discovers specification files in a stable order.
 
-use super::{ModuleId, ModuleKind, Specification, parse_as};
+use super::{ExportKind, ModuleId, ModuleKind, Specification, parse_as};
 use crate::diagnostics::{CompileError, Diagnostic, Result};
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
@@ -33,6 +33,32 @@ pub fn load_dir(root: &Path, dir: &Path) -> Result<Vec<Specification>> {
         );
     }
     Ok(specs)
+}
+
+/// In a command-line project the app is the program: `app.ts`, exporting
+/// `main`, which takes the arguments and returns the text to print. Tests
+/// render nothing, so they are `.ts` files. Explicit header fields win.
+pub fn as_command_line(specs: &mut [Specification]) {
+    for spec in specs.iter_mut() {
+        let m = &mut spec.metadata;
+        match m.kind {
+            ModuleKind::App => {
+                if m.output == "App.tsx" {
+                    m.output = "app.ts".into();
+                }
+                if m.exports.len() == 1 && m.exports[0].name == "App" && m.exports[0].kind == ExportKind::Component {
+                    m.exports[0].name = "main".into();
+                    m.exports[0].kind = ExportKind::Function;
+                }
+            }
+            ModuleKind::Test => {
+                if let Some(stem) = m.output.strip_suffix(".test.tsx") {
+                    m.output = format!("{stem}.test.ts");
+                }
+            }
+            _ => {}
+        }
+    }
 }
 
 /// A component or page uses the stylesheet with its own name, such as

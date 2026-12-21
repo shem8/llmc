@@ -11,6 +11,8 @@ use std::process::Command;
 pub struct Host {
     toolchain: Toolchain,
     project: Project,
+    /// A command-line program rather than a web application.
+    node: bool,
 }
 
 impl Host {
@@ -20,35 +22,50 @@ impl Host {
         toolchain.ensure_ready()?;
         link_node_modules(project)?;
 
+        let node = project.config.target.is_node();
         let apps: Vec<_> = graph.specs().filter(|s| s.kind() == ModuleKind::App).collect();
+        let wanted =
+            |k: ExportKind| if node { k == ExportKind::Function } else { matches!(k, ExportKind::Component | ExportKind::Any) };
         let component = match apps[..] {
-            [app] => app
-                .metadata
-                .exports
-                .iter()
-                .find(|e| matches!(e.kind, ExportKind::Component | ExportKind::Any))
-                .map(|e| (app, e.name.clone())),
+            [app] => app.metadata.exports.iter().find(|e| wanted(e.kind)).map(|e| (app, e.name.clone())),
             _ => None,
         };
         let Some((app, component)) = component else {
+            let what = if node { "the `main` function" } else { "a component" };
             return Err(Diagnostic::error(
                 "LLMC505",
                 "application build",
-                format!("A build needs exactly one `app` module exporting a component; found {}.", apps.len()),
+                format!("A build needs exactly one `app` module exporting {what}; found {}.", apps.len()),
             )
             .into());
         };
         let generated = &project.config.project.generated_dir;
+        let output = app.output();
         let vars = [
             ("{{title}}", escape_html(&project.config.project.name)),
             ("{{component}}", component),
-            ("{{specifier}}", format!("../../{generated}/{}", app.output().trim_end_matches(".tsx"))),
+            ("{{command}}", escape_html(&project.config.project.command())),
+            (
+                "{{specifier}}",
+                format!(
+                    "../../{generated}/{}",
+                    output.strip_suffix(".tsx").or_else(|| output.strip_suffix(".ts")).unwrap_or(output)
+                ),
+            ),
             ("{{generated_dir}}", generated.clone()),
         ];
         let dir = project.state_dir().join("host");
         std::fs::create_dir_all(&dir).map_err(CompileError::io("cannot create host directory"))?;
-        for name in ["index.html", "main.tsx", "vite.config.mjs", "vitest.config.mjs", "playwright.config.mjs"] {
-            let template = toolchain.dir().join("templates").join(name);
+        let (folder, names): (&str, &[&str]) = if node {
+            (
+                "templates/node",
+                &["index.html", "main.ts", "cli.ts", "vite.config.mjs", "vite.cli.config.mjs", "vitest.config.mjs"],
+            )
+        } else {
+            ("templates", &["index.html", "main.tsx", "vite.config.mjs", "vitest.config.mjs", "playwright.config.mjs"])
+        };
+        for name in names {
+            let template = toolchain.dir().join(folder).join(name);
             let mut text =
                 std::fs::read_to_string(&template).map_err(CompileError::io(format!("cannot read template {name}")))?;
             for (key, value) in &vars {
@@ -56,7 +73,7 @@ impl Host {
             }
             write_if_changed(&dir.join(name), &text)?;
         }
-        Ok(Host { toolchain, project: project.clone() })
+        Ok(Host { toolchain, project: project.clone(), node })
     }
 
     fn config(&self, name: &str) -> std::path::PathBuf {
@@ -71,8 +88,14 @@ impl Host {
         }
         c
     }
-    pub fn vite_build(&self) -> Command {
-        self.tool("vite/bin/vite.js", &["build"], "vite.config.mjs")
+    /// The builds that produce `dist`: the web application, or for a
+    /// command-line program its terminal page and then `dist/cli.mjs`.
+    pub fn vite_builds(&self) -> Vec<Command> {
+        let mut builds = vec![self.tool("vite/bin/vite.js", &["build"], "vite.config.mjs")];
+        if self.node {
+            builds.push(self.tool("vite/bin/vite.js", &["build"], "vite.cli.config.mjs"));
+        }
+        builds
     }
     pub fn vite_dev(&self, port: u16) -> Command {
         let mut c = self.tool("vite/bin/vite.js", &[], "vite.config.mjs");

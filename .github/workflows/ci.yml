@@ -23,4 +23,5 @@ jobs:
       # Recorded model answers must still compile to the committed code.
       - run: target/release/llmc -p examples/retry-policy --replay examples/retry-policy/recordings test
       - run: target/release/llmc -p examples/task-manager --replay examples/task-manager/recordings build
+      - run: target/release/llmc -p examples/game-of-life --replay examples/game-of-life/recordings test
       - run: git diff --exit-code examples

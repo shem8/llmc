@@ -137,7 +137,9 @@ pub async fn run(cli: Cli) -> Result<ExitCode> {
         Command::Build(args) => {
             let c = compiler(&cli)?;
             compile(&cli, &c, args).await?;
-            host::run(Host::prepare(c.project(), &c.check()?)?.vite_build(), "vite build")?;
+            for build in Host::prepare(c.project(), &c.check()?)?.vite_builds() {
+                host::run(build, "vite build")?;
+            }
         }
         Command::Dev { port } => dev(&cli, *port).await?,
         Command::Test { no_browser } => test(&cli, *no_browser).await?,
@@ -224,7 +226,9 @@ async fn test(cli: &Cli, no_browser: bool) -> Result<()> {
     let host = Host::prepare(c.project(), &c.check()?)?;
     host::run(host.vitest(), "vitest")?;
     if !no_browser && c.project().root.join("tests/acceptance").is_dir() {
-        host::run(host.vite_build(), "vite build")?;
+        for build in host.vite_builds() {
+            host::run(build, "vite build")?;
+        }
         host::run(host.playwright(), "playwright")?;
     }
     Ok(())

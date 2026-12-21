@@ -38,7 +38,11 @@ resources!(
     "state",
     "style",
     "app",
-    "test"
+    "test",
+    "target-node",
+    "defaults-node",
+    "app-node",
+    "test-node"
 );
 
 /// A versioned prompt resource by name.
@@ -55,8 +59,26 @@ pub fn prompt_digest() -> String {
 /// Build the complete prompt for one module. The result depends only on
 /// `ctx`: no timestamps, absolute paths, history or unrelated modules.
 pub fn build(ctx: &CompilationContext) -> Prompt {
+    build_for(ctx, false)
+}
+
+/// The prompt for a module of a command-line program.
+pub fn build_node(ctx: &CompilationContext) -> Prompt {
+    build_for(ctx, true)
+}
+
+fn build_for(ctx: &CompilationContext, node: bool) -> Prompt {
     let m = &ctx.specification.metadata;
-    let system = [resource("base"), resource("target-react"), resource(m.kind.as_str()), resource("defaults")].join("\n\n");
+    let system = if node {
+        let kind = match m.kind {
+            ModuleKind::App => "app-node",
+            ModuleKind::Test => "test-node",
+            k => k.as_str(),
+        };
+        [resource("base"), resource("target-node"), resource(kind), resource("defaults-node")].join("\n\n")
+    } else {
+        [resource("base"), resource("target-react"), resource(m.kind.as_str()), resource("defaults")].join("\n\n")
+    };
 
     let mut u = String::new();
     let _ = writeln!(u, "# Module\n\nid: {}\ntype: {}\noutput: {}", m.id, m.kind.as_str(), m.output);
@@ -116,8 +138,13 @@ pub fn build(ctx: &CompilationContext) -> Prompt {
     // The local model tends to leave out import statements. Components don't get the
     // list: as a closed list, it keeps the model from importing React itself. Pages are
     // told to import their hooks after it.
-    let statements: Vec<&str> = ctx.imports.iter().filter_map(|i| i.statement.as_deref()).collect();
-    if !statements.is_empty() && matches!(m.kind, ModuleKind::Function | ModuleKind::Model | ModuleKind::Page) {
+    let mut statements: Vec<&str> = ctx.imports.iter().filter_map(|i| i.statement.as_deref()).collect();
+    if node && m.kind == ModuleKind::Test {
+        statements.insert(0, "import { describe, expect, it } from \"vitest\";");
+    }
+    let listed = matches!(m.kind, ModuleKind::Function | ModuleKind::Model | ModuleKind::Page)
+        || (node && matches!(m.kind, ModuleKind::App | ModuleKind::Test));
+    if !statements.is_empty() && listed {
         let _ = writeln!(
             u,
             "## All import statements\n\nStart the file with all of these lines:\n\n```ts\n{}\n```\n",

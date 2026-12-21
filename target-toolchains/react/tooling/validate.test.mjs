@@ -137,3 +137,17 @@ test("stylesheets", () => {
   assert.deepEqual(codes(theme("--color: red;")), ["LLMC101"]);
   assert.deepEqual(codes(css("@font-face { font-family: x; } .card{}")), []);
 });
+
+test("command-line programs", () => {
+  const program = (code) => run({
+    op: "module", root, code, imports: [], externals: [], cssVariables: [], node: true,
+    module: { id: "app", output: "app.ts", exports: [{ name: "main", kind: "any" }] },
+  });
+  assert.deepEqual(codes(program('export function main(args: string[]): string { return args.join(" "); }')), []);
+  assert.deepEqual(codes(program('export function main(args: string[]): string { console.log(args); return ""; }')), ["LLMC102"]);
+  assert.deepEqual(codes(program('export function main(args: string[]): string { return process.argv.join(""); }')), ["LLMC102"]);
+  assert.deepEqual(codes(program('export function main(args: string[]): string { return String(Math.random()); }')), ["LLMC102"]);
+  assert.deepEqual(codes(program('export function main(args: string[]): string { return new Date().toString(); }')), ["LLMC102"]);
+  assert.deepEqual(codes(program('export function main(args: string[]): string { const console = { a: 1 }; return String(console.a) + args.length; }')), []);
+  assert.deepEqual(codes(program('const x = { console: 1 };\nexport function main(args: string[]): string { console.log(x.console); return args[0] ?? ""; }')), ["LLMC102"]);
+});

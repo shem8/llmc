@@ -115,6 +115,7 @@ Global options: `--project DIR`, `--locked`, `--base-url URL`, `--record DIR`, `
 | `target-toolchains/react/` | Pinned Node packages, validator, host templates |
 | `examples/retry-policy/` | The small example above, with tests |
 | `examples/task-manager/` | A larger app: 46 specifications and independent acceptance tests |
+| `examples/game-of-life/` | A command-line program: Conway's Game of Life in 8 specifications |
 | `benchmarks/` | Fixed fixtures, reproducibility runner, incremental scenarios |
 | `docs/` | [Language](docs/language.md), [architecture](docs/architecture.md), [reproducibility](docs/reproducibility.md), [results](docs/benchmark-results.md) |
 | `website/` | Project website |

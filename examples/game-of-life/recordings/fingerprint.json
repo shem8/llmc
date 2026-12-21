@@ -1,0 +1,13 @@
+{
+  "backend": "ollama",
+  "model": "qwen2.5-coder:14b",
+  "digest": "sha256:9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+  "weights_digest": "sha256:ac9bc7a69dab38da1c790838955f1293420b55ab555ef6b4615efa1c1507b1ed",
+  "quantization": "Q4_K_M",
+  "runtime_version": "0.20.2",
+  "template_digest": "sha256:826ca63bccd76232f5aeaf0dd85d79e7747f6cf312e9ec469a4696d114d37d0e",
+  "os": "macos",
+  "architecture": "aarch64",
+  "hardware": "Apple M1 Pro",
+  "execution_backend": "100% GPU"
+}

@@ -5,7 +5,7 @@ mod mentions;
 mod metadata;
 mod parser;
 
-pub use loader::load_dir;
+pub use loader::{as_command_line, load_dir};
 pub use metadata::{ExportContract, ExportKind, Metadata, ModuleId, ModuleKind};
 pub use metadata::{camel, kind_of, pascal};
 pub use parser::{parse, parse_as};
