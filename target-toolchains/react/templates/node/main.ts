@@ -27,7 +27,8 @@ function show(line: string): void {
     out.textContent = `The program stopped with an error: ${e instanceof Error ? e.message : String(e)}`;
   }
   screen.append(typed, out);
-  form.scrollIntoView({ block: "end" });
+  // Scroll this page only: scrollIntoView would also scroll a page the terminal is shown in.
+  window.scrollTo(0, document.documentElement.scrollHeight);
 }
 
 form.addEventListener("submit", (e) => {
