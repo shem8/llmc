@@ -1,7 +1,8 @@
 # Task List
 
-Display tasks in the given order, styled with @styles/task-list. It receives the tasks, a
-list of @models/task values, and onToggle and onDelete, which take a task ID.
+Display tasks in the given order. It receives the tasks, a
+list of @models/task values, and reports by task ID when a task is toggled or deleted.
 - Render an unordered list with the aria-label "Tasks".
-- Render one list item per task, keyed by the task ID, containing a @components/task-card.
-- Pass onToggle and onDelete to every TaskCard.
+- Render one list item per task, identified by the task ID, containing a
+  @components/task-card.
+- Report the toggles and deletions of every task card.

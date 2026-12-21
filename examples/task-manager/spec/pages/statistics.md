@@ -1,6 +1,6 @@
 # Statistics Page
 
-Summarize the user's progress, styled with @styles/statistics. The page takes no props.
+Summarize the user's progress. It receives nothing.
 
 ## Layout
 - A main element.
@@ -11,7 +11,7 @@ Summarize the user's progress, styled with @styles/statistics. The page takes no
 - Below the grid, a @components/progress-bar with the label "Overall progress".
 
 ## Behavior
-- Read tasks from @state/task-store with the useTasks hook. The
-  application already renders TaskProvider, so this page must not render it.
+- Read tasks from @state/task-store. The application already provides the store, so
+  this page must not provide it again.
 - Compute all figures with @functions/calculate-statistics.
 - Convert numbers to strings for the cards.

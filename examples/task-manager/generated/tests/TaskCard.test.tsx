@@ -2,20 +2,20 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { TaskCard } from "../components/TaskCard";
-import { type Task } from "../models/task";
+import { type Task, type TaskStatus } from "../models/task";
 
 const pendingTask: Task = {
   id: "a",
   title: "Write tests",
   description: "",
-  status: "pending",
+  status: "pending" as TaskStatus,
   createdAt: new Date().toISOString(),
   completedAt: null,
 };
 
 const completedTask: Task = {
   ...pendingTask,
-  status: "completed",
+  status: "completed" as TaskStatus,
   completedAt: new Date().toISOString(),
 };
 

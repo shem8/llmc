@@ -1,7 +1,7 @@
 # Task Card
 
-Display an individual task, styled with @styles/task-card. It receives task, a
-@models/task, and onToggle and onDelete, which take a task ID.
+Display an individual task. It receives a
+@models/task, and reports by task ID when the task is toggled or deleted.
 
 ## Layout
 - The root is an article element.
@@ -13,8 +13,8 @@ Display an individual task, styled with @styles/task-card. It receives task, a
 
 ## Behavior
 - Checkbox reflects task completion status.
-- Changing the checkbox calls onToggle with the task ID.
-- Clicking delete calls onDelete with the task ID.
+- Changing the checkbox reports the task ID as toggled.
+- Clicking delete reports the task ID as deleted.
 - The title heading of a completed task is shown as completed.
 - Do not mutate the task or maintain application state.
 

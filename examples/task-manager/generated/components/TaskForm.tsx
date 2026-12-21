@@ -5,54 +5,54 @@ import { Button } from "./Button";
 import { Input } from "./Input";
 
 export function TaskForm({
-  onAdd,
+  onSubmit,
 }: {
-  onAdd: (title: string, description: string) => void;
+  onSubmit: (title: string, description: string) => void;
 }): React.ReactNode {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [titleError, setTitleError] = useState<string | null>(null);
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleTitleChange = (newValue: string) => {
+    setTitle(newValue);
+    setTitleError(null);
+  };
+
+  const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     const error = validateTask(title);
     if (error) {
       setTitleError(error);
     } else {
-      onAdd(title, description);
+      onSubmit(title, description);
       setTitle("");
       setDescription("");
       setTitleError(null);
     }
   };
 
-  const handleTitleChange = (value: string) => {
-    setTitle(value);
-    setTitleError(null);
-  };
-
   return (
     <form
-      className={styles.form}
       aria-label="Add task"
-      noValidate
+      className={styles.form}
       onSubmit={handleSubmit}
+      noValidate
     >
       <Input
         id="task-title"
         label="Title"
         value={title}
-        onChange={handleTitleChange}
         type="text"
         error={titleError}
+        onChange={handleTitleChange}
       />
       <Input
         id="task-description"
         label="Description"
         value={description}
-        onChange={setDescription}
         type="text"
         error={null}
+        onChange={setDescription}
       />
       <Button variant="primary" type="submit">
         Add task

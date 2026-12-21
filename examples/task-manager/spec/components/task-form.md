@@ -1,7 +1,7 @@
 # Task Form
 
-A form for creating a task, styled with @styles/task-form. It receives onAdd, which takes
-a title and a description.
+A form for creating a task. It reports each new task, as a title and a description, to
+the page that uses it.
 
 ## Layout
 - A form element with the aria-label "Add task".
@@ -10,14 +10,13 @@ a title and a description.
 - A primary submit @components/button with the text "Add task".
 
 ## Behavior
-- The component keeps the title, the description and the current title error in state,
-  with useState imported from react.
-  All start empty; the error starts as null.
-- Disable native browser validation with the noValidate attribute.
+- The form remembers the title, the description and the current title error. All start
+  empty; the error starts as null.
+- The browser's own validation is turned off.
 - On submit, prevent the default action and validate the title with
   @functions/validate-task.
-- If validation returns a message, show it as the error of the title input and do not
-  call onAdd.
-- If the title is valid, call onAdd with the title and the description, then clear both
-  inputs and the error.
+- If validation returns a message, show it as the error of the title input and report
+  nothing.
+- If the title is valid, report the title and the description, then clear both inputs
+  and the error.
 - Changing the title clears the error.

@@ -13,7 +13,6 @@ import styles from "../styles/dashboard.module.css";
 
 export function Dashboard(): React.ReactNode {
   const { tasks, addTask, toggleTask, deleteTask } = useTasks();
-
   const [searchText, setSearchText] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [sortDirection, setSortDirection] = useState<SortDirection>("newest");
@@ -25,16 +24,16 @@ export function Dashboard(): React.ReactNode {
   const statistics = calculateStatistics(tasks);
 
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <DashboardHeader statistics={statistics} />
-      <TaskForm onAdd={addTask} />
+      <TaskForm onSubmit={addTask} />
       <FilterBar
-        searchText={searchText}
-        statusFilter={statusFilter}
-        sortDirection={sortDirection}
+        initialSearchText={searchText}
+        initialStatus={statusFilter}
+        initialSortDirection={sortDirection}
         onSearchChange={setSearchText}
         onStatusChange={setStatusFilter}
-        onDirectionChange={setSortDirection}
+        onSortChange={setSortDirection}
       />
       <TaskResults
         tasks={sortedTasks}
@@ -42,6 +41,6 @@ export function Dashboard(): React.ReactNode {
         onToggle={toggleTask}
         onDelete={deleteTask}
       />
-    </main>
+    </div>
   );
 }

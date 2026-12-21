@@ -1,7 +1,8 @@
 //! Discovers specification files in a stable order.
 
-use super::{Specification, parse_as};
+use super::{ModuleId, ModuleKind, Specification, parse_as};
 use crate::diagnostics::{CompileError, Diagnostic, Result};
+use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 /// Load every `.md` file below `dir`, sorted by path. Reports all parse
@@ -25,12 +26,27 @@ pub fn load_dir(root: &Path, dir: &Path) -> Result<Vec<Specification>> {
     if !errors.is_empty() {
         return Err(errors.into());
     }
+    own_stylesheets(&mut specs);
     if specs.is_empty() {
         return Err(
             Diagnostic::error("LLMC002", "source loading", format!("No specifications found in {}.", dir.display())).into()
         );
     }
     Ok(specs)
+}
+
+/// A component or page uses the stylesheet with its own name, such as
+/// `styles/task-card` for `components/task-card`, without mentioning it.
+fn own_stylesheets(specs: &mut [Specification]) {
+    let styles: BTreeSet<String> =
+        specs.iter().filter(|s| s.kind() == ModuleKind::Style).map(|s| s.id().as_str().to_string()).collect();
+    for spec in specs.iter_mut().filter(|s| matches!(s.kind(), ModuleKind::Component | ModuleKind::Page)) {
+        let name = spec.id().as_str().rsplit('/').next().unwrap_or_default();
+        let own = format!("styles/{name}");
+        if styles.contains(&own) && !spec.metadata.imports.iter().any(|i| i.as_str() == own) {
+            spec.metadata.imports.push(ModuleId(own));
+        }
+    }
 }
 
 fn walk(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
@@ -53,4 +69,32 @@ fn walk(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn components_and_pages_use_the_stylesheet_with_their_name() {
+        let dir = std::env::temp_dir().join(format!("llmc-own-styles-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        for (path, text) in [
+            ("styles/card.md", "# Card\n\n- card: a white box.\n"),
+            ("styles/other.md", "# Other\n\n- other: a red box.\n"),
+            ("components/card.md", "# Card\n\nA card.\n"),
+            ("components/plain.md", "# Plain\n\nUses @styles/other.\n"),
+        ] {
+            std::fs::create_dir_all(dir.join(path).parent().unwrap()).unwrap();
+            std::fs::write(dir.join(path), text).unwrap();
+        }
+        let specs = load_dir(&dir, &dir).unwrap();
+        let imports = |id: &str| -> Vec<String> {
+            let s = specs.iter().find(|s| s.id().as_str() == id).unwrap();
+            s.metadata.imports.iter().map(|i| i.as_str().to_string()).collect()
+        };
+        assert_eq!(imports("components/card"), ["styles/card"]);
+        assert_eq!(imports("components/plain"), ["styles/other"]);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 }

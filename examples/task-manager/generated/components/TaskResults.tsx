@@ -11,8 +11,8 @@ export function TaskResults({
 }: {
   tasks: Task[];
   total: number;
-  onToggle: (id: string) => void;
-  onDelete: (id: string) => void;
+  onToggle: (taskId: string) => void;
+  onDelete: (taskId: string) => void;
 }): React.ReactNode {
   if (total === 0) {
     return (

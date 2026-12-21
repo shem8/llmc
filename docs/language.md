@@ -41,8 +41,7 @@ Mention a module where the body uses it, with `@` and its ID. The ID of a module
 path in `spec/` without `.md`:
 
 ```markdown
-Display tasks in the given order, styled with @styles/task-list. Each list item contains
-a @components/task-card.
+Display tasks in the given order. Each list item contains a @components/task-card.
 ```
 
 Every mention imports the module it names, once, however often it appears. A mention
@@ -52,6 +51,10 @@ ordinary text, and so is everything in code spans and code blocks. A mention of 
 module that does not exist is an error. The order of the first mentions is the order of
 the imports, which matters for global stylesheets: mention the theme before the styles
 that use it.
+
+A component or a page uses the stylesheet with its own name without a mention:
+`components/task-list.md` uses `styles/task-list.md` if that file exists. Mention a
+stylesheet only when it has a different name, as in "styled with @styles/dashboard".
 
 ## The header
 
@@ -151,6 +154,10 @@ more precise specification. These habits helped most in the demonstration:
   compiler puts each class on the element its name describes, so component specifications
   do not mention classes. Say so when the name is not enough, such as "the sort button is
   never shown as active".
+- Describe what a component does, not its React interface. Say what it receives, and
+  what it reports to the page that uses it: "It receives a task, and reports by task ID
+  when the task is toggled or deleted." The model names the props, and the files that
+  use the component are compiled against the names it chose.
 - Give exact texts for headings, labels and messages.
 - Write out the empty, invalid and boundary cases.
 - Name a collision before the model meets it, such as an imported function and

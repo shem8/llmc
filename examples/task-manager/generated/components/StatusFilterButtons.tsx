@@ -3,10 +3,10 @@ import styles from "../styles/filter-bar.module.css";
 
 export function StatusFilterButtons({
   currentStatus,
-  onStatusChange,
+  onChange,
 }: {
   currentStatus: StatusFilter;
-  onStatusChange: (status: StatusFilter) => void;
+  onChange: (status: StatusFilter) => void;
 }): React.ReactNode {
   return (
     <div role="group" aria-label="Filter by status" className={styles.group}>
@@ -14,7 +14,7 @@ export function StatusFilterButtons({
         type="button"
         className={`${styles.option} ${currentStatus === "all" ? styles.active : ""}`}
         aria-pressed={currentStatus === "all"}
-        onClick={() => onStatusChange("all")}
+        onClick={() => onChange("all")}
       >
         All
       </button>
@@ -22,7 +22,7 @@ export function StatusFilterButtons({
         type="button"
         className={`${styles.option} ${currentStatus === "pending" ? styles.active : ""}`}
         aria-pressed={currentStatus === "pending"}
-        onClick={() => onStatusChange("pending")}
+        onClick={() => onChange("pending")}
       >
         Pending
       </button>
@@ -30,7 +30,7 @@ export function StatusFilterButtons({
         type="button"
         className={`${styles.option} ${currentStatus === "completed" ? styles.active : ""}`}
         aria-pressed={currentStatus === "completed"}
-        onClick={() => onStatusChange("completed")}
+        onClick={() => onChange("completed")}
       >
         Completed
       </button>

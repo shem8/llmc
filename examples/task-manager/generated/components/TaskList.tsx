@@ -9,11 +9,11 @@ export function TaskList({
   onDelete,
 }: {
   tasks: Task[];
-  onToggle: (id: string) => void;
-  onDelete: (id: string) => void;
+  onToggle: (taskId: string) => void;
+  onDelete: (taskId: string) => void;
 }): React.ReactNode {
   return (
-    <ul className={styles.list} aria-label="Tasks">
+    <ul aria-label="Tasks" className={styles.list}>
       {tasks.map((task) => (
         <li key={task.id}>
           <TaskCard task={task} onToggle={onToggle} onDelete={onDelete} />

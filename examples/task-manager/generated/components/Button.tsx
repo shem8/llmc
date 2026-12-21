@@ -2,21 +2,21 @@ import type * as React from "react";
 import styles from "../styles/button.module.css";
 
 export function Button({
+  children,
   variant,
   type,
   onClick,
-  children,
 }: {
+  children: React.ReactNode;
   variant: "primary" | "secondary" | "danger";
   type: "button" | "submit";
   onClick?: () => void;
-  children: React.ReactNode;
 }): React.ReactNode {
   return (
     <button
       type={type}
-      onClick={onClick}
       className={`${styles.button} ${styles[variant]}`}
+      onClick={onClick}
     >
       {children}
     </button>

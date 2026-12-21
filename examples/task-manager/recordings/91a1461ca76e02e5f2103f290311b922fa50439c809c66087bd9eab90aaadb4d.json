@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"import React from \\\"react\\\";\\nimport styles from \\\"../styles/input.module.css\\\";\\n\\nexport function Input(props: {\\n  id: string;\\n  label: string;\\n  value: string;\\n  onChange: (value: string) => void;\\n  type: \\\"text\\\" | \\\"search\\\";\\n  error: string | null;\\n}): React.ReactNode {\\n  const { id, label, value, onChange, type, error } = props;\\n\\n  return (\\n    <div className={styles.field}>\\n      <label htmlFor={id} className={styles.label}>{label}</label>\\n      <input\\n        id={id}\\n        type={type}\\n        value={value}\\n        onChange={(e) => onChange(e.target.value)}\\n        className={styles.input}\\n        aria-invalid={error !== null}\\n        aria-describedby={error ? `${id}-error` : undefined}\\n      />\\n      {error && (\\n        <p id={`${id}-error`} role=\\\"alert\\\" className={styles.error}>{error}</p>\\n      )}\\n    </div>\\n  );\\n}\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 1149,
-  "output_tokens": 262,
-  "duration_ms": 35301,
-  "retries": 0
-}

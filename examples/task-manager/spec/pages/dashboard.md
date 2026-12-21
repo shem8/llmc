@@ -1,7 +1,6 @@
 # Dashboard Page
 
-Display and manage the user's tasks, styled with @styles/dashboard. The page takes no
-props.
+Display and manage the user's tasks. It receives nothing.
 
 ## Layout
 - A main element.
@@ -12,8 +11,8 @@ props.
   not only the matching ones.
 
 ## Behavior
-- Read tasks and operations from @state/task-store with the useTasks hook. The
-  application already renders TaskProvider, so this page must not render it.
+- Read tasks and operations from @state/task-store. The application already provides
+  the store, so this page must not provide it again.
 - Add tasks through the form.
 - Toggle and delete tasks through the task results.
 - Keep the search text, status filter and sort direction as view state. They start as an

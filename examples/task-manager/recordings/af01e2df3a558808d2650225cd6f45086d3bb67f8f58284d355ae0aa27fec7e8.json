@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"import styles from \\\"../styles/filter-bar.module.css\\\";\\nimport { type StatusFilter } from \\\"../models/taskView\\\";\\n\\nexport function StatusFilterButtons({ currentStatus, onStatusChange }: { currentStatus: StatusFilter; onStatusChange: (status: StatusFilter) => void; }): React.ReactNode {\\n  return (\\n    <div role=\\\"group\\\" aria-label=\\\"Filter by status\\\" className={styles.group}>\\n      <button\\n        type=\\\"button\\\"\\n        className={`${styles.option} ${currentStatus === \\\"all\\\" ? styles.active : \\\"\\\"}`}\\n        aria-pressed={currentStatus === \\\"all\\\"}\\n        onClick={() => onStatusChange(\\\"all\\\")}\\n      >\\n        All\\n      </button>\\n      <button\\n        type=\\\"button\\\"\\n        className={`${styles.option} ${currentStatus === \\\"pending\\\" ? styles.active : \\\"\\\"}`}\\n        aria-pressed={currentStatus === \\\"pending\\\"}\\n        onClick={() => onStatusChange(\\\"pending\\\")}\\n      >\\n        Pending\\n      </button>\\n      <button\\n        type=\\\"button\\\"\\n        className={`${styles.option} ${currentStatus === \\\"completed\\\" ? styles.active : \\\"\\\"}`}\\n        aria-pressed={currentStatus === \\\"completed\\\"}\\n        onClick={() => onStatusChange(\\\"completed\\\")}\\n      >\\n        Completed\\n      </button>\\n    </div>\\n  );\\n}\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 1199,
-  "output_tokens": 325,
-  "duration_ms": 42053,
-  "retries": 0
-}

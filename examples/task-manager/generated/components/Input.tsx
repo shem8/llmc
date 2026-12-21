@@ -1,16 +1,21 @@
 import React from "react";
 import styles from "../styles/input.module.css";
 
-export function Input(props: {
+export function Input({
+  id,
+  label,
+  value,
+  type,
+  error,
+  onChange,
+}: {
   id: string;
   label: string;
   value: string;
-  onChange: (value: string) => void;
   type: "text" | "search";
   error: string | null;
+  onChange: (newValue: string) => void;
 }): React.ReactNode {
-  const { id, label, value, onChange, type, error } = props;
-
   return (
     <div className={styles.field}>
       <label htmlFor={id} className={styles.label}>

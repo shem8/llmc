@@ -1,9 +1,8 @@
 # Input
 
-A labelled single-line text input, styled with @styles/input. It receives an id, a label,
-the current value,
-onChange, a type, which is "text" or "search", and an error message, which is null when
-there is no error.
+A labelled single-line text input. It receives an id, a label, the current value, a
+type, which is "text" or "search", and an error message, which is null when there is no
+error. It reports each change of the text.
 
 ## Layout
 - A wrapper element.
@@ -13,7 +12,7 @@ there is no error.
   formed by the input id followed by "-error". Otherwise render no paragraph.
 
 ## Behavior
-- Changing the text calls onChange with the new value.
+- Changing the text reports the new value.
 
 ## Accessibility
 - Set aria-invalid to true when there is an error and to false otherwise.
