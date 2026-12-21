@@ -1,13 +1,9 @@
----
-exports: [TaskProvider, useTasks, TaskStore]
----
-# Task Store
-
 Share the tasks between pages.
 
 ## What it provides
-- TaskProvider makes the tasks available to the part of the application inside it.
-- useTasks returns a TaskStore, with:
+- `TaskProvider` makes the tasks available to the part of the application inside it.
+- `useTasks` returns the TaskStore.
+- `TaskStore` holds:
   - tasks, the list of @models/task values
   - addTask, which adds a task from a title and a description
   - toggleTask, which switches a task between pending and completed, by its ID

@@ -1,12 +1,12 @@
 import { type Task } from "../models/task";
 
-export function parseTasks(jsonText: string | null): Task[] {
-  if (jsonText === null) {
+export function parseTasks(taskText: string | null): Task[] {
+  if (taskText === null) {
     return [];
   }
 
   try {
-    const tasks = JSON.parse(jsonText);
+    const tasks = JSON.parse(taskText);
 
     if (!Array.isArray(tasks)) {
       return [];
@@ -26,7 +26,7 @@ export function parseTasks(jsonText: string | null): Task[] {
     })
       ? tasks
       : [];
-  } catch {
+  } catch (e) {
     return [];
   }
 }

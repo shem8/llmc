@@ -1,8 +1,3 @@
----
-exports: [Statistics]
----
-# Statistics
-
 Statistics summarize a list of tasks:
 - total: number
 - completed: number

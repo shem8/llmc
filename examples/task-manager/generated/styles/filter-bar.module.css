@@ -3,8 +3,6 @@
   flex-wrap: wrap;
   align-items: flex-end;
   gap: var(--space-sm);
-  background-color: var(--color-background);
-  padding: var(--space-sm);
 }
 
 .bar > :first-child {
@@ -19,16 +17,15 @@
 
 .option,
 .sort {
-  background-color: var(--color-surface);
+  background-color: var(--color-background);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-small);
   padding: var(--space-xs) var(--space-sm);
   cursor: pointer;
-  transition:
-    border-color 0.2s,
-    background-color 0.2s,
-    color 0.2s;
+  outline: none;
 }
 
 .option:hover,
@@ -36,13 +33,14 @@
   border-color: var(--color-primary);
 }
 
-.option.active {
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
 .option:focus-visible,
 .sort:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+.option.active,
+.sort.active {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
 }

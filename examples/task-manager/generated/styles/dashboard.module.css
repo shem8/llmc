@@ -7,7 +7,7 @@
   gap: var(--space-md);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 760px) {
   .page {
     padding: var(--space-md);
     gap: var(--space-sm);

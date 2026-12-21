@@ -1,5 +1,3 @@
-# Task Card
-
 Display an individual task. It receives a
 @models/task, and reports by task ID when the task is toggled or deleted.
 

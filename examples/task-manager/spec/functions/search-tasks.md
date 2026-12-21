@@ -1,5 +1,3 @@
-# Search Tasks
-
 Take a list of @models/task values and a search query, and return the tasks whose title
 contains the query, in their original order.
 - Ignore upper and lower case.

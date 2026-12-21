@@ -1,5 +1,3 @@
-# Input
-
 A labelled single-line text input. It receives an id, a label, the current value, a
 type, which is "text" or "search", and an error message, which is null when there is no
 error. It reports each change of the text.

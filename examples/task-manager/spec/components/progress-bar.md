@@ -1,5 +1,3 @@
-# Progress Bar
-
 Show a completion percentage. It receives the
 percentage, from 0 to 100, as value, and a label.
 - A wrapper element.

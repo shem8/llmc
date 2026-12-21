@@ -59,6 +59,10 @@ select option:checked{background:var(--pen);color:var(--deep)}}
 .result.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.pair pre{white-space:pre-wrap;overflow-wrap:anywhere}
 pre.framed{border:1px solid var(--line);border-radius:16px;padding:18px 22px}
 .doc{background:var(--tint);border-radius:16px;padding:24px 28px;font-size:17px;line-height:1.55}.doc p,.doc ul{margin:0 0 12px}.doc ul{padding-left:20px;list-style:disc}.doc li{margin-bottom:4px}
+.doc li.sub{margin-left:20px;list-style:circle}.doc code{background:#fff;border-radius:4px;padding:0 4px}
+.file-pick{font:500 18px/1.2 "Host Grotesk",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 34px 6px 12px;max-width:100%;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2352695f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.file-pick:hover{border-color:var(--soft)}.pick{margin-bottom:12px}.pair h3{min-height:38px;display:flex;align-items:center;margin-bottom:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .doc h4{font-size:15px;font-weight:700;margin:20px 0 6px}.doc mark{background:var(--pen);color:var(--deep);border-radius:4px;padding:0 3px}
 @media(max-width:860px){.result.pair{grid-template-columns:minmax(0,1fr)}}
 .result h3{font-size:18px;font-weight:500;color:var(--soft);letter-spacing:0;margin-bottom:16px}

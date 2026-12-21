@@ -50,7 +50,7 @@ export function FilterBar({
         onChange={handleSearchChange}
       />
       <StatusFilterButtons currentStatus={status} onChange={handleStatusChange} />
-      <button type="button" className={styles.sort} onClick={handleSortChange}>
+      <button className={styles.sort} type="button" onClick={handleSortChange}>
         {sortDirection === "newest" ? "Newest first" : "Oldest first"}
       </button>
     </div>

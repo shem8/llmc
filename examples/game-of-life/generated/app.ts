@@ -38,7 +38,6 @@ Size must be between 5 and 30.`;
   }
 
   const grid = placePattern(patternName, size);
-
   if (!grid) {
     return `Failed to place pattern: ${patternName}`;
   }
@@ -50,11 +49,9 @@ Size must be between 5 and 30.`;
     const aliveCount = currentGrid.flat().filter((cell) => cell).length;
     result.push(`Generation ${i}: ${aliveCount} alive`);
     result.push(drawGrid(currentGrid));
-    if (i < steps) {
-      result.push("");
-    }
+    result.push("");
     currentGrid = nextGeneration(currentGrid);
   }
 
-  return result.join("\n");
+  return result.join("\n").trim();
 }

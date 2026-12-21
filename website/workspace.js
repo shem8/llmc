@@ -32,8 +32,11 @@ function output(path, text) {
   const id = field("id") ?? path.replace(/\.md$/, "");
   const kind = field("type") ?? kindOf(id);
   const list = (name) => (head.match(new RegExp(`^${name}:\\s*\\[([^\\]]*)\\]`, "m"))?.[1] ?? "").split(",").map((n) => n.trim()).filter(Boolean);
-  const exports = list("exports");
-  const body = text.replace(/^---\n[\s\S]*?\n---(\n|$)/, "").replace(/```[\s\S]*?```|`[^`\n]*`/g, "");
+  const raw = text.replace(/^---\n[\s\S]*?\n---(\n|$)/, "");
+  // A line, or a bullet that is not nested, that starts with a name in code font declares it.
+  const declared = [...new Set([...raw.replace(/```[\s\S]*?```/g, "").matchAll(/^ ?(?:[-*+] )?`([A-Za-z_$][\w$]*|--[A-Za-z0-9-]+)`/gm)].map((m) => m[1]))];
+  const exports = head.match(/^exports:/m) ? list("exports") : ["test", "app"].includes(kind) ? [] : declared;
+  const body = raw.replace(/```[\s\S]*?```|`[^`\n]*`/g, "");
   const mentioned = [...body.matchAll(/(?<![\w.@\/-])@((?:models|functions|state|components|pages|styles|tests)\/[a-z0-9\/-]*[a-z0-9]|app)(?![\w-])/g)].map((m) => m[1]);
   const imports = [...list("imports"), ...mentioned];
   const slash = id.lastIndexOf("/"), dir = slash < 0 ? "" : id.slice(0, slash + 1), name = id.slice(slash + 1);

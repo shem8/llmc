@@ -1,5 +1,3 @@
-# Dashboard Header
-
 Show the page title and the overall progress, styled with @styles/dashboard. It receives
 only the statistics, a value of @models/statistics. Show these elements directly, without
 a wrapper element:

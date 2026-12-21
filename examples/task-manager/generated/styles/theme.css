@@ -1,23 +1,26 @@
 :root {
   --color-background: #f4f5f7;
-  --color-surface: #ffffff;
+  --color-surface: white;
   --color-border: #d9dce3;
   --color-text: #1c2130;
   --color-text-secondary: #5a6275;
   --color-primary: #3454d1;
-  --color-primary-hover: #2a42b3;
-  --color-on-primary: #ffffff;
+  --color-primary-hover: #2a43b0;
+  --color-on-primary: white;
   --color-success: #1f7a4d;
   --color-danger: #b3261e;
-  --color-danger-hover: #8a1f15;
+  --color-danger-hover: #8c1d15;
   --color-focus: #7b93f5;
+
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 32px;
+
   --radius-sm: 4px;
   --radius-md: 8px;
+
   --font-family:
     system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
     Arial, sans-serif;

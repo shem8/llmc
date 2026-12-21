@@ -1,5 +1,3 @@
-# Filter Bar
-
 Controls that decide which tasks are shown, and in which order. It receives the search
 text, the status filter and the sort direction, typed as in @models/task-view, and
 reports changes to each of them.

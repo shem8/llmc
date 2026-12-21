@@ -1,5 +1,3 @@
-# Next Generation
-
 The rules of life. It takes a @models/grid and returns the next generation, a new grid
 of the same size:
 - A live cell with two or three live neighbors stays alive.

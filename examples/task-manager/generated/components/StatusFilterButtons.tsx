@@ -12,25 +12,35 @@ export function StatusFilterButtons({
     <div role="group" aria-label="Filter by status" className={styles.group}>
       <button
         type="button"
-        className={`${styles.option} ${currentStatus === "all" ? styles.active : ""}`}
         aria-pressed={currentStatus === "all"}
         onClick={() => onChange("all")}
+        className={
+          currentStatus === "all" ? `${styles.option} ${styles.active}` : styles.option
+        }
       >
         All
       </button>
       <button
         type="button"
-        className={`${styles.option} ${currentStatus === "pending" ? styles.active : ""}`}
         aria-pressed={currentStatus === "pending"}
         onClick={() => onChange("pending")}
+        className={
+          currentStatus === "pending"
+            ? `${styles.option} ${styles.active}`
+            : styles.option
+        }
       >
         Pending
       </button>
       <button
         type="button"
-        className={`${styles.option} ${currentStatus === "completed" ? styles.active : ""}`}
         aria-pressed={currentStatus === "completed"}
         onClick={() => onChange("completed")}
+        className={
+          currentStatus === "completed"
+            ? `${styles.option} ${styles.active}`
+            : styles.option
+        }
       >
         Completed
       </button>

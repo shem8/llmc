@@ -30,13 +30,14 @@ export function placePattern(patternName: string, size: number): Grid | null {
     ],
   };
 
-  if (!patterns[patternName]) {
+  const pattern = patterns[patternName];
+  if (!pattern) {
     return null;
   }
 
   const grid: Grid = Array.from({ length: size }, () => Array(size).fill(false));
 
-  for (const [row, col] of patterns[patternName]) {
+  for (const [row, col] of pattern) {
     if (row + 1 < size && col + 1 < size) {
       grid[row + 1][col + 1] = true;
     }

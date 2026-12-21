@@ -1,5 +1,3 @@
-# Task Card Tests
-
 Test @components/task-card. Use a pending @models/task with the id "a" and the title
 "Write tests". Verify:
 - The title is shown as a level-three heading.

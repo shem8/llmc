@@ -1,5 +1,3 @@
-# Create Task
-
 Take an ID, a title, a description and a creation time, in that order, and return a new
 pending @models/task.
 - The ID and the creation time become id and createdAt unchanged.

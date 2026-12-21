@@ -5,8 +5,6 @@ the module and the file it becomes, and the body describes it in plain English. 
 `@` and another module's ID in the body imports that module.
 
 ```markdown
-# Calculate Task Completion Progress
-
 Take a list of @models/task values and return the percentage of them whose status is
 completed.
 - Return zero if the list is empty.
@@ -20,20 +18,33 @@ This is `spec/functions/calculate-progress.md`. It becomes
 
 The folder gives the module type, and the file name gives the output and the export:
 
-| File | Type | Output | Export, when not listed |
+| File | Type | Output | Export, when the body names none |
 |---|---|---|---|
-| `models/task-view.md` | `model` | `models/taskView.ts` | none; list the types |
+| `models/task-view.md` | `model` | `models/taskView.ts` | the type `TaskView` |
 | `functions/filter-tasks.md` | `function` | `functions/filterTasks.ts` | `filterTasks` |
-| `state/task-store.md` | `state` | `state/TaskStore.tsx` | none; list the names |
+| `state/task-store.md` | `state` | `state/TaskStore.tsx` | none; name them in the body |
 | `components/task-card.md` | `component` | `components/TaskCard.tsx` | `TaskCard` |
 | `pages/dashboard.md` | `page` | `pages/Dashboard.tsx` | `Dashboard` |
 | `app.md` | `app` | `App.tsx` | `App` |
 | `styles/task-card.md` | `style` | `styles/task-card.module.css`, or `styles/task-card.css` when it exports no classes | none |
 | `tests/task-card.md` | `test` | `tests/TaskCard.test.tsx`, or `tests/taskCard.test.ts` when it uses no component, page or state | none |
 
-A function, component or page with one listed export is written to a file named after
-that export, so `exports: [StatusFilterButtons]` in `components/status-filter.md` gives
-`components/StatusFilterButtons.tsx`.
+When a file defines other names, or more than one, the body names them: a line, or a
+bullet that is not nested, that starts with a name in code font declares that export.
+
+```markdown
+`placePattern` takes a pattern name and a size, and returns a grid.
+
+`patternNames` gives the names of the patterns, as a list of strings.
+```
+
+The classes of a stylesheet and the custom properties of a theme are named the same way,
+one bullet each, such as `` - `card`: a white panel with a grey border. `` A name in code
+font anywhere else in a line is ordinary text.
+
+A function, component or page with one export is written to a file named after that
+export, so a `components/status-filter.md` that starts with "`StatusFilterButtons`
+chooses…" gives `components/StatusFilterButtons.tsx`.
 
 ## Using other modules
 
@@ -59,18 +70,18 @@ stylesheet only when it has a different name, as in "styled with @styles/dashboa
 ## The header
 
 A header between `---` lines is needed only for what the file's place and the body don't
-give, usually the exports of a model, a state module or a stylesheet:
+give, such as an exact contract or a guarantee:
 
 ```markdown
 ---
-exports: [Task, TaskStatus]
+guarantees: [The result is between 0 and 100.]
 ---
 ```
 
 | Field | Meaning |
 |---|---|
 | `imports` | Modules to import besides those the body mentions, as a list of IDs such as `[models/task]` |
-| `exports` | The names other modules can use: the types of a model, the names a state module provides, the classes of a stylesheet, or the custom properties of a theme. Leave it out when the module exports one name that follows from the file name |
+| `exports` | The names other modules can use, instead of those the body names. Needed only for exact contracts |
 | `guarantees` | Behavior that consumers may rely on. Part of the public interface |
 | `allow` | Exceptions to the defaults. The only one is `inline-styles` |
 | `externals` | Narrows or requests external packages. Must be a subset of `compiler.toml` |

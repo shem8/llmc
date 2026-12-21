@@ -1,5 +1,3 @@
-# Dashboard Page
-
 Display and manage the user's tasks. It receives nothing.
 
 ## Layout

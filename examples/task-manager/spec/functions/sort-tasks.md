@@ -1,5 +1,3 @@
-# Sort Tasks
-
 Take a list of @models/task values and a SortDirection from @models/task-view, and return
 a new array of the tasks ordered by createdAt.
 - "newest" puts the most recently created task first: a task created in 2026 comes before

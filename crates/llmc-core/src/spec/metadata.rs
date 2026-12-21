@@ -123,6 +123,9 @@ pub(crate) struct RawMetadata {
     allow: Vec<String>,
     #[serde(default)]
     externals: Option<Vec<String>>,
+    /// Names the body declares, used when there is no `exports` field.
+    #[serde(skip)]
+    declared: Vec<String>,
 }
 
 /// An export is a bare name, or a full contract with an exact TypeScript shape.
@@ -143,6 +146,11 @@ impl RawMetadata {
         }
     }
 
+    /// Exports the body declares by starting a line with their name in code font.
+    pub(crate) fn declare(&mut self, names: Vec<String>) {
+        self.declared = names;
+    }
+
     /// Fill in what the file leaves out. `default_id` is the file's path below
     /// the specification directory, without `.md`.
     pub(crate) fn resolve(self, default_id: &str) -> Result<Metadata, String> {
@@ -159,7 +167,14 @@ impl RawMetadata {
                 )
             })?,
         };
-        let exports: Vec<ExportContract> = match self.exports {
+        let listed = match self.exports {
+            Some(list) => Some(list),
+            None if !self.declared.is_empty() && !matches!(kind, ModuleKind::Test | ModuleKind::App) => {
+                Some(self.declared.into_iter().map(RawExport::Name).collect())
+            }
+            None => None,
+        };
+        let exports: Vec<ExportContract> = match listed {
             Some(list) => list
                 .into_iter()
                 .map(|e| match e {

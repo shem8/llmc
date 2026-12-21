@@ -1,5 +1,3 @@
-# Calculate Task Completion Progress
-
 Take a list of @models/task values and return the percentage of them whose status is
 completed.
 - Return zero if the list is empty.

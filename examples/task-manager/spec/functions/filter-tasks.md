@@ -1,5 +1,3 @@
-# Filter Tasks
-
 Take a list of @models/task values and a StatusFilter from @models/task-view, and return
 the tasks that match the filter, in their original order.
 - The filter "all" returns every task.

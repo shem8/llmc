@@ -1,5 +1,3 @@
-# Global Styles
-
 - For every element, padding and borders count inside its width and height, and the font
   is the page's font.
 - The page has no margin around it, uses the background, text color and font of

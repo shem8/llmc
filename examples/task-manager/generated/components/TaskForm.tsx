@@ -9,8 +9,8 @@ export function TaskForm({
 }: {
   onSubmit: (title: string, description: string) => void;
 }): React.ReactNode {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
+  const [title, setTitle] = useState<string>("");
+  const [description, setDescription] = useState<string>("");
   const [titleError, setTitleError] = useState<string | null>(null);
 
   const handleTitleChange = (newValue: string) => {
@@ -18,7 +18,7 @@ export function TaskForm({
     setTitleError(null);
   };
 
-  const handleSubmit = (event: React.FormEvent) => {
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const error = validateTask(title);
     if (error) {

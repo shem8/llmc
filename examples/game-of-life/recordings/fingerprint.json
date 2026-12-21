@@ -9,5 +9,5 @@
   "os": "macos",
   "architecture": "aarch64",
   "hardware": "Apple M1 Pro",
-  "execution_backend": "unknown"
+  "execution_backend": "100% GPU"
 }

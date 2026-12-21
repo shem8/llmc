@@ -48,6 +48,42 @@ pub(crate) fn mentions(body: &str) -> Vec<String> {
     found
 }
 
+/// Names the body declares as exports, in order: a line, or a bullet that is not
+/// nested, that starts with a name in code font, such as `` `placePattern` takes a
+/// name `` or `` - `card`: the card itself ``. A name is a TypeScript identifier or a
+/// CSS custom property.
+pub(crate) fn declared(body: &str) -> Vec<String> {
+    let mut found: Vec<String> = Vec::new();
+    let mut fenced = false;
+    for line in body.lines() {
+        let t = line.trim_start();
+        if t.starts_with("```") || t.starts_with("~~~") {
+            fenced = !fenced;
+            continue;
+        }
+        if fenced || line.len() - t.len() > 1 {
+            continue;
+        }
+        let t = t.strip_prefix("- ").or_else(|| t.strip_prefix("* ")).or_else(|| t.strip_prefix("+ ")).unwrap_or(t);
+        let Some(rest) = t.strip_prefix('`') else { continue };
+        let Some((name, _)) = rest.split_once('`') else { continue };
+        if is_name(name) && !found.iter().any(|f| f == name) {
+            found.push(name.to_string());
+        }
+    }
+    found
+}
+
+fn is_name(s: &str) -> bool {
+    let identifier = |s: &str| {
+        s.chars().next().is_some_and(|c| c.is_ascii_alphabetic() || matches!(c, '_' | '$'))
+            && s.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '$'))
+    };
+    let property =
+        |s: &str| s.strip_prefix("--").is_some_and(|p| !p.is_empty() && p.chars().all(|c| c.is_ascii_alphanumeric() || c == '-'));
+    identifier(s) || property(s)
+}
+
 fn is_word(c: char) -> bool {
     c.is_alphanumeric() || matches!(c, '_' | '-' | '.' | '@' | '/')
 }
@@ -55,6 +91,12 @@ fn is_word(c: char) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn lines_that_start_with_a_name_in_code_font_declare_it() {
+        let body = "`placePattern` takes a name.\n- `card`: the card.\n- `--color-text`: dark navy.\n  - `nested` is not one.\nThe `middle` is not one.\n`two words` is not one.\n```\n`fenced`\n```\n`card` again.";
+        assert_eq!(declared(body), ["placePattern", "card", "--color-text"]);
+    }
 
     #[test]
     fn finds_mentions_of_spec_folders() {

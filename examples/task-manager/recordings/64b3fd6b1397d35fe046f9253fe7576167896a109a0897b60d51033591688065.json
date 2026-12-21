@@ -1,0 +1,7 @@
+{
+  "content": "{\n  \"code\": \".navbar {\\n  background-color: var(--color-surface);\\n  border-bottom: 1px solid var(--color-border);\\n  display: flex;\\n  justify-content: space-between;\\n  align-items: center;\\n  padding: var(--space-md);\\n}\\n\\n.brand {\\n  font-weight: bold;\\n  font-size: var(--font-size-large);\\n}\\n\\n.links {\\n  display: flex;\\n  gap: var(--space-sm);\\n}\\n\\n.link {\\n  font-weight: bold;\\n  color: var(--color-text-secondary);\\n  text-decoration: none;\\n  border-radius: var(--radius-sm);\\n  padding: var(--space-xs) var(--space-sm);\\n  transition: color 0.2s;\\n}\\n\\n.link:hover {\\n  color: var(--color-text);\\n}\\n\\n.link:focus-visible {\\n  outline: 2px solid var(--color-focus);\\n  outline-offset: 2px;\\n}\\n\\n.active {\\n  color: var(--color-primary);\\n}\\n\"\n  , \"status\": \"success\"\n}",
+  "prompt_tokens": 1270,
+  "output_tokens": 248,
+  "duration_ms": 34068,
+  "retries": 0
+}

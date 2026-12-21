@@ -1,5 +1,3 @@
-# Statistics Card
-
 Show one labelled figure. It receives a label and a
 value, both as text.
 - A wrapper element.

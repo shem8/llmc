@@ -1,5 +1,3 @@
-# Global Styles
-
 Use the values of @styles/theme.
 
 - The size of every element includes its padding and border.

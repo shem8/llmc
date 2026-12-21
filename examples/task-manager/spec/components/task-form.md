@@ -1,5 +1,3 @@
-# Task Form
-
 A form for creating a task. It reports each new task, as a title and a description, to
 the page that uses it.
 

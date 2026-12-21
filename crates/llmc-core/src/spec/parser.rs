@@ -39,6 +39,7 @@ pub fn parse_as(path: &str, default_id: &str, text: &str) -> Result<Specificatio
     })?;
     let mut raw = raw;
     raw.mention(super::mentions::mentions(body));
+    raw.declare(super::mentions::declared(body));
     let metadata = raw.resolve(default_id).map_err(fail)?;
     let body = body.lines().map(str::trim_end).collect::<Vec<_>>().join("\n").trim().to_string();
     if body.is_empty() {

@@ -1,5 +1,3 @@
-# Statistics Page
-
 Summarize the user's progress. It receives nothing.
 
 ## Layout

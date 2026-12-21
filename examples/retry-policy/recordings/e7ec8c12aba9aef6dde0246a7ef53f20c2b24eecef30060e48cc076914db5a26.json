@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"import { retryDelay } from \\\"./functions/retryDelay\\\";\\nimport \\\"./styles/global.css\\\";\\n\\nexport function App() {\\n  const retryItems: React.ReactNode[] = [];\\n\\n  for (let retryNumber = 1; ; retryNumber++) {\\n    const delay = retryDelay(retryNumber);\\n    if (delay === null) {\\n      break;\\n    }\\n    retryItems.push(<li key={retryNumber}>Wait {delay} ms</li>);\\n  }\\n\\n  return (\\n    <main>\\n      <h1>Retry policy</h1>\\n      <ol>{retryItems}</ol>\\n      <p>Then give up.</p>\\n    </main>\\n  );\\n}\\n\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 921,
-  "output_tokens": 182,
-  "duration_ms": 25691,
-  "retries": 0
-}

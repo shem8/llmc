@@ -1,5 +1,3 @@
-# Life
-
 Conway's Game of Life in the terminal. It is used as `life PATTERN [--steps N] [--size N]`:
 - PATTERN is one of the names of @functions/patterns.
 - --steps is how many generations follow the start. It is 4 unless given, from 0 to 20.
@@ -9,7 +7,9 @@ It prints the generations one after another, starting with generation 0. Each ge
 comes from the one before with @functions/next-generation, and is printed as:
 - the line "Generation N: A alive", where A is the number of live cells
 - the board, drawn with @functions/draw-grid
-- an empty line, except after the last generation
+
+One empty line separates each generation from the next, and the text ends with the last
+board.
 
 Without a pattern it prints how to use it and the pattern names. For an unknown pattern,
 or a number that is missing or out of range, it says what is wrong and what to type

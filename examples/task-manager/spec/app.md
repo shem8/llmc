@@ -1,5 +1,3 @@
-# Task Manager Application
-
 Include the styles of @styles/theme, then those of @styles/global.
 
 Routes:

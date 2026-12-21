@@ -1,4 +1,4 @@
-import React from "react";
+import type * as React from "react";
 import styles from "../styles/statistics-card.module.css";
 
 export function StatisticsCard(props: {

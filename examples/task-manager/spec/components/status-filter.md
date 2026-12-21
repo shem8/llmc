@@ -1,9 +1,4 @@
----
-exports: [StatusFilterButtons]
----
-# Status Filter
-
-Choose which tasks are shown by their status, styled with @styles/filter-bar. It receives
+`StatusFilterButtons` chooses which tasks are shown by their status, styled with @styles/filter-bar. It receives
 the current status, a status filter from @models/task-view, and reports the chosen status.
 - The buttons sit in a group of their own, not in the whole bar: a wrapper element with the
   role "group" and the aria-label "Filter by status".

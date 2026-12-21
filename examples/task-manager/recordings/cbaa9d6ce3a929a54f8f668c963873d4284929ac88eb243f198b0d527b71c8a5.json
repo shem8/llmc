@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"import styles from \\\"../styles/dashboard.module.css\\\";\\nimport { type Statistics } from \\\"../models/statistics\\\";\\nimport { ProgressBar } from \\\"./ProgressBar\\\";\\nimport type * as React from \\\"react\\\";\\n\\nexport function DashboardHeader({ statistics }: { statistics: Statistics }): React.ReactNode {\\n  return (\\n    <>\\n      <h1>My Tasks</h1>\\n      <p className={styles.summary}>{statistics.completed} of {statistics.total} tasks completed</p>\\n      <ProgressBar value={statistics.completionPercentage} label=\\\"Completion\\\" />\\n    </>\\n  );\\n}\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 1276,
-  "output_tokens": 148,
-  "duration_ms": 24700,
-  "retries": 0
-}

@@ -2,20 +2,24 @@ import { retryDelay } from "./functions/retryDelay";
 import "./styles/global.css";
 
 export function App() {
-  const retryItems: React.ReactNode[] = [];
+  const retryDelays = [];
+  let retryCount = 1;
+  let delay = retryDelay(retryCount);
 
-  for (let retryNumber = 1; ; retryNumber++) {
-    const delay = retryDelay(retryNumber);
-    if (delay === null) {
-      break;
-    }
-    retryItems.push(<li key={retryNumber}>Wait {delay} ms</li>);
+  while (delay !== null) {
+    retryDelays.push(delay);
+    retryCount++;
+    delay = retryDelay(retryCount);
   }
 
   return (
     <main>
       <h1>Retry policy</h1>
-      <ol>{retryItems}</ol>
+      <ol>
+        {retryDelays.map((delay, index) => (
+          <li key={index}>Wait {delay} ms</li>
+        ))}
+      </ol>
       <p>Then give up.</p>
     </main>
   );

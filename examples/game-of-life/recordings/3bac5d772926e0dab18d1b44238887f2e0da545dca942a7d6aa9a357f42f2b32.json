@@ -1,0 +1,7 @@
+{
+  "content": "{\n  \"code\": \"import { type Grid } from \\\"../models/grid\\\";\\n\\nexport function nextGeneration(grid: Grid): Grid {\\n  const rows = grid.length;\\n  const cols = grid[0].length;\\n  const newGrid: Grid = Array.from({ length: rows }, () => Array(cols).fill(false));\\n\\n  for (let i = 0; i < rows; i++) {\\n    for (let j = 0; j < cols; j++) {\\n      const liveNeighbors = countLiveNeighbors(grid, i, j);\\n\\n      if (grid[i][j]) {\\n        if (liveNeighbors === 2 || liveNeighbors === 3) {\\n          newGrid[i][j] = true;\\n        }\\n      } else {\\n        if (liveNeighbors === 3) {\\n          newGrid[i][j] = true;\\n        }\\n      }\\n    }\\n  }\\n\\n  return newGrid;\\n}\\n\\nfunction countLiveNeighbors(grid: Grid, row: number, col: number): number {\\n  let count = 0;\\n  const rows = grid.length;\\n  const cols = grid[0].length;\\n\\n  for (let i = -1; i <= 1; i++) {\\n    for (let j = -1; j <= 1; j++) {\\n      if (i === 0 && j === 0) continue;\\n\\n      const newRow = row + i;\\n      const newCol = col + j;\\n\\n      if (newRow >= 0 && newRow < rows && newCol >= 0 && newCol < cols) {\\n        if (grid[newRow][newCol]) {\\n          count++;\\n        }\\n      }\\n    }\\n  }\\n\\n  return count;\\n}\"\n  , \"status\": \"success\"\n}",
+  "prompt_tokens": 746,
+  "output_tokens": 407,
+  "duration_ms": 44340,
+  "retries": 0
+}

@@ -1,5 +1,3 @@
-# Toggle Task
-
 Take a @models/task and the current time as an ISO 8601 string, and return a copy of the
 task with
 the opposite status.

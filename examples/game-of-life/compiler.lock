@@ -3,7 +3,7 @@ lockfile_version = 1
 
 [compiler]
 version = "0.1.0"
-binary_digest = "sha256:7771bf0b2e4ed446af7cbc958267b451ad8c61e3f25be23fdfac89178e9576f3"
+binary_digest = "sha256:6a54346f8fedc13d673d895cff2659c0092d7d4f50bac23fe9187d7d02985434"
 prompt_digest = "sha256:778c84d48b5d5dac1dd1feaa27b57d7311dc883fe9e8ce4cda9da52309aef84e"
 language_version = 1
 pipeline_revision = 1
@@ -19,7 +19,7 @@ template_digest = "sha256:826ca63bccd76232f5aeaf0dd85d79e7747f6cf312e9ec469a4696
 os = "macos"
 architecture = "aarch64"
 hardware = "Apple M1 Pro"
-execution_backend = "unknown"
+execution_backend = "100% GPU"
 
 [inference]
 model = "qwen2.5-coder:14b"

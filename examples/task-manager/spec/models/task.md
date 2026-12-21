@@ -1,9 +1,4 @@
----
-exports: [Task, TaskStatus]
----
-# Task
-
-A task contains:
+`Task` contains:
 - id: string
 - title: string
 - description: string
@@ -11,5 +6,5 @@ A task contains:
 - createdAt: string, an ISO 8601 timestamp
 - completedAt: string or null, an ISO 8601 timestamp when completed
 
-TaskStatus is one of "pending" or "completed".
+`TaskStatus` is one of "pending" or "completed".
 All properties are required.

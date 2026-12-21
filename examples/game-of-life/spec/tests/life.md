@@ -1,5 +1,3 @@
-# Life Tests
-
 Test @app by calling it with these arguments:
 - "glider", "--steps", "1", "--size", "5": it returns exactly these lines, joined by line
   breaks: "Generation 0: 5 alive", "·····", "··█··", "···█·", "·███·", "·····", "",

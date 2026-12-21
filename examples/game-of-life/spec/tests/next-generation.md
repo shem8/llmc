@@ -1,5 +1,3 @@
-# Next Generation Tests
-
 Test @functions/next-generation. Make each starting grid with placePattern from
 @functions/patterns, and check the result by drawing it with @functions/draw-grid:
 - The "blinker" pattern on a 5 by 5 grid: call nextGeneration once. The whole drawing of the result is

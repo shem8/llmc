@@ -1,5 +1,3 @@
-# Task Results
-
 Show the tasks that match the current search and filter. It receives the
 matching tasks, the total number of all tasks, and reports by task ID when a task is
 toggled or deleted. Each task is a @models/task.

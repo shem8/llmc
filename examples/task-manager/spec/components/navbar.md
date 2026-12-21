@@ -1,5 +1,3 @@
-# Navigation Bar
-
 Navigation shown on every page. It receives nothing.
 - A header element.
 - A span with the text "Task Manager".

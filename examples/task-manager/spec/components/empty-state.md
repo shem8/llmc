@@ -1,5 +1,3 @@
-# Empty State
-
 Explain that there is nothing to show. It receives a
 title and a message.
 - A wrapper element with the role "status".

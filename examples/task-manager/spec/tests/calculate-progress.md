@@ -1,5 +1,3 @@
-# Completion Progress Tests
-
 Test @functions/calculate-progress, with lists of @models/task values. Verify:
 - Empty list returns zero.
 - Three completed tasks out of four return 75.

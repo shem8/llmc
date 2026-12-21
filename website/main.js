@@ -156,21 +156,46 @@
   new MutationObserver(refresh).observe(document.documentElement, { attributeFilter: ["data-theme"] });
   Promise.all([document.fonts.load('700 100px "Host Grotesk"'), document.fonts.load("500 11px Recursive")]).then(refresh, () => {});
 
-  // The task manager: one spec, shown as the document it is, and the component compiled from it.
-  const doc = $("#app-spec");
-  let list = null;
-  for (const line of APP.spec.split("\n")) {
-    if (!line.trim()) { list = null; continue; }
-    const el = document.createElement(line.startsWith("## ") ? "h4" : line.startsWith("- ") ? "li" : "p");
-    const text = line.replace(/^(## |- )/, "");
-    for (const [i, part] of text.split(/(@[a-z]+\/[a-z-]+)/).entries()) {
-      if (i % 2) { const m = document.createElement("mark"); m.textContent = part; el.append(m); } else el.append(part);
+  // The task manager: a spec, shown as the document it is, and the file compiled from it.
+  const doc = $("#app-spec"), pick = $("#app-file");
+  // Text with its @ mentions highlighted and its `code` in code font.
+  const inline = (el, text) => {
+    for (const [i, part] of text.split(/(@[a-z]+\/[a-z-]+|`[^`]+`)/).entries()) {
+      if (!(i % 2)) { el.append(part); continue; }
+      const m = document.createElement(part.startsWith("@") ? "mark" : "code");
+      m.textContent = part.startsWith("@") ? part : part.slice(1, -1);
+      el.append(m);
     }
-    if (el.tagName === "LI") { if (!list) { list = document.createElement("ul"); doc.append(list); } list.append(el); }
-    else if (el.tagName === "P" && doc.lastElementChild?.tagName === "P" && !list) doc.lastElementChild.append(" ", ...el.childNodes);
-    else { list = null; doc.append(el); }
-  }
-  $("#app-code").textContent = APP.code;
+  };
+  const render = (spec) => {
+    doc.replaceChildren();
+    let list = null, para = null;
+    for (const line of spec.split("\n")) {
+      if (!line.trim()) { list = para = null; continue; }
+      const t = line.trim();
+      if (t.startsWith("## ")) { list = para = null; const h = document.createElement("h4"); inline(h, t.slice(3)); doc.append(h); continue; }
+      if (t.startsWith("- ")) {
+        para = null;
+        if (!list) { list = document.createElement("ul"); doc.append(list); }
+        const li = document.createElement("li"); inline(li, t.slice(2)); list.append(li);
+        if (line.startsWith("  ")) li.className = "sub";
+        continue;
+      }
+      if (list && line.startsWith("  ")) { list.lastElementChild.append(" "); inline(list.lastElementChild, t); continue; }
+      list = null;
+      if (para) { para.append(" "); inline(para, t); continue; }
+      para = document.createElement("p"); inline(para, t); doc.append(para);
+    }
+  };
+  pick.append(...APP.map((f, i) => new Option(`spec/${f.spec}`, i)));
+  const showFile = () => {
+    const f = APP[pick.value];
+    render(f.specText);
+    $("#app-out").textContent = `generated/${f.code}`;
+    $("#app-code").textContent = f.codeText;
+  };
+  pick.addEventListener("change", showFile);
+  showFile();
 
   // The retry policy, running the code LLMC compiled.
   const times = $("#times"), wait = $("#wait"), waits = $("#waits");
