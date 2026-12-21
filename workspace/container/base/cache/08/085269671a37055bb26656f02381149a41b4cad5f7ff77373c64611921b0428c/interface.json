@@ -1,0 +1,11 @@
+{
+  "module_id": "app",
+  "declarations": [
+    {
+      "name": "main",
+      "kind": "value",
+      "text": "export function main(args: string[]): string;"
+    }
+  ],
+  "behavioral_contracts": []
+}

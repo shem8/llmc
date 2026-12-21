@@ -1,0 +1,11 @@
+{
+  "module_id": "models/grid",
+  "declarations": [
+    {
+      "name": "Grid",
+      "kind": "type",
+      "text": "export type Grid = Array<Array<boolean>>;"
+    }
+  ],
+  "behavioral_contracts": []
+}

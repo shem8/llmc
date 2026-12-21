@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"import { describe, expect, it } from \\\"vitest\\\";\\nimport { drawGrid } from \\\"../functions/drawGrid\\\";\\n\\ndescribe(\\\"drawGrid\\\", () => {\\n  it(\\\"draws a grid with live cells at specified positions\\\", () => {\\n    const grid: boolean[][] = [\\n      [true, false, false],\\n      [false, false, true]\\n    ];\\n    const expectedOutput = \\\"█··\\\\n··█\\\";\\n    expect(drawGrid(grid)).toBe(expectedOutput);\\n  });\\n});\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 842,
-  "output_tokens": 140,
-  "duration_ms": 20227,
-  "retries": 0
-}

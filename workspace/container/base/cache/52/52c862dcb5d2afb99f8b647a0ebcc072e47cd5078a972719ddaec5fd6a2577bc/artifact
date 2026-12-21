@@ -1,9 +1,0 @@
-import { type Task } from "../models/task";
-import { type StatusFilter } from "../models/taskView";
-
-export function filterTasks(tasks: Task[], statusFilter: StatusFilter): Task[] {
-  if (statusFilter === "all") {
-    return [...tasks];
-  }
-  return tasks.filter((task) => task.status === statusFilter);
-}

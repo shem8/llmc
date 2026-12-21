@@ -37,21 +37,24 @@ Steps must be between 0 and 20.`;
 Size must be between 5 and 30.`;
   }
 
-  const initialGrid = placePattern(patternName, size);
-  if (!initialGrid) {
+  const grid = placePattern(patternName, size);
+
+  if (!grid) {
     return `Failed to place pattern: ${patternName}`;
   }
 
-  let currentGrid = initialGrid;
-  const generations: string[] = [];
+  let result: string[] = [];
+  let currentGrid = grid;
 
   for (let i = 0; i <= steps; i++) {
     const aliveCount = currentGrid.flat().filter((cell) => cell).length;
-    generations.push(`Generation ${i}: ${aliveCount} alive`);
-    generations.push(drawGrid(currentGrid));
-    generations.push("");
+    result.push(`Generation ${i}: ${aliveCount} alive`);
+    result.push(drawGrid(currentGrid));
+    if (i < steps) {
+      result.push("");
+    }
     currentGrid = nextGeneration(currentGrid);
   }
 
-  return generations.join("\n").trim();
+  return result.join("\n");
 }

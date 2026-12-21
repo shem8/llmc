@@ -1,0 +1,16 @@
+{
+  "key": "sha256:3f08b435ed4ca47a73cd13a3cfbf4199452f993a924329171250f8926fd38217",
+  "module_id": "functions/draw-grid",
+  "output": "functions/drawGrid.ts",
+  "artifact_hash": "sha256:a76e3b047eee01ae3808a7f0089e66b654af91b1c3b9bdb43d385041f41afaf4",
+  "interface_hash": "sha256:ba74273dc9edd542817b09a8e73624adcc1c78a0437fb624b2cbe924d46aec56",
+  "raw_hash": "sha256:3e94e9555b300a41b8a31c6cf00251124162714b1ae9abf4ccfa5ff163cec6cf",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:08337bb80fa2901b8c9c584372dae388263b404414a6621b865c95534248fa19",
+    "request_hash": "sha256:7890965635320e0dbed693d60d1a3b6a1878a8078bff47d9b877cae593e96dfa",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:d3b1d99856b11b553e090854f201b5f7e1b598d649c7687a6cdb0786300689b6"
+  },
+  "validation": "module"
+}

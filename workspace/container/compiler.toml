@@ -1,14 +1,15 @@
 [project]
-name = "Task Manager"
+name = "Game of Life"
+command = "life"
 spec_dir = "spec"
 generated_dir = "generated"
 cache_dir = ".llmc/cache"
 
 [target]
 language = "typescript"
-framework = "react"
+framework = "node"
 strict = true
-styling = "css-modules"
+styling = "none"
 toolchain = "/app/toolchain"
 
 # The model and the settings it runs with. The generated files depend on all of them:
@@ -36,7 +37,7 @@ allow_cycles = false
 incremental = true
 
 [dependencies]
-allowed = ["react", "react-dom", "react-router-dom"]
+allowed = []
 
 [test_dependencies]
-allowed = ["vitest", "react", "@testing-library/react", "@testing-library/user-event"]
+allowed = ["vitest"]

@@ -5,33 +5,42 @@ import { placePattern } from "../functions/patterns";
 
 describe("nextGeneration", () => {
   it("blinker pattern on a 5 by 5 grid", () => {
-    const grid = placePattern("blinker", 5) as boolean[][];
+    const grid = placePattern("blinker", 5);
+    if (!grid) {
+      throw new Error("Failed to place blinker pattern");
+    }
     const next = nextGeneration(grid);
-    const expected = ["··█··", "··█··", "··█··", "·····", "·····"];
-    expect(drawGrid(next)).toEqual(expected.join("\n"));
+    expect(drawGrid(next)).toBe("··█··\n··█··\n··█··\n·····\n·····");
   });
 
   it("block pattern on a 5 by 5 grid", () => {
-    const grid = placePattern("block", 5) as boolean[][];
+    const grid = placePattern("block", 5);
+    if (!grid) {
+      throw new Error("Failed to place block pattern");
+    }
     const next = nextGeneration(grid);
-    const expected = drawGrid(grid);
-    expect(drawGrid(next)).toEqual(expected);
+    expect(drawGrid(next)).toBe(drawGrid(grid));
   });
 
   it("glider pattern on a 6 by 6 grid", () => {
-    const grid = placePattern("glider", 6) as boolean[][];
+    const grid = placePattern("glider", 6);
+    if (!grid) {
+      throw new Error("Failed to place glider pattern");
+    }
     let current = grid;
     for (let i = 0; i < 4; i++) {
       current = nextGeneration(current);
     }
-    const expected = ["······", "······", "···█··", "····█·", "··███·", "······"];
-    expect(drawGrid(current)).toEqual(expected.join("\n"));
+    expect(drawGrid(current)).toBe("······\n······\n···█··\n····█·\n··███·\n······");
   });
 
   it("after nextGeneration, the drawing of the grid passed in is the same as before", () => {
-    const grid = placePattern("blinker", 5) as boolean[][];
+    const grid = placePattern("blinker", 5);
+    if (!grid) {
+      throw new Error("Failed to place blinker pattern");
+    }
     const originalDrawing = drawGrid(grid);
     nextGeneration(grid);
-    expect(drawGrid(grid)).toEqual(originalDrawing);
+    expect(drawGrid(grid)).toBe(originalDrawing);
   });
 });

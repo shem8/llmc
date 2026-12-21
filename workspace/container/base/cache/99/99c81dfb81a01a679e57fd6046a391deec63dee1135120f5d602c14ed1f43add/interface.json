@@ -1,0 +1,16 @@
+{
+  "module_id": "functions/patterns",
+  "declarations": [
+    {
+      "name": "placePattern",
+      "kind": "value",
+      "text": "export function placePattern(name: string, size: number): Grid | null;"
+    },
+    {
+      "name": "patternNames",
+      "kind": "value",
+      "text": "export function patternNames(): string[];"
+    }
+  ],
+  "behavioral_contracts": []
+}

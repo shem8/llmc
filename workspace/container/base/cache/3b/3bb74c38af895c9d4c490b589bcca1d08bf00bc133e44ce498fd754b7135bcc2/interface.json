@@ -1,0 +1,11 @@
+{
+  "module_id": "functions/next-generation",
+  "declarations": [
+    {
+      "name": "nextGeneration",
+      "kind": "value",
+      "text": "export function nextGeneration(grid: Grid): Grid;"
+    }
+  ],
+  "behavioral_contracts": []
+}

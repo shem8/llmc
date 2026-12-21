@@ -1,0 +1,33 @@
+import { type Grid } from "../models/grid";
+
+export function nextGeneration(grid: Grid): Grid {
+  const rows = grid.length;
+  const cols = rows > 0 ? grid[0].length : 0;
+  const newGrid: Grid = Array.from({ length: rows }, () => Array(cols).fill(false));
+
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      let liveNeighbors = 0;
+
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          if (dy === 0 && dx === 0) continue;
+          const ny = y + dy;
+          const nx = x + dx;
+
+          if (ny >= 0 && ny < rows && nx >= 0 && nx < cols && grid[ny][nx]) {
+            liveNeighbors++;
+          }
+        }
+      }
+
+      if (grid[y][x] && (liveNeighbors === 2 || liveNeighbors === 3)) {
+        newGrid[y][x] = true;
+      } else if (!grid[y][x] && liveNeighbors === 3) {
+        newGrid[y][x] = true;
+      }
+    }
+  }
+
+  return newGrid;
+}

@@ -5,10 +5,10 @@ const MONACO = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min";
 const $ = (id) => document.getElementById(id);
 
 const IDEAS = {
-  heading: { path: "components/dashboard-header.md", from: '"My Tasks"', to: '"Today\'s Plan"' },
-  color: { path: "styles/theme.md", from: "Main actions are blue, #3454d1", to: "Main actions are green, #1f7a4d" },
-  sort: { path: "pages/dashboard.md", from: '"all" and "newest"', to: '"all" and "oldest"' },
-  empty: { path: "components/task-results.md", from: '"Add your first task to get started."', to: '"Nothing here yet. What is the first thing on your list?"' },
+  cells: { path: "functions/draw-grid.md", from: 'a live cell as "█" and a dead cell as "·"', to: 'a live cell as "O" and a dead cell as "."' },
+  steps: { path: "app.md", from: "It is 4 unless given", to: "It is 6 unless given" },
+  wrap: { path: "functions/next-generation.md", from: "Cells beyond the edge count as\ndead.", to: "The board wraps around: the\ncells beyond an edge are those on the opposite edge." },
+  toad: { path: "functions/patterns.md", from: "(2,3), (3,2), (3,3)\n", to: "(2,3), (3,2), (3,3)\n- toad, two rows of three that shift back and forth: (0,1), (0,2), (0,3), (1,0), (1,1), (1,2)\n" },
 };
 
 let monaco = null;
@@ -17,7 +17,7 @@ let current = null; // "spec/<path>" or "generated/<path>" of the open file
 let generated = {}; // generated files of the last good build
 let editor, codeView;
 const models = {}; // "spec/<path>" -> Monaco model of the spec
-const expanded = new Set(["spec", "spec/components"]);
+const expanded = new Set(["spec", "spec/functions"]);
 
 const escape = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const pascal = (s) => s.split(/[-_. ]/).filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join("");
@@ -44,7 +44,8 @@ function output(path, text) {
     component: `${single ?? pascal(name)}.tsx`,
     page: `${single ?? pascal(name)}.tsx`,
     state: `${pascal(name)}.tsx`,
-    app: `${pascal(name)}.tsx`,
+    // The playground builds a command-line program, whose app is app.ts.
+    app: "app.ts",
     style: exports.some((e) => !e.startsWith("--")) ? `${name}.module.css` : `${name}.css`,
     test: imports.some((i) => ["component", "page", "state", "app"].includes(kindOf(i))) ? `${pascal(name)}.test.tsx` : `${camel(name)}.test.ts`,
   }[kind];
@@ -189,7 +190,7 @@ async function compile() {
       $("app").src = API + r.preview;
       status(`${r.cached ? "Done, from the cache: someone saved exactly this before." : `Done in ${seconds} s.`} ${recompiled(r)} of ${Object.keys(base.spec).length} modules recompiled.`, "ok");
     } else {
-      status("LLMC rejected the result, so the app is the last one that worked. The Log shows why.", "error");
+      status("LLMC rejected the result, so the program is the last one that worked. The Log shows why.", "error");
       select("log");
     }
     $("log").textContent = [r.plan, r.log].filter(Boolean).join("\n").trim();
@@ -232,7 +233,7 @@ async function start() {
   generated = { ...base.generated };
   $("app").src = API + base.preview;
   // Show the tree right away; the editor follows once Monaco has loaded.
-  current = "spec/components/dashboard-header.md";
+  current = "spec/app.md";
   renderTree();
   $("files").addEventListener("click", (e) => {
     const f = e.target.closest("[data-folder]");

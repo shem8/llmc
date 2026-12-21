@@ -1,0 +1,16 @@
+{
+  "key": "sha256:3bb74c38af895c9d4c490b589bcca1d08bf00bc133e44ce498fd754b7135bcc2",
+  "module_id": "functions/next-generation",
+  "output": "functions/nextGeneration.ts",
+  "artifact_hash": "sha256:dc1e4aa2bf13da50076dea78babe11dcb6fd4f66ae13c160f079242429365e01",
+  "interface_hash": "sha256:4af765f222b23306b95d70e5807cbd96f4eb6333988041fbf27e01443a945de5",
+  "raw_hash": "sha256:9425ee1ef60f14486a25c02af588e8e3ce0d5f7a13e9a386a7a67084785e3007",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:017a7729c3bfc8b86a02e8f8b4aabd5943de05ae17221966d84545c17abd1200",
+    "request_hash": "sha256:4154cd4d1c6d675c14c4708f7da84d5e95c5787bb5c15f87cd648457c79305b7",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:d3b1d99856b11b553e090854f201b5f7e1b598d649c7687a6cdb0786300689b6"
+  },
+  "validation": "module"
+}

@@ -24,8 +24,7 @@ WORKDIR /app
 COPY target-toolchains/react toolchain
 RUN cd toolchain && pnpm install --frozen-lockfile
 COPY --from=llmc /llmc /usr/local/bin/llmc
-COPY examples/task-manager/spec project/spec
-COPY examples/task-manager/tests project/tests
+COPY examples/game-of-life/spec project/spec
 COPY workspace/container/compiler.toml project/compiler.toml
 COPY workspace/container/base/compiler.lock project/compiler.lock
 COPY workspace/container/base/cache project/.llmc/cache

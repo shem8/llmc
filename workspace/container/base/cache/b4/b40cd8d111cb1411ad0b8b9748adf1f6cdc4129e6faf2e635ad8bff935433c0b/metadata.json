@@ -1,0 +1,16 @@
+{
+  "key": "sha256:b40cd8d111cb1411ad0b8b9748adf1f6cdc4129e6faf2e635ad8bff935433c0b",
+  "module_id": "models/grid",
+  "output": "models/grid.ts",
+  "artifact_hash": "sha256:ae152f306abfb8fb009205c78d2cd51da5b0dced15b4aa9608ac547fbbd1de43",
+  "interface_hash": "sha256:73d6d69cdb4a8cff39bef7147341886f7d68d489a759187fa3718ace3235ee45",
+  "raw_hash": "sha256:14dbdededd4d7e047df5bd51a7d4d5a02b8bb2f94dae820708151070ea0a3863",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:9172cf948b9c6796e205eb79008ceb7cd406315f026ee1235a645caa1c6210cf",
+    "request_hash": "sha256:8214b6f6c69a1d2e82070fb1ad464978e968046b6f008440512aaff627f5fadd",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:d3b1d99856b11b553e090854f201b5f7e1b598d649c7687a6cdb0786300689b6"
+  },
+  "validation": "module"
+}

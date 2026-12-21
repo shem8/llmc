@@ -1,5 +1,5 @@
 // Compile server for the LLMC workspace. Runs inside the container, behind the
-// Worker. It holds one prepared copy of the task manager and compiles edited
+// Worker. It holds one prepared copy of the example program and compiles edited
 // copies of it, one request at a time.
 
 import { createServer } from "node:http";
@@ -24,7 +24,7 @@ const ESTIMATE_PER_MODULE = 150;
 // A call that ended in an error records no tokens. Charge it as a full prompt and
 // an answer cut off at the output limit.
 const WORST_PER_MODULE = Math.ceil(2000 * NEURONS_IN + 4096 * NEURONS_OUT);
-// The playground shows and builds the app. Its generated tests are left out: nobody
+// The playground shows and builds the program. Its generated tests are left out: nobody
 // runs them here, and each one is a model call.
 const HIDDEN = (path) => path.startsWith("tests/");
 
