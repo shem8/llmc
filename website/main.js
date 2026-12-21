@@ -156,6 +156,10 @@
   new MutationObserver(refresh).observe(document.documentElement, { attributeFilter: ["data-theme"] });
   Promise.all([document.fonts.load('700 100px "Host Grotesk"'), document.fonts.load("500 11px Recursive")]).then(refresh, () => {});
 
+  // The task manager: one spec and the component compiled from it.
+  $("#app-spec").textContent = APP.spec;
+  $("#app-code").textContent = APP.code;
+
   // The retry policy, running the code LLMC compiled.
   const times = $("#times"), wait = $("#wait"), waits = $("#waits"), outcome = $("#outcome"), send = $("#send");
   let before = [], run = 0;

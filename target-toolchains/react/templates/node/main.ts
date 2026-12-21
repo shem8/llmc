@@ -56,4 +56,5 @@ document.addEventListener("click", () => {
 });
 
 show(COMMAND);
-input.focus();
+// Inside another page, such as the playground, wait for a click so the page does not scroll here.
+if (window === window.top) input.focus();

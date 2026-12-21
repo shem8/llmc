@@ -56,6 +56,8 @@ select option{padding:9px 14px;border-radius:9px;cursor:pointer;color:#0f2a21}se
 select option:hover,select option:focus-visible{background:#eaf2ee;outline:0}
 select option:checked{background:var(--pen);color:var(--deep)}}
 .result{display:grid;grid-template-columns:1.6fr 1fr;gap:36px clamp(28px,4vw,60px);margin-top:clamp(36px,4.5vw,60px)}
+.result.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pair pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:860px){.result.pair{grid-template-columns:minmax(0,1fr)}}
 .result h3{font-size:18px;font-weight:500;color:var(--soft);letter-spacing:0;margin-bottom:16px}
 pre{font:400 clamp(12.5px,1.08vw,14.5px)/1.85 var(--mono);font-variation-settings:"MONO" 1;overflow-x:auto}
 pre span{display:block;width:max-content;min-width:100%;border-radius:6px;padding:0 8px;margin-left:-8px}

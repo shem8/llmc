@@ -10,7 +10,7 @@
 <link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=20261220">
+<link rel="stylesheet" href="style.css?v=20261221">
 </head>
 <body class="ws-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -51,7 +51,7 @@
 
 <section class="ws-notes">
   <div><h2>How this runs</h2><p>Your edit goes to LLMC on a Cloudflare server. It compiles with <code>qwen2.5-coder-32b</code> on Workers AI, at temperature 0, and checks every file with TypeScript and its contracts before building. An edit someone already compiled comes back from the cache in a moment.</p></div>
-  <div><h2>When it fails</h2><p>That is part of it. If the model writes something that breaks a contract or does not type-check, LLMC rejects it and keeps the last working app. The Log tab shows what was caught. Clearer words usually fix it.</p></div>
+  <div><h2>When it fails</h2><p>That is part of it. If the model writes something that breaks a contract or does not type-check, LLMC rejects it and keeps the last working program. The Log tab shows what was caught. Clearer words usually fix it.</p></div>
   <div><h2>Limits</h2><p>Up to 4 changed specs at a time, a daily cap on new compilations, and a different model from the one in the <a href="try.html">Install</a> guide, so some code differs from the repository.</p></div>
 </section>
 </main>
