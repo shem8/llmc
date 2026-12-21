@@ -10,7 +10,7 @@
 <link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=20261221">
+<link rel="stylesheet" href="style.css?v=20261222">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -51,8 +51,8 @@
   <p class="lead">In most codebases this rule is a loop, two constants and maybe a comment. Here the sentences are the source. Change the highlighted words.</p>
   <p class="rule">Retry a failed request up to <select id="times" aria-label="How many retries"><option>three</option><option>four</option><option>five</option></select> times. Wait one second before the first retry, and <select id="wait" aria-label="How the wait grows"><option value="double">double the wait</option><option value="same">keep the wait the same</option></select> each time. <span>This gives a struggling server room to recover.</span></p>
   <div class="result">
-    <div><h3>retryDelay.ts</h3><pre id="code" tabindex="0"></pre></div>
-    <div><h3>What it does when the server is down</h3><ol class="waits" id="waits"></ol><div class="send"><button type="button" id="send">Send a request</button><p id="outcome" role="status"></p></div></div>
+    <div><h3>retryDelay.ts</h3><pre id="retry-code" class="framed" tabindex="0"></pre></div>
+    <div><h3>How long it waits before each retry</h3><ol class="waits" id="waits"></ol></div>
   </div>
   <p class="note">LLMC compiled this code from these words, once for each choice, and it runs here in your browser. <a href="try.html#file">See the whole file</a></p>
 </section>
@@ -61,8 +61,8 @@
   <h2>A whole app, written the same way</h2>
   <p class="lead">The task manager in the repository is 46 specs: models, functions, components, pages and styles. Every file in its generated folder was written by LLMC from them. Here is the spec of one card, and the component LLMC built from it.</p>
   <div class="result pair">
-    <div><h3>spec/components/task-card.md</h3><pre id="app-spec" tabindex="0"></pre></div>
-    <div><h3>generated/components/TaskCard.tsx</h3><pre id="app-code" tabindex="0"></pre></div>
+    <div><h3>spec/components/task-card.md</h3><div class="doc" id="app-spec"></div></div>
+    <div><h3>generated/components/TaskCard.tsx</h3><div class="term"><pre id="app-code" tabindex="0"></pre></div></div>
   </div>
   <p class="note">The rest of the specs and the generated app are <a href="https://github.com/shem8/llmc/tree/main/examples/task-manager">on GitHub</a>.</p>
 </section>
@@ -98,6 +98,6 @@
 </main>
 <footer><b>LLMC</b><a href="workspace.html">Playground</a><a href="try.html">Install</a><a href="https://github.com/shem8/llmc">GitHub</a><a href="https://github.com/shem8/llmc/tree/main/docs">Docs</a><span>Early research. MIT license.</span></footer>
 <script src="data.js?v=20261221"></script>
-<script src="main.js?v=20261221"></script>
+<script src="main.js?v=20261222"></script>
 </body>
 </html>

@@ -156,24 +156,32 @@
   new MutationObserver(refresh).observe(document.documentElement, { attributeFilter: ["data-theme"] });
   Promise.all([document.fonts.load('700 100px "Host Grotesk"'), document.fonts.load("500 11px Recursive")]).then(refresh, () => {});
 
-  // The task manager: one spec and the component compiled from it.
-  $("#app-spec").textContent = APP.spec;
+  // The task manager: one spec, shown as the document it is, and the component compiled from it.
+  const doc = $("#app-spec");
+  let list = null;
+  for (const line of APP.spec.split("\n")) {
+    if (!line.trim()) { list = null; continue; }
+    const el = document.createElement(line.startsWith("## ") ? "h4" : line.startsWith("- ") ? "li" : "p");
+    const text = line.replace(/^(## |- )/, "");
+    for (const [i, part] of text.split(/(@[a-z]+\/[a-z-]+)/).entries()) {
+      if (i % 2) { const m = document.createElement("mark"); m.textContent = part; el.append(m); } else el.append(part);
+    }
+    if (el.tagName === "LI") { if (!list) { list = document.createElement("ul"); doc.append(list); } list.append(el); }
+    else if (el.tagName === "P" && doc.lastElementChild?.tagName === "P" && !list) doc.lastElementChild.append(" ", ...el.childNodes);
+    else { list = null; doc.append(el); }
+  }
   $("#app-code").textContent = APP.code;
 
   // The retry policy, running the code LLMC compiled.
-  const times = $("#times"), wait = $("#wait"), waits = $("#waits"), outcome = $("#outcome"), send = $("#send");
-  let before = [], run = 0;
+  const times = $("#times"), wait = $("#wait"), waits = $("#waits");
+  let before = [];
   const policy = () => RETRY[`${times.value}-${wait.value}`];
   const delays = () => { const all = []; for (let d; (d = policy().run(all.length + 1)) !== null; ) all.push(d); return all; };
   const show = () => {
-    run++;
-    send.disabled = false;
-    outcome.textContent = "";
     const all = delays(), longest = Math.max(4000, ...all);
     waits.replaceChildren(...all.map((d, i) => {
-      const row = document.createElement("li"), bar = document.createElement("i"), fill = document.createElement("b"), label = document.createElement("span");
+      const row = document.createElement("li"), bar = document.createElement("i"), label = document.createElement("span");
       bar.style.width = `${(d / longest) * 100}%`;
-      bar.append(fill);
       label.textContent = `${d / 1000} s`;
       const track = document.createElement("div");
       track.append(bar, label);
@@ -183,7 +191,7 @@
   };
   const change = () => {
     const lines = policy().code.split("\n");
-    $("#code").replaceChildren(...lines.map((l, i) => {
+    $("#retry-code").replaceChildren(...lines.map((l, i) => {
       const row = document.createElement("span");
       row.textContent = l;
       if (before.length && l !== before[i]) row.animate([{ background: pen, color: deep }, { background: pen, color: deep, offset: 0.6 }, {}], { duration: 2200 });
@@ -194,21 +202,6 @@
   };
   times.addEventListener("change", change);
   wait.addEventListener("change", change);
-  send.addEventListener("click", async () => {
-    show();
-    const id = run, all = delays();
-    send.disabled = true;
-    outcome.textContent = "Request failed. Waiting…";
-    for (const [i, d] of all.entries()) {
-      // Ten times faster than the real thing.
-      const fill = waits.children[i].querySelector("b");
-      await fill.animate([{ width: 0 }, { width: "100%" }], { duration: still ? 1 : d / 10 + 120, fill: "forwards" }).finished;
-      if (id !== run) return;
-      waits.children[i].classList.add("failed");
-    }
-    outcome.textContent = `Gave up after ${all.length} retries and ${all.reduce((a, b) => a + b) / 1000} seconds.`;
-    send.disabled = false;
-  });
   change();
 
   $("#same").append(...Array.from({ length: 5 }, (_, i) => {
