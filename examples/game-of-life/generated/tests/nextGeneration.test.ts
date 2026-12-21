@@ -10,7 +10,8 @@ describe("nextGeneration", () => {
       throw new Error("Failed to place blinker pattern");
     }
     const next = nextGeneration(grid);
-    expect(drawGrid(next)).toBe("··█··\n··█··\n··█··\n·····\n·····");
+    const expected = ["··█··", "··█··", "··█··", "·····", "·····"];
+    expect(drawGrid(next)).toEqual(expected.join("\n"));
   });
 
   it("block pattern on a 5 by 5 grid", () => {
@@ -19,7 +20,8 @@ describe("nextGeneration", () => {
       throw new Error("Failed to place block pattern");
     }
     const next = nextGeneration(grid);
-    expect(drawGrid(next)).toBe(drawGrid(grid));
+    const expected = drawGrid(grid);
+    expect(drawGrid(next)).toEqual(expected);
   });
 
   it("glider pattern on a 6 by 6 grid", () => {
@@ -31,16 +33,18 @@ describe("nextGeneration", () => {
     for (let i = 0; i < 4; i++) {
       current = nextGeneration(current);
     }
-    expect(drawGrid(current)).toBe("······\n······\n···█··\n····█·\n··███·\n······");
+    const expected = ["······", "······", "···█··", "····█·", "··███·", "······"];
+    expect(drawGrid(current)).toEqual(expected.join("\n"));
   });
 
-  it("after nextGeneration, the drawing of the grid passed in is the same as before", () => {
+  it("nextGeneration leaves the grid passed in unchanged", () => {
     const grid = placePattern("blinker", 5);
     if (!grid) {
       throw new Error("Failed to place blinker pattern");
     }
-    const originalDrawing = drawGrid(grid);
+    const originalDraw = drawGrid(grid);
     nextGeneration(grid);
-    expect(drawGrid(grid)).toBe(originalDrawing);
+    const unchangedDraw = drawGrid(grid);
+    expect(unchangedDraw).toEqual(originalDraw);
   });
 });

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { main } from "../app";
 
-describe("Life Tests", () => {
-  it("glider, --steps, 1, --size, 5", () => {
+describe("main", () => {
+  it("glider --steps 1 --size 5", () => {
     const result = main(["glider", "--steps", "1", "--size", "5"]);
     expect(result).toBe(
       [
@@ -23,13 +23,13 @@ describe("Life Tests", () => {
     );
   });
 
-  it("block, --steps, 0, --size, 5", () => {
+  it("block --steps 0 --size 5", () => {
     const result = main(["block", "--steps", "0", "--size", "5"]);
     expect(result).toContain("Generation 0: 4 alive");
     expect(result).not.toContain("Generation 1");
   });
 
-  it("No arguments", () => {
+  it("no arguments", () => {
     const result = main([]);
     expect(result).toContain("glider");
     expect(result).toContain("--steps");
@@ -40,7 +40,7 @@ describe("Life Tests", () => {
     expect(result).toContain("glider");
   });
 
-  it("glider, --steps, 99", () => {
+  it("glider --steps 99", () => {
     const result = main(["glider", "--steps", "99"]);
     expect(result).toContain("20");
     expect(result).not.toContain("Generation");

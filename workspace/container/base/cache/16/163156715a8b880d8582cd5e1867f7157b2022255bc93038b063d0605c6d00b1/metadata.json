@@ -1,0 +1,16 @@
+{
+  "key": "sha256:163156715a8b880d8582cd5e1867f7157b2022255bc93038b063d0605c6d00b1",
+  "module_id": "tests/life",
+  "output": "tests/Life.test.ts",
+  "artifact_hash": "sha256:3614aa7ece655cd032fcb98b157d758799bfa4ec6c433e509fd025194284be5a",
+  "interface_hash": "sha256:0123de5d378031bc058a58df5f617907eb29977a0647bfb5622fb2f13477f945",
+  "raw_hash": "sha256:d855f50206866d6d7e79a243000f6d7237685ec7a76a4925ca5d976c55c59ad8",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:f2f5fbce2bb21571a78f53285f125eb5839f7bf4cfd155ae71360ed7760274bf",
+    "request_hash": "sha256:a768dfa2319d907c6b0c9f18830e153f196acc7c7f33e86d59bd8a4da3776496",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:d3b1d99856b11b553e090854f201b5f7e1b598d649c7687a6cdb0786300689b6"
+  },
+  "validation": "module"
+}

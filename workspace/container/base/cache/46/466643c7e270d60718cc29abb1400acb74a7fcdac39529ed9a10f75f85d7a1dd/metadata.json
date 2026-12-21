@@ -1,0 +1,16 @@
+{
+  "key": "sha256:466643c7e270d60718cc29abb1400acb74a7fcdac39529ed9a10f75f85d7a1dd",
+  "module_id": "functions/patterns",
+  "output": "functions/patterns.ts",
+  "artifact_hash": "sha256:ed660c76a63e82927c7aa09b17ed7844c67a78b099ee393fd32eafd5e1817f9f",
+  "interface_hash": "sha256:020d8bd0e25abe013e5b2edd29f8802f67f4635125e97db34612f6b21cfc89b6",
+  "raw_hash": "sha256:946996222f9d16ae3767024bc3df649266bc83daf4c1ab7aa9457276031c589e",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:59518a2a921091a48d580a66ae827712fd2b4a9c968d900a6dea1bbe050fe28a",
+    "request_hash": "sha256:2e5854094812e78aa65e81bf704745e50214f8bbab28bcf0ef9381d48dfc00f8",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:d3b1d99856b11b553e090854f201b5f7e1b598d649c7687a6cdb0786300689b6"
+  },
+  "validation": "module"
+}

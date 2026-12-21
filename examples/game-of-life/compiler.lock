@@ -19,7 +19,7 @@ template_digest = "sha256:826ca63bccd76232f5aeaf0dd85d79e7747f6cf312e9ec469a4696
 os = "macos"
 architecture = "aarch64"
 hardware = "Apple M1 Pro"
-execution_backend = "100% GPU"
+execution_backend = "unknown"
 
 [inference]
 model = "qwen2.5-coder:14b"

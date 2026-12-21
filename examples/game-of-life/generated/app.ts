@@ -38,20 +38,22 @@ Size must be between 5 and 30.`;
   }
 
   const grid = placePattern(patternName, size);
+
   if (!grid) {
     return `Failed to place pattern: ${patternName}`;
   }
 
-  let result: string[] = [];
+  let result = "";
   let currentGrid = grid;
 
   for (let i = 0; i <= steps; i++) {
     const aliveCount = currentGrid.flat().filter((cell) => cell).length;
-    result.push(`Generation ${i}: ${aliveCount} alive`);
-    result.push(drawGrid(currentGrid));
-    result.push("");
+    result += `Generation ${i}: ${aliveCount} alive
+${drawGrid(currentGrid)}
+
+`;
     currentGrid = nextGeneration(currentGrid);
   }
 
-  return result.join("\n").trim();
+  return result.trim();
 }

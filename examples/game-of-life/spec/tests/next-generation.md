@@ -7,4 +7,5 @@ Test @functions/next-generation. Make each starting grid with placePattern from
 - The "glider" pattern on a 6 by 6 grid: call nextGeneration four times in a row, each time on the
   previous result. The whole drawing of the last result is these six lines, joined by line
   breaks: "······", "······", "···█··", "····█·", "··███·", "······".
-- After nextGeneration, the drawing of the grid passed in is the same as before.
+- nextGeneration leaves the grid passed in unchanged: draw the blinker grid, call
+  nextGeneration on it, then draw the same blinker grid again. The two drawings are equal.

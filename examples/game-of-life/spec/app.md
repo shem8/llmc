@@ -4,12 +4,18 @@ Conway's Game of Life in the terminal. It is used as `life PATTERN [--steps N] [
 - --size is the width and height of the board. It is 8 unless given, from 5 to 30.
 
 It prints the generations one after another, starting with generation 0. Each generation
-comes from the one before with @functions/next-generation, and is printed as:
-- the line "Generation N: A alive", where A is the number of live cells
-- the board, drawn with @functions/draw-grid
+comes from the one before with @functions/next-generation. A generation is the line
+"Generation N: A alive", where A is the number of live cells, followed by the board drawn
+with @functions/draw-grid. An empty line separates two generations, so with one step the
+text is:
 
-One empty line separates each generation from the next, and the text ends with the last
-board.
+```
+Generation 0: A alive
+BOARD
+
+Generation 1: A alive
+BOARD
+```
 
 Without a pattern it prints how to use it and the pattern names. For an unknown pattern,
 or a number that is missing or out of range, it says what is wrong and what to type

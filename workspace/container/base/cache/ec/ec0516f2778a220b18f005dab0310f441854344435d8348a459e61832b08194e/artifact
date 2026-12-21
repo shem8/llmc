@@ -5,12 +5,12 @@ import { patternNames, placePattern } from "./functions/patterns";
 export function main(args: string[]): string {
   const patterns = patternNames();
   if (args.length === 0) {
-    return `Usage: life PATTERN [--steps N] [--size N]\nPatterns: ${patterns.join(", ")}`;
+    return `Usage: life PATTERN [--steps N] [--size N]\nAvailable patterns: ${patterns.join(", ")}`;
   }
 
-  const pattern = args[0];
-  if (!patterns.includes(pattern)) {
-    return `Unknown pattern: ${pattern}. Use one of: ${patterns.join(", ")}`;
+  const patternName = args[0];
+  if (!patterns.includes(patternName)) {
+    return `Unknown pattern: ${patternName}. Available patterns: ${patterns.join(", ")}`;
   }
 
   let steps = 4;
@@ -38,9 +38,9 @@ export function main(args: string[]): string {
     }
   }
 
-  let grid = placePattern(pattern, size);
+  let grid = placePattern(patternName, size);
   if (grid === null) {
-    return `Failed to place pattern: ${pattern}`;
+    return `Failed to place pattern: ${patternName}`;
   }
 
   const generations: string[] = [];
@@ -48,10 +48,10 @@ export function main(args: string[]): string {
     const aliveCount = grid.flat().filter((cell) => cell).length;
     generations.push(`Generation ${generation}: ${aliveCount} alive`);
     generations.push(drawGrid(grid));
+    grid = nextGeneration(grid);
     if (generation < steps) {
       generations.push("");
     }
-    grid = nextGeneration(grid);
   }
 
   return generations.join("\n");
