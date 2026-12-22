@@ -19,6 +19,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rm -rf website/examples website/collect.mjs
+      - name: Serve each page's Markdown also at its URL plus .md
+        run: for p in index try workspace; do cp website/$p.md website/$p.html.md; done
       - name: Publish the agent skill
         run: |
           dir=website/.well-known/agent-skills
