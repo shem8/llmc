@@ -14,6 +14,11 @@ completed.
 This is `spec/functions/calculate-progress.md`. It becomes
 `generated/functions/calculateProgress.ts`, which exports `calculateProgress`.
 
+Break lines wherever you like. As in Markdown, lines wrapped inside a paragraph or a
+list item read as one line, so rewrapping text changes neither the prompt nor the hash,
+and nothing is compiled again. Blank lines, list items, headings and fenced code keep
+their meaning.
+
 ## Where a file goes
 
 The folder gives the module type, and the file name gives the output and the export:

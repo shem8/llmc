@@ -18,6 +18,10 @@ export function TaskForm({
     setTitleError(null);
   };
 
+  const handleDescriptionChange = (newValue: string) => {
+    setDescription(newValue);
+  };
+
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const error = validateTask(title);
@@ -52,11 +56,9 @@ export function TaskForm({
         value={description}
         type="text"
         error={null}
-        onChange={setDescription}
+        onChange={handleDescriptionChange}
       />
-      <Button variant="primary" type="submit">
-        Add task
-      </Button>
+      <Button children="Add task" variant="primary" type="submit" />
     </form>
   );
 }

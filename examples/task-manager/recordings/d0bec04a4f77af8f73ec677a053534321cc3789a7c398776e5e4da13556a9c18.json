@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"import './styles/theme.css';\\nimport './styles/global.css';\\nimport { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';\\nimport { TaskProvider } from './state/TaskStore';\\nimport { Navbar } from './components/Navbar';\\nimport { Dashboard } from './pages/Dashboard';\\nimport { Statistics } from './pages/Statistics';\\n\\nexport function App() {\\n  return (\\n    <TaskProvider>\\n      <BrowserRouter>\\n        <Navbar />\\n        <Routes>\\n          <Route path=\\\"/\\\" element={<Dashboard />} />\\n          <Route path=\\\"/statistics\\\" element={<Statistics />} />\\n          <Route path=\\\"*\\\" element={<Navigate to=\\\"/\\\" replace />} />\\n        </Routes>\\n      </BrowserRouter>\\n    </TaskProvider>\\n  );\\n}\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 1263,
-  "output_tokens": 196,
-  "duration_ms": 29134,
-  "retries": 0
-}

@@ -1,6 +1,4 @@
-A calm, plain look: a light grey page with white panels, dark navy text and one blue for
-the main actions. The theme only defines these values, all inside one rule for the root
-element, :root. It styles nothing itself.
+A calm, plain look: a light grey page with white panels, dark navy text and one blue for the main actions. The theme only defines these values, all inside one rule for the root element, :root. It styles nothing itself.
 
 Colors:
 - `--color-background`: the page, a light cool grey, #f4f5f7.

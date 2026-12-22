@@ -1,5 +1,4 @@
-Take the JSON text the tasks were saved as, which is null when nothing was saved, and
-return the @models/task values in it. The text may be missing, damaged or edited by hand.
+Take the JSON text the tasks were saved as, which is null when nothing was saved, and return the @models/task values in it. The text may be missing, damaged or edited by hand.
 - Return the parsed array if the text is JSON for an array in which every element is a task.
 - In every other case, including null and invalid JSON, return an empty array.
 - Use the array method every for this check and never filter out individual elements.

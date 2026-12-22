@@ -1,5 +1,4 @@
-Take a list of @models/task values and return the percentage of them whose status is
-completed.
+Take a list of @models/task values and return the percentage of them whose status is completed.
 - Return zero if the list is empty.
 - Divide completed tasks by total tasks and multiply by 100.
 - Round to the nearest integer.

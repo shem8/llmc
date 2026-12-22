@@ -23,19 +23,19 @@ const completedTask: Task = {
 const tasks: Task[] = [pendingTask, completedTask];
 
 describe("filterTasks", () => {
-  it("returns all tasks when filter is 'all'", () => {
+  it("should return all tasks when filter is 'all'", () => {
     const result = filterTasks(tasks, "all");
     expect(result).toEqual(tasks);
     expect(result).not.toBe(tasks);
   });
 
-  it("returns only pending tasks when filter is 'pending'", () => {
+  it("should return only pending tasks when filter is 'pending'", () => {
     const result = filterTasks(tasks, "pending");
     expect(result).toEqual([pendingTask]);
     expect(result).not.toBe(tasks);
   });
 
-  it("returns only completed tasks when filter is 'completed'", () => {
+  it("should return only completed tasks when filter is 'completed'", () => {
     const result = filterTasks(tasks, "completed");
     expect(result).toEqual([completedTask]);
     expect(result).not.toBe(tasks);

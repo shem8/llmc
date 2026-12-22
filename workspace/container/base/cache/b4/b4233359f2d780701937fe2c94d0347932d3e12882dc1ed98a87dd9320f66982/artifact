@@ -1,0 +1,59 @@
+import { describe, expect, it } from "vitest";
+import { drawGrid } from "../functions/drawGrid";
+import { nextGeneration } from "../functions/nextGeneration";
+import { placePattern } from "../functions/patterns";
+
+describe("nextGeneration", () => {
+  it("should correctly compute the next generation of the blinker pattern", () => {
+    const blinkerGrid = placePattern("blinker", 5);
+    if (blinkerGrid === null) {
+      expect(blinkerGrid).not.toBe(null);
+      return;
+    }
+    const nextGrid = nextGeneration(blinkerGrid);
+    const expectedDrawing = ["··█··", "··█··", "··█··", "·····", "·····"].join("\n");
+    expect(drawGrid(nextGrid)).toBe(expectedDrawing);
+  });
+
+  it("should leave the block pattern unchanged after one generation", () => {
+    const blockGrid = placePattern("block", 5);
+    if (blockGrid === null) {
+      expect(blockGrid).not.toBe(null);
+      return;
+    }
+    const nextGrid = nextGeneration(blockGrid);
+    expect(drawGrid(nextGrid)).toBe(drawGrid(blockGrid));
+  });
+
+  it("should correctly compute the fourth generation of the glider pattern", () => {
+    const gliderGrid = placePattern("glider", 6);
+    if (gliderGrid === null) {
+      expect(gliderGrid).not.toBe(null);
+      return;
+    }
+    let currentGrid = gliderGrid;
+    for (let i = 0; i < 4; i++) {
+      currentGrid = nextGeneration(currentGrid);
+    }
+    const expectedDrawing = [
+      "······",
+      "······",
+      "···█··",
+      "····█·",
+      "··███·",
+      "······",
+    ].join("\n");
+    expect(drawGrid(currentGrid)).toBe(expectedDrawing);
+  });
+
+  it("should not modify the original grid", () => {
+    const blinkerGrid = placePattern("blinker", 5);
+    if (blinkerGrid === null) {
+      expect(blinkerGrid).not.toBe(null);
+      return;
+    }
+    const originalDrawing = drawGrid(blinkerGrid);
+    nextGeneration(blinkerGrid);
+    expect(drawGrid(blinkerGrid)).toBe(originalDrawing);
+  });
+});

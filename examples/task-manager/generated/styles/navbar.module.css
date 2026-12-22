@@ -8,8 +8,10 @@
 }
 
 .brand {
-  font-weight: bold;
+  font-family: var(--font-family);
   font-size: var(--font-size-large);
+  font-weight: bold;
+  color: var(--color-text);
 }
 
 .links {
@@ -18,6 +20,8 @@
 }
 
 .link {
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
   font-weight: bold;
   color: var(--color-text-secondary);
   text-decoration: none;

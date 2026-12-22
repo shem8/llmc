@@ -10,7 +10,7 @@
 <link rel="preload" href="fonts/recursive.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=20261222">
+<link rel="stylesheet" href="style.css?v=20261224">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,8 +44,8 @@ tree sha256:1d9e0e96178c…
     <div><div class="term"><button type="button" class="copy">Copy</button><pre tabindex="0"><span class="cmd">ollama pull qwen2.5-coder:14b
 llmc -p examples/retry-policy dev</span></pre></div></div></li>
   <li><div><h2>Change one sentence</h2><p>Open <code>spec/functions/retry-delay.md</code> in the example and change three to five. Then ask what would be compiled, and run the tests.</p><p>The last test still says the fourth retry gives up, so it fails. That’s your cue: either the change or the test is wrong.</p></div>
-    <div><div class="term"><pre tabindex="0"><span class="out">- Retry a failed request up to three times.
-<em>+ Retry a failed request up to five times.</em></span></pre></div><div class="term"><button type="button" class="copy">Copy</button><pre tabindex="0"><span class="cmd">llmc -p examples/retry-policy plan</span><span class="out">
+    <div><div class="term"><pre tabindex="0"><span class="out">- Retry a failed request up to three times. Wait one…
+<em>+ Retry a failed request up to five times. Wait one…</em></span></pre></div><div class="term"><button type="button" class="copy">Copy</button><pre tabindex="0"><span class="cmd">llmc -p examples/retry-policy plan</span><span class="out">
 <em>RECOMPILE  functions/retry-delay  specification changed</em>
 REUSE      styles/theme
 REUSE      styles/global
@@ -68,12 +68,9 @@ llmc -p my-app dev</span></pre></div></div></li>
   <h2>What you write</h2>
   <p class="lead">One Markdown file for each file of code, in plain English. This one is <code>spec/functions/retry-delay.md</code>.</p>
   <div class="result">
-    <div class="term"><pre tabindex="0">Retry a failed request up to three times.
-Wait one second before the first retry, and double the wait each time.
-This gives a struggling server room to recover.
+    <div class="term"><pre tabindex="0" class="wrap">Retry a failed request up to three times. Wait one second before the first retry, and double the wait each time. This gives a struggling server room to recover.
 
-It takes the number of the retry, starting at 1, and returns how many milliseconds to
-wait before it, or null when no retries are left.</pre></div>
+It takes the number of the retry, starting at 1, and returns how many milliseconds to wait before it, or null when no retries are left.</pre></div>
     <dl class="parts-list">
       <div><dt>Where it is</dt><dd>The folder and the file name give the file it becomes, <code>functions/retryDelay.ts</code>, and the function it exports, <code>retryDelay</code>.</dd></div>
       <div><dt>Other files</dt><dd>A file that uses another names it with <code>@</code>, such as <code>@functions/retry-delay</code> in the app’s description. This is how LLMC knows what a change reaches. This one uses nothing.</dd></div>

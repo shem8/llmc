@@ -1,0 +1,7 @@
+{
+  "content": "{\n  \"code\": \"import React from \\\"react\\\";\\nimport { Link, useLocation } from \\\"react-router-dom\\\";\\nimport styles from \\\"../styles/navbar.module.css\\\";\\n\\nexport function Navbar(): React.ReactNode {\\n  const location = useLocation();\\n\\n  return (\\n    <header className={styles.navbar}>\\n      <span className={styles.brand}>Task Manager</span>\\n      <nav aria-label=\\\"Main\\\" className={styles.links}>\\n        <Link\\n          to=\\\"/\\\"\\n          className={`${styles.link} ${location.pathname === \\\"/\\\" ? styles.active : \\\"\\\"}`}\\n          aria-current={location.pathname === \\\"/\\\" ? \\\"page\\\" : undefined}\\n        >\\n          Dashboard\\n        </Link>\\n        <Link\\n          to=\\\"/statistics\\\"\\n          className={`${styles.link} ${location.pathname === \\\"/statistics\\\" ? styles.active : \\\"\\\"}`}\\n          aria-current={location.pathname === \\\"/statistics\\\" ? \\\"page\\\" : undefined}\\n        >\\n          Statistics\\n        </Link>\\n      </nav>\\n    </header>\\n  );\\n}\"\n  , \"status\": \"success\"\n}",
+  "prompt_tokens": 1165,
+  "output_tokens": 254,
+  "duration_ms": 34147,
+  "retries": 0
+}

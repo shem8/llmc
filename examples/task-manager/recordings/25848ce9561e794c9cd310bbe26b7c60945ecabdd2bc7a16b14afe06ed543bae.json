@@ -1,0 +1,7 @@
+{
+  "content": "{\n  \"code\": \".bar {\\n  display: flex;\\n  flex-wrap: wrap;\\n  align-items: flex-end;\\n  gap: var(--space-sm);\\n  background-color: var(--color-background);\\n  padding: var(--space-sm);\\n}\\n\\n.bar > :first-child {\\n  flex-grow: 1;\\n  min-width: 200px;\\n}\\n\\n.group {\\n  display: flex;\\n  gap: var(--space-xs);\\n}\\n\\n.option, .sort {\\n  display: inline-flex;\\n  align-items: center;\\n  justify-content: center;\\n  padding: var(--space-xs) var(--space-sm);\\n  border: 1px solid var(--color-border);\\n  border-radius: var(--radius-sm);\\n  background-color: var(--color-surface);\\n  color: var(--color-text);\\n  font-family: var(--font-family);\\n  font-size: var(--font-size-small);\\n  cursor: pointer;\\n  transition: border-color 0.2s, background-color 0.2s, color 0.2s;\\n}\\n\\n.option:hover, .sort:hover {\\n  border-color: var(--color-primary);\\n}\\n\\n.option.active, .sort.active {\\n  background-color: var(--color-primary);\\n  color: var(--color-on-primary);\\n}\\n\\n.option:focus-visible, .sort:focus-visible {\\n  outline: 2px solid var(--color-focus);\\n  outline-offset: 2px;\\n}\\n\"\n  , \"status\": \"success\"\n}",
+  "prompt_tokens": 1298,
+  "output_tokens": 349,
+  "duration_ms": 44151,
+  "retries": 0
+}

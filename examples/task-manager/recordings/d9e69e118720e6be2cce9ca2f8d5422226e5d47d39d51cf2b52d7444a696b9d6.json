@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"import { type Task, type TaskStatus } from \\\"../models/task\\\";\\nimport { type StatusFilter, type SortDirection } from \\\"../models/taskView\\\";\\n\\nexport function sortTasks(tasks: Task[], sortDirection: SortDirection): Task[] {\\n  return tasks.slice().sort((a, b) => {\\n    if (sortDirection === \\\"newest\\\") {\\n      return b.createdAt.localeCompare(a.createdAt);\\n    } else {\\n      return a.createdAt.localeCompare(b.createdAt);\\n    }\\n  });\\n}\\n\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 1111,
-  "output_tokens": 132,
-  "duration_ms": 21757,
-  "retries": 0
-}

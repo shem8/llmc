@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"import { retryDelay } from \\\"./functions/retryDelay\\\";\\nimport \\\"./styles/global.css\\\";\\n\\nexport function App() {\\n  const retryDelays = [];\\n  let retryCount = 1;\\n  let delay = retryDelay(retryCount);\\n\\n  while (delay !== null) {\\n    retryDelays.push(delay);\\n    retryCount++;\\n    delay = retryDelay(retryCount);\\n  }\\n\\n  return (\\n    <main>\\n      <h1>Retry policy</h1>\\n      <ol>\\n        {retryDelays.map((delay, index) => (\\n          <li key={index}>Wait {delay} ms</li>\\n        ))}\\n      </ol>\\n      <p>Then give up.</p>\\n    </main>\\n  );\\n}\\n\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 917,
-  "output_tokens": 202,
-  "duration_ms": 26648,
-  "retries": 0
-}

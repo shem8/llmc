@@ -1,0 +1,7 @@
+{
+  "content": "{\n  \"code\": \".form {\\n  background-color: var(--color-surface);\\n  border: 1px solid var(--color-border);\\n  border-radius: var(--radius-md);\\n  padding: var(--space-md);\\n  display: flex;\\n  flex-direction: column;\\n  gap: var(--space-md);\\n}\\n\\n.form > button {\\n  align-self: flex-start;\\n  margin-top: var(--space-sm);\\n}\"\n  , \"status\": \"success\"\n}",
+  "prompt_tokens": 1173,
+  "output_tokens": 111,
+  "duration_ms": 20460,
+  "retries": 0
+}

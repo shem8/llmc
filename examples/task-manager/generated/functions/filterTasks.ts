@@ -3,7 +3,7 @@ import { type StatusFilter } from "../models/taskView";
 
 export function filterTasks(tasks: Task[], filter: StatusFilter): Task[] {
   if (filter === "all") {
-    return tasks.slice();
+    return [...tasks];
   }
 
   return tasks.filter((task) => task.status === filter);

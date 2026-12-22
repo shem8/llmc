@@ -1,5 +1,4 @@
-Show what the retry policy does, starting at retry 1 and stopping at the first
-retry for which retryDelay from @functions/retry-delay returns null.
+Show what the retry policy does, starting at retry 1 and stopping at the first retry for which retryDelay from @functions/retry-delay returns null.
 
 Show a main element with:
 - A level-one heading "Retry policy".

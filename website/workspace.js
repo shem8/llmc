@@ -7,7 +7,7 @@ const $ = (id) => document.getElementById(id);
 const IDEAS = {
   cells: { path: "functions/draw-grid.md", from: 'a live cell as "█" and a dead cell as "·"', to: 'a live cell as "O" and a dead cell as "."' },
   steps: { path: "app.md", from: "It is 4 unless given", to: "It is 6 unless given" },
-  wrap: { path: "functions/next-generation.md", from: "Cells beyond the edge count as\ndead.", to: "The board wraps around: the\ncells beyond an edge are those on the opposite edge." },
+  wrap: { path: "functions/next-generation.md", from: "Cells beyond the edge count as dead.", to: "The board wraps around: the cells beyond an edge are those on the opposite edge." },
   toad: { path: "functions/patterns.md", from: "(2,3), (3,2), (3,3)\n", to: "(2,3), (3,2), (3,3)\n- toad, two rows of three that shift back and forth: (0,1), (0,2), (0,3), (1,0), (1,1), (1,2)\n" },
 };
 

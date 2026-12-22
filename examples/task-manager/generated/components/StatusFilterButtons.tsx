@@ -1,3 +1,4 @@
+import type * as React from "react";
 import { type StatusFilter } from "../models/taskView";
 import styles from "../styles/filter-bar.module.css";
 

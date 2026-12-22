@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { SortDirection, StatusFilter } from "../models/taskView";
+import { type StatusFilter } from "../models/taskView";
 import styles from "../styles/filter-bar.module.css";
 import { Input } from "./Input";
 import { StatusFilterButtons } from "./StatusFilterButtons";
@@ -14,10 +14,10 @@ export function FilterBar({
 }: {
   initialSearchText: string;
   initialStatus: StatusFilter;
-  initialSortDirection: SortDirection;
+  initialSortDirection: "newest" | "oldest";
   onSearchChange: (searchText: string) => void;
   onStatusChange: (status: StatusFilter) => void;
-  onSortChange: (sortDirection: SortDirection) => void;
+  onSortChange: (direction: "newest" | "oldest") => void;
 }): React.ReactNode {
   const [searchText, setSearchText] = useState(initialSearchText);
   const [status, setStatus] = useState(initialStatus);
@@ -34,9 +34,9 @@ export function FilterBar({
   };
 
   const handleSortChange = () => {
-    const newSortDirection = sortDirection === "newest" ? "oldest" : "newest";
-    setSortDirection(newSortDirection);
-    onSortChange(newSortDirection);
+    const newDirection = sortDirection === "newest" ? "oldest" : "newest";
+    setSortDirection(newDirection);
+    onSortChange(newDirection);
   };
 
   return (
@@ -50,7 +50,7 @@ export function FilterBar({
         onChange={handleSearchChange}
       />
       <StatusFilterButtons currentStatus={status} onChange={handleStatusChange} />
-      <button className={styles.sort} type="button" onClick={handleSortChange}>
+      <button type="button" className={styles.sort} onClick={handleSortChange}>
         {sortDirection === "newest" ? "Newest first" : "Oldest first"}
       </button>
     </div>

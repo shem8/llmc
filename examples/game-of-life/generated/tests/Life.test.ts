@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { main } from "../app";
 
 describe("main", () => {
-  it("glider with 1 step", () => {
+  it("glider, --steps, 1, --size, 5", () => {
     const args = ["glider", "--steps", "1", "--size", "5"];
     const result = main(args);
     const expected = [
@@ -23,7 +23,7 @@ describe("main", () => {
     expect(result).toBe(expected);
   });
 
-  it("block with 0 steps", () => {
+  it("block, --steps, 0, --size, 5", () => {
     const args = ["block", "--steps", "0", "--size", "5"];
     const result = main(args);
     expect(result).toContain("Generation 0: 4 alive");
@@ -43,7 +43,7 @@ describe("main", () => {
     expect(result).toContain("glider");
   });
 
-  it("glider with 99 steps", () => {
+  it("glider, --steps, 99", () => {
     const args = ["glider", "--steps", "99"];
     const result = main(args);
     expect(result).toContain("20");

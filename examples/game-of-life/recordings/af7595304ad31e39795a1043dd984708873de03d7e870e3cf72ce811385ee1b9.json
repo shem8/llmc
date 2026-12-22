@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \"import { describe, expect, it } from \\\"vitest\\\";\\nimport { drawGrid } from \\\"../functions/drawGrid\\\";\\nimport { type Grid } from \\\"../models/grid\\\";\\n\\ndescribe(\\\"drawGrid\\\", () => {\\n  it(\\\"draws a 2x3 grid with live cells at (0,0) and (1,2)\\\", () => {\\n    const grid: Grid = [\\n      [true, false, false],\\n      [false, false, true]\\n    ];\\n    const expectedOutput = \\\"█··\\\\n··█\\\";\\n    expect(drawGrid(grid)).toBe(expectedOutput);\\n  });\\n});\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 882,
-  "output_tokens": 165,
-  "duration_ms": 22862,
-  "retries": 0
-}

@@ -18,15 +18,16 @@
   border-radius: var(--radius-sm);
   background-color: var(--color-surface);
   color: var(--color-text);
+  outline: none;
+}
+
+.input:focus-visible {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 0 2px var(--color-focus);
 }
 
 .input[aria-invalid="true"] {
   border-color: var(--color-danger);
-}
-
-.input:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
 }
 
 .error {

@@ -1,5 +1,7 @@
 import { type Grid } from "../models/grid";
 
+export const patternNames: string[] = ["glider", "blinker", "block", "beacon"];
+
 export function placePattern(patternName: string, size: number): Grid | null {
   const patterns: { [key: string]: [number, number][] } = {
     glider: [
@@ -44,8 +46,4 @@ export function placePattern(patternName: string, size: number): Grid | null {
   }
 
   return grid;
-}
-
-export function patternNames(): string[] {
-  return ["glider", "blinker", "block", "beacon"];
 }

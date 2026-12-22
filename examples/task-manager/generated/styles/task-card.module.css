@@ -15,6 +15,7 @@
 .title {
   font-size: var(--font-size-body);
   font-family: var(--font-family);
+  color: var(--color-text);
   word-wrap: break-word;
 }
 
@@ -31,8 +32,8 @@
 }
 
 .checkbox {
-  width: 1.2em;
-  height: 1.2em;
+  width: 1.5em;
+  height: 1.5em;
   margin-right: var(--space-sm);
 }
 
@@ -41,16 +42,16 @@
 }
 
 .deleteButton {
-  color: var(--color-danger);
+  background-color: transparent;
   border: 1px solid var(--color-border);
+  color: var(--color-danger);
   padding: var(--space-xs) var(--space-sm);
   margin-left: var(--space-sm);
-  background-color: transparent;
   cursor: pointer;
 }
 
 .deleteButton:hover {
-  border-color: var(--color-danger);
+  border-color: var(--color-danger-hover);
 }
 
 .deleteButton:focus-visible {

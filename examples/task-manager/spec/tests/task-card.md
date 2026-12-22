@@ -1,9 +1,7 @@
-Test @components/task-card. Use a pending @models/task with the id "a" and the title
-"Write tests". Verify:
+Test @components/task-card. Use a pending @models/task with the id "a" and the title "Write tests". Verify:
 - The title is shown as a level-three heading.
 - The checkbox is not checked for the pending task, and is checked when the task is completed.
 - Clicking the checkbox reports "a" as toggled.
 - Clicking the delete button reports "a" as deleted.
 
-Find the checkbox and the delete button by role. The checkbox and the button are the only
-elements with their roles.
+Find the checkbox and the delete button by role. The checkbox and the button are the only elements with their roles.

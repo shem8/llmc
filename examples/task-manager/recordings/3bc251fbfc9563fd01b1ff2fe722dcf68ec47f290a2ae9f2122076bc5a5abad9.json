@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \":root {\\n  --color-background: #f4f5f7;\\n  --color-surface: white;\\n  --color-border: #d9dce3;\\n  --color-text: #1c2130;\\n  --color-text-secondary: #5a6275;\\n  --color-primary: #3454d1;\\n  --color-primary-hover: #2a43b0;\\n  --color-on-primary: white;\\n  --color-success: #1f7a4d;\\n  --color-danger: #b3261e;\\n  --color-danger-hover: #8c1d15;\\n  --color-focus: #7b93f5;\\n\\n  --space-xs: 4px;\\n  --space-sm: 8px;\\n  --space-md: 16px;\\n  --space-lg: 24px;\\n  --space-xl: 32px;\\n\\n  --radius-sm: 4px;\\n  --radius-md: 8px;\\n\\n  --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;\\n  --font-size-small: 12px;\\n  --font-size-body: 16px;\\n  --font-size-large: 20px;\\n}\\n\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 1559,
-  "output_tokens": 328,
-  "duration_ms": 44496,
-  "retries": 0
-}

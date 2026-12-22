@@ -1,0 +1,16 @@
+{
+  "key": "sha256:572b984de0fde4ee67200a9b7c3bae3d138dd96b45e4235452fe569e23d62806",
+  "module_id": "app",
+  "output": "app.ts",
+  "artifact_hash": "sha256:9810eb8e226ec5b1df98443ddeb06d5cc1cd557f2c0f530d3974ff23d57a6f24",
+  "interface_hash": "sha256:01081929965d554e1f6df9b02a175694d6befcf938d776eaa45fd2d18c88beb2",
+  "raw_hash": "sha256:6af81c214c7b595b89d2d3561a2f47bbb5486a9349a9a0f374bd1f03e7f00b44",
+  "companions": {},
+  "provenance": {
+    "source_hash": "sha256:4fb0ecd282f8d81a687701c8ee83cec9ca6ac1f91a2b3ec81f3bcdd196e7e4ab",
+    "request_hash": "sha256:cc0410842b5ff7ddce636c4f4f0ab87170eb3eb366b8426847688b965d616ab3",
+    "backend_hash": "sha256:f464c4a92b67bba02f266d8695bfbe2d90ce0cf1a5934a0a6e9732648a9f5868",
+    "target_hash": "sha256:d3b1d99856b11b553e090854f201b5f7e1b598d649c7687a6cdb0786300689b6"
+  },
+  "validation": "module"
+}

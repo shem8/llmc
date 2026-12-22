@@ -37,11 +37,11 @@ pub fn parse_as(path: &str, default_id: &str, text: &str) -> Result<Specificatio
             None => d,
         }
     })?;
+    let body = reflow(body);
     let mut raw = raw;
-    raw.mention(super::mentions::mentions(body));
-    raw.declare(super::mentions::declared(body));
+    raw.mention(super::mentions::mentions(&body));
+    raw.declare(super::mentions::declared(&body));
     let metadata = raw.resolve(default_id).map_err(fail)?;
-    let body = body.lines().map(str::trim_end).collect::<Vec<_>>().join("\n").trim().to_string();
     if body.is_empty() {
         return Err(fail("Specification has no body.".into())
             .module(&metadata.id)
@@ -49,6 +49,57 @@ pub fn parse_as(path: &str, default_id: &str, text: &str) -> Result<Specificatio
             .into());
     }
     Ok(Specification { metadata, path: path.to_string(), body })
+}
+
+/// The body as Markdown reads it: lines wrapped inside a paragraph or list
+/// item are joined, runs of blank lines become one, and trailing spaces go.
+/// Where a writer breaks lines does not change the specification, so it
+/// changes neither the prompt nor the hash. Fenced code is kept as written.
+fn reflow(body: &str) -> String {
+    let mut out: Vec<String> = Vec::new();
+    let mut fence: Option<String> = None;
+    let mut open = false; // the last line takes continuation text
+    for line in body.lines().map(str::trim_end) {
+        let lead = line.trim_start();
+        if let Some(f) = &fence {
+            if lead.starts_with(f.as_str()) {
+                fence = None;
+            }
+            out.push(line.to_string());
+            continue;
+        }
+        if lead.starts_with("```") || lead.starts_with("~~~") {
+            fence = Some(lead[..3].to_string());
+            out.push(line.to_string());
+            open = false;
+            continue;
+        }
+        if lead.is_empty() {
+            if out.last().is_some_and(|l| !l.is_empty()) {
+                out.push(String::new());
+            }
+            open = false;
+            continue;
+        }
+        if open && !starts_block(lead) {
+            let last = out.last_mut().expect("an open line exists");
+            last.push(' ');
+            last.push_str(lead);
+            continue;
+        }
+        out.push(line.to_string());
+        open = !(lead.starts_with('#') || lead.starts_with('|'));
+    }
+    out.join("\n").trim().to_string()
+}
+
+/// Lines that begin a new block, so they never join the line above.
+fn starts_block(lead: &str) -> bool {
+    let item = |m: &str| lead.strip_prefix(m).is_some_and(|r| r.is_empty() || r.starts_with(' '));
+    let ordered = lead
+        .find(['.', ')'])
+        .is_some_and(|i| i > 0 && lead[..i].bytes().all(|b| b.is_ascii_digit()) && lead[i + 1..].starts_with(' '));
+    ["-", "*", "+"].iter().any(|m| item(m)) || ordered || ["#", "|", ">", "```", "~~~"].iter().any(|m| lead.starts_with(m))
 }
 
 #[cfg(test)]
@@ -68,6 +119,16 @@ mod tests {
     fn line_endings_and_trailing_space_do_not_change_the_hash() {
         let a = parse("spec/a.md", OK).unwrap();
         let b = parse("spec/a.md", &OK.replace('\n', "\r\n")).unwrap();
+        assert_eq!(a.source_hash(), b.source_hash());
+    }
+
+    #[test]
+    fn where_lines_wrap_does_not_change_the_specification() {
+        let wrapped = "Takes a name\nand a size.\n\n\n- one item\n  that wraps\n  - a nested one\n- two\n1. first\n   step\n\n```\nkeep\nthese\n```\n## Head\nText\n| a |\n| b |\n";
+        let flat = "Takes a name and a size.\n\n- one item that wraps\n  - a nested one\n- two\n1. first step\n\n```\nkeep\nthese\n```\n## Head\nText\n| a |\n| b |";
+        assert_eq!(reflow(wrapped), flat);
+        let a = parse("spec/functions/a.md", wrapped).unwrap();
+        let b = parse("spec/functions/a.md", flat).unwrap();
         assert_eq!(a.source_hash(), b.source_hash());
     }
 

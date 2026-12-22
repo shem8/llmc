@@ -5,21 +5,15 @@ Display and manage the user's tasks. It receives nothing.
 - @components/dashboard-header, which receives the statistics of all tasks.
 - @components/task-form.
 - @components/filter-bar with the search text, the status filter and the sort direction.
-- @components/task-results with the matching tasks, and as total the number of all tasks,
-  not only the matching ones.
+- @components/task-results with the matching tasks, and as total the number of all tasks, not only the matching ones.
 
 ## Behavior
-- Read tasks and operations from @state/task-store. The application already provides
-  the store, so this page must not provide it again.
+- Read tasks and operations from @state/task-store. The application already provides the store, so this page must not provide it again.
 - Add tasks through the form.
 - Toggle and delete tasks through the task results.
-- Keep the search text, status filter and sort direction as view state. They start as an
-  empty string, "all" and "newest", typed with StatusFilter and SortDirection, the only
-  names the page imports from @models/task-view.
-- Filter the tasks with @functions/filter-tasks, then search them with
-  @functions/search-tasks, then sort them with @functions/sort-tasks.
-- The statistics come from @functions/calculate-statistics for all tasks, not only
-  matching ones.
+- Keep the search text, status filter and sort direction as view state. They start as an empty string, "all" and "newest", typed with StatusFilter and SortDirection, the only names the page imports from @models/task-view.
+- Filter the tasks with @functions/filter-tasks, then search them with @functions/search-tasks, then sort them with @functions/sort-tasks.
+- The statistics come from @functions/calculate-statistics for all tasks, not only matching ones.
 
 ## Constraints
 - Use imported components and functions.

@@ -1,7 +1,0 @@
-{
-  "content": "{\n  \"code\": \".card {\\n  background-color: var(--color-surface);\\n  border: 1px solid var(--color-border);\\n  border-radius: var(--radius-sm);\\n  padding: var(--space-md);\\n  display: flex;\\n  align-items: center;\\n}\\n\\n.content {\\n  flex: 1;\\n  min-width: 0;\\n}\\n\\n.title {\\n  font-size: var(--font-size-body);\\n  font-family: var(--font-family);\\n  word-wrap: break-word;\\n}\\n\\n.completed {\\n  text-decoration: line-through;\\n  color: var(--color-text-secondary);\\n}\\n\\n.description {\\n  font-size: var(--font-size-small);\\n  font-family: var(--font-family);\\n  color: var(--color-text-secondary);\\n  word-wrap: break-word;\\n}\\n\\n.checkbox {\\n  width: 1.2em;\\n  height: 1.2em;\\n  margin-right: var(--space-sm);\\n}\\n\\n.checkbox:checked {\\n  accent-color: var(--color-primary);\\n}\\n\\n.deleteButton {\\n  color: var(--color-danger);\\n  border: 1px solid var(--color-border);\\n  padding: var(--space-xs) var(--space-sm);\\n  margin-left: var(--space-sm);\\n  background-color: transparent;\\n  cursor: pointer;\\n}\\n\\n.deleteButton:hover {\\n  border-color: var(--color-danger);\\n}\\n\\n.deleteButton:focus-visible {\\n  outline: 2px solid var(--color-focus);\\n}\\n\\n.checkbox:focus-visible {\\n  outline: 2px solid var(--color-focus);\\n}\\n\"\n  , \"status\": \"success\"\n}",
-  "prompt_tokens": 1365,
-  "output_tokens": 383,
-  "duration_ms": 47611,
-  "retries": 0
-}

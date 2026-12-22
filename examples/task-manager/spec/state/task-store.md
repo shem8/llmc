@@ -11,12 +11,9 @@ Share the tasks between pages.
 - None of the operations return anything.
 
 ## Behavior
-- Start with the tasks @functions/parse-tasks reads from the localStorage value of key
-  "llmc.tasks.v1".
+- Start with the tasks @functions/parse-tasks reads from the localStorage value of key "llmc.tasks.v1".
 - Persist the tasks to localStorage as JSON whenever they change.
-- Create tasks with @functions/create-task and toggle them with @functions/toggle-task.
-  The imported toggleTask works on one task, so import it under the local name toggleTaskStatus to avoid a conflict with
-  the operation of the same name.
+- Create tasks with @functions/create-task and toggle them with @functions/toggle-task. The imported toggleTask works on one task, so import it under the local name toggleTaskStatus to avoid a conflict with the operation of the same name.
 - New tasks are added at the end of the list.
 - New task IDs come from crypto.randomUUID, and times from new Date().toISOString().
 - Never change the task list in place: replace it.

@@ -52,14 +52,14 @@ export function TaskProvider({
     setTasks((prevTasks) => prevTasks.filter((task) => task.id !== id));
   };
 
-  const value: TaskStore = {
+  const store: TaskStore = {
     tasks,
     addTask,
     toggleTask,
     deleteTask,
   };
 
-  return <TaskContext.Provider value={value}>{children}</TaskContext.Provider>;
+  return <TaskContext.Provider value={store}>{children}</TaskContext.Provider>;
 }
 
 export function useTasks(): TaskStore {
