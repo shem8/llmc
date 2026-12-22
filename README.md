@@ -8,19 +8,17 @@ that description in your repository, and get the same code from it every time.
 This is the source:
 
 ```markdown
-Retry a failed request up to three times.
-Wait one second before the first retry, and double the wait each time.
-This gives a struggling server room to recover.
+Retry a failed request up to three times. Wait one second before the first retry, and double the wait each time. This gives a struggling server room to recover.
 ```
 
 This is what it compiles to:
 
 ```ts
-export function retryDelay(retry: number): number | null {
-  if (retry < 1 || retry > 3) {
+export function retryDelay(retryCount: number): number | null {
+  if (retryCount < 1 || retryCount > 3) {
     return null;
   }
-  return Math.pow(2, retry - 1) * 1000;
+  return Math.pow(2, retryCount - 1) * 1000;
 }
 ```
 
@@ -31,7 +29,7 @@ for byte as it was, and your tests tell you whether the change was a good one.
 - **The same input gives the same code.** Five clean builds of a 42-file app were identical.
 - **Only what a change reaches is rebuilt**, following a typed dependency graph.
 - **The model runs on your computer**, through [Ollama](https://ollama.com).
-- **The output is ordinary TypeScript and React.** The finished app contains no AI.
+- **The output is ordinary TypeScript**: a React app or a command-line program. The finished program contains no AI.
 
 LLMC is early research. It has been measured on small projects and one computer.
 [The results](docs/benchmark-results.md) include what does not work.
@@ -118,6 +116,7 @@ Global options: `--project DIR`, `--locked`, `--base-url URL`, `--record DIR`, `
 | `examples/game-of-life/` | A command-line program: Conway's Game of Life in 8 specifications |
 | `benchmarks/` | Fixed fixtures, reproducibility runner, incremental scenarios |
 | `docs/` | [Language](docs/language.md), [architecture](docs/architecture.md), [reproducibility](docs/reproducibility.md), [results](docs/benchmark-results.md) |
+| `skills/llmc/` | A skill that teaches AI agents to work in an LLMC project |
 | `website/` | Project website |
 
 ## Tests
@@ -131,7 +130,7 @@ llmc -p examples/task-manager --replay examples/task-manager/recordings test
 The last command needs Playwright's Chromium:
 `pnpm --dir target-toolchains/react exec playwright install chromium`.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to work on LLMC itself.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to work on LLMC itself, and [AGENTS.md](AGENTS.md) for coding agents.
 
 ## License
 

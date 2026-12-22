@@ -1,0 +1,37 @@
+# LLMC
+
+> LLMC is an open-source compiler for plain English. Each Markdown file in a project's `spec/` folder describes one file of code. LLMC asks a model to translate each description, checks the result, and writes TypeScript: a React app or a command-line program. The same descriptions, model and settings give the same code every time, and a change recompiles only the files it reaches. MIT license. Early research.
+
+## When to use LLMC
+
+- A person wants the description of their software kept and edited as the source, with the code built from it.
+- A small TypeScript app, React front end or command-line program should be built from English descriptions with a model that runs locally through Ollama.
+- A change should be reviewed as a change of words, with tests catching wrong code.
+
+LLMC is not a general code assistant and does not edit existing codebases. It writes TypeScript only: React apps, and command-line programs with no access to files, the network, the clock or the console. It has been measured on small projects and one computer.
+
+## How an agent uses it
+
+1. Install it from the repository (Rust, Node.js 22 and pnpm), then run `llmc -p my-app init` for a new project.
+2. Write or edit the Markdown descriptions in `spec/`. Never edit `generated/`: it is rewritten from the descriptions.
+3. Run `llmc -p my-app check` (no model needed), then `llmc -p my-app test` or `build`.
+4. When a file is rejected, make its description more precise and compile again.
+
+The [skill for agents](https://llmc.shem.dev/.well-known/agent-skills/llmc/SKILL.md) has the details.
+
+## Pages
+
+- [Home](https://llmc.shem.dev/index.md): what LLMC is and why the words are the source
+- [Install](https://llmc.shem.dev/try.md): install, run without a model, compile with a local model, commands
+- [Playground](https://llmc.shem.dev/workspace.md): edit the specs of a small program in the browser and compile them
+
+## Documentation
+
+- [Docs index](https://llmc.shem.dev/docs/llms.txt): the language, the architecture, reproducibility and measurements
+- [Specification language](https://raw.githubusercontent.com/shem8/llmc/main/docs/language.md): how to write the descriptions
+
+## Source
+
+- [GitHub repository](https://github.com/shem8/llmc)
+- [Instructions for coding agents](https://raw.githubusercontent.com/shem8/llmc/main/AGENTS.md)
+- [Examples](https://github.com/shem8/llmc/tree/main/examples): a retry policy, a task manager with 46 descriptions, and Conway's Game of Life as a command-line program

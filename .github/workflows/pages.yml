@@ -2,7 +2,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: [website/**, .github/workflows/pages.yml]
+    paths: [website/**, skills/**, .github/workflows/pages.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +19,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: rm -rf website/examples website/collect.mjs
+      - name: Publish the agent skill
+        run: |
+          dir=website/.well-known/agent-skills
+          mkdir -p $dir/llmc
+          cp skills/llmc/SKILL.md $dir/llmc/SKILL.md
+          digest=$(sha256sum $dir/llmc/SKILL.md | cut -d' ' -f1)
+          description=$(sed -n 's/^description: //p' skills/llmc/SKILL.md)
+          jq -n --arg d "sha256:$digest" --arg desc "$description" '{
+            "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+            skills: [{ name: "llmc", type: "skill-md", description: $desc,
+              url: "https://llmc.shem.dev/.well-known/agent-skills/llmc/SKILL.md", digest: $d }]
+          }' > $dir/index.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
