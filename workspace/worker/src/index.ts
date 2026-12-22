@@ -17,7 +17,7 @@ interface Env {
 
 export class LlmcContainer extends Container<Env> {
   defaultPort = 8080;
-  sleepAfter = "15m";
+  sleepAfter = "5m";
   constructor(ctx: DurableObjectState<{}>, env: Env) {
     super(ctx, env);
     this.envVars = { CLOUDFLARE_ACCOUNT_ID: env.AI_ACCOUNT_ID, CLOUDFLARE_API_TOKEN: env.AI_TOKEN };
