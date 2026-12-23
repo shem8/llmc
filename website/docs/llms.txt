@@ -3,6 +3,7 @@
 > The documents of LLMC, a compiler from plain-English Markdown descriptions to TypeScript. They live in the GitHub repository; these links serve the raw Markdown.
 
 - [Specification language](https://raw.githubusercontent.com/shem8/llmc/main/docs/language.md): where files go, mentions with `@`, exports, the optional header, module types, command-line programs, defaults, and how to write descriptions that compile
+- [Diagnostics](https://raw.githubusercontent.com/shem8/llmc/main/docs/diagnostics.md): every error and warning code, what it means and what to do
 - [Architecture](https://raw.githubusercontent.com/shem8/llmc/main/docs/architecture.md): the stages from description to checked code, caching and the dependency graph
 - [Reproducibility](https://raw.githubusercontent.com/shem8/llmc/main/docs/reproducibility.md): what makes the same input give the same code, and what can change it
 - [Measurements](https://raw.githubusercontent.com/shem8/llmc/main/docs/benchmark-results.md): benchmark results, including what does not work

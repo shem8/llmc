@@ -1,0 +1,17 @@
+{
+  "name": "io.github.shem8/llmc",
+  "title": "LLMC documentation and status",
+  "description": "Read-only answers about LLMC, a compiler from plain-English Markdown specifications to TypeScript: the commands for a task, error codes, the documentation, and the project's status. It runs nothing.",
+  "version": "1.0.0",
+  "websiteUrl": "https://llmc.shem.dev",
+  "repository": {
+    "url": "https://github.com/shem8/llmc",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://llmc-api.shem.dev/mcp"
+    }
+  ]
+}

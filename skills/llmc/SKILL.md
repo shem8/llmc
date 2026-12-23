@@ -18,7 +18,7 @@ A project has `compiler.toml`, `compiler.lock`, `spec/` and `generated/`. Under 
 3. Run `llmc -p PROJECT check`. It needs no model and catches bad mentions, metadata and graph errors.
 4. Run `llmc -p PROJECT plan` to see which modules will compile and why.
 5. Run `llmc -p PROJECT test` (or `build`). Only the changed modules and what depends on them compile.
-6. If a module is rejected or a test fails, read the error, make that spec more precise, and compile again. Change a test spec only when the test is what's wrong.
+6. If a module is rejected or a test fails, read the error, make that spec more precise, and compile again. Change a test spec only when the test is what's wrong. Every error code, such as `LLMC104`, is explained with its fix in https://raw.githubusercontent.com/shem8/llmc/main/docs/diagnostics.md.
 
 Compiling needs the model in `compiler.toml`, usually Ollama with `qwen2.5-coder:14b`. Each file takes 10 to 85 seconds on an M1 Pro.
 
@@ -47,3 +47,5 @@ The full language: https://raw.githubusercontent.com/shem8/llmc/main/docs/langua
 | `llmc -p P dev` | Compile, serve, and recompile on save |
 | `llmc -p P inspect ID` | Show the exact prompt and settings of one module |
 | `llmc -p P init` | Create a new project |
+
+Questions about LLMC, its documentation and error codes are also answered by a read-only MCP server at https://llmc-api.shem.dev/mcp.

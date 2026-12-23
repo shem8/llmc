@@ -105,6 +105,17 @@ The full guide is the [specification language](https://raw.githubusercontent.com
 | `llmc inspect ID` | Show the exact prompt and settings behind one file |
 | `llmc verify --runs 5` | Build five times from scratch and compare every file |
 
+## Let an AI agent help
+
+A coding agent can write the descriptions and run the commands for you. The skill teaches it how to change an LLMC project. The MCP server answers its questions about error codes, the documentation and the commands for a task. It runs nothing.
+
+```bash
+npx skills add shem8/llmc
+claude mcp add --transport http llmc https://llmc-api.shem.dev/mcp
+```
+
+Other agents take `https://llmc-api.shem.dev/mcp` as a Streamable HTTP MCP server.
+
 ## Good to know
 
 - **It writes TypeScript**: a React app, or a command-line program. The finished program is ordinary code with no AI in it.

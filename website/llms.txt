@@ -17,7 +17,18 @@ LLMC is not a general code assistant and does not edit existing codebases. It wr
 3. Run `llmc -p my-app check` (no model needed), then `llmc -p my-app test` or `build`.
 4. When a file is rejected, make its description more precise and compile again.
 
-The [skill for agents](https://llmc.shem.dev/.well-known/agent-skills/llmc/SKILL.md) has the details.
+The [skill for agents](https://llmc.shem.dev/.well-known/agent-skills/llmc/SKILL.md) has the details. Install it with `npx skills add shem8/llmc`.
+
+## MCP server
+
+A read-only MCP server at `https://llmc-api.shem.dev/mcp` (Streamable HTTP, no sign-in) answers questions about LLMC. It runs nothing: the commands it gives run on the user's machine.
+
+- `how_to`: the commands, in order, for a task such as installing, starting a project, changing a spec or fixing a rejected module
+- `explain_diagnostic`: what an error code such as LLMC104 means and how to fix it
+- `search_docs` and `read_doc`: search and read the documentation
+- `get_status`: the latest release, the checks on main and the playground's state
+
+Add it to Claude Code with `claude mcp add --transport http llmc https://llmc-api.shem.dev/mcp`.
 
 ## Pages
 
@@ -29,6 +40,7 @@ The [skill for agents](https://llmc.shem.dev/.well-known/agent-skills/llmc/SKILL
 
 - [Docs index](https://llmc.shem.dev/docs/llms.txt): the language, the architecture, reproducibility and measurements
 - [Specification language](https://raw.githubusercontent.com/shem8/llmc/main/docs/language.md): how to write the descriptions
+- [Diagnostics](https://raw.githubusercontent.com/shem8/llmc/main/docs/diagnostics.md): every error code, what it means and what to do
 
 ## Source
 

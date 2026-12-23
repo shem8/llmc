@@ -115,8 +115,10 @@ Global options: `--project DIR`, `--locked`, `--base-url URL`, `--record DIR`, `
 | `examples/task-manager/` | A larger app: 46 specifications and independent acceptance tests |
 | `examples/game-of-life/` | A command-line program: Conway's Game of Life in 8 specifications |
 | `benchmarks/` | Fixed fixtures, reproducibility runner, incremental scenarios |
-| `docs/` | [Language](docs/language.md), [architecture](docs/architecture.md), [reproducibility](docs/reproducibility.md), [results](docs/benchmark-results.md) |
+| `docs/` | [Language](docs/language.md), [diagnostics](docs/diagnostics.md), [architecture](docs/architecture.md), [reproducibility](docs/reproducibility.md), [results](docs/benchmark-results.md) |
 | `skills/llmc/` | A skill that teaches AI agents to work in an LLMC project |
+| `npm/` | The npm packages that install the prebuilt binary |
+| `workspace/` | The online playground, and the read-only MCP server at `https://llmc-api.shem.dev/mcp` |
 | `website/` | Project website |
 
 ## Tests

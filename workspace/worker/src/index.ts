@@ -3,6 +3,7 @@
 // the same edit never reaches the model twice.
 
 import { Container, getContainer } from "@cloudflare/containers";
+import { mcp } from "./mcp";
 
 interface Env {
   LLMC: DurableObjectNamespace<LlmcContainer>;
@@ -167,13 +168,14 @@ async function preview(path: string, env: Env): Promise<Response> {
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === "/mcp" || url.pathname === "/mcp/server-card") return await mcp(request, env);
     const headers = cors(request, env);
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     try {
       if (request.method === "GET" && url.pathname === "/api/base") return json(await base(env), 200, headers);
       if (request.method === "POST" && url.pathname === "/api/compile") return await compile(request, env, headers);
       if ((request.method === "GET" || request.method === "HEAD") && url.pathname.startsWith("/p/")) return await preview(url.pathname, env);
-      if (url.pathname === "/") return new Response("LLMC workspace API. See https://llmc.shem.dev/workspace.html", { headers: { "content-type": "text/plain" } });
+      if (url.pathname === "/") return new Response("LLMC workspace API. See https://llmc.shem.dev/workspace.html\nRead-only MCP server for documentation and status: https://llmc-api.shem.dev/mcp", { headers: { "content-type": "text/plain" } });
       return json({ ok: false, error: "Not found." }, 404, headers);
     } catch (e) {
       return json({ ok: false, error: `The workspace is unavailable right now: ${(e as Error).message}` }, 503, headers);

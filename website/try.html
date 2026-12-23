@@ -101,6 +101,14 @@ It takes the number of the retry, starting at 1, and returns how many millisecon
   </tbody></table>
 </section>
 
+<section>
+  <h2>Let an AI agent help</h2>
+  <p>A coding agent can write the descriptions and run the commands for you. The skill teaches it how to change an LLMC project. The MCP server answers its questions about error codes, the documentation and the commands for a task. It runs nothing.</p>
+  <div class="term"><button type="button" class="copy">Copy</button><pre tabindex="0"><span class="cmd">npx skills add shem8/llmc
+claude mcp add --transport http llmc https://llmc-api.shem.dev/mcp</span></pre></div>
+  <p class="note">Other agents take <code>https://llmc-api.shem.dev/mcp</code> as a Streamable HTTP MCP server.</p>
+</section>
+
 <section style="padding-top:0">
   <h2>Good to know</h2>
   <div class="limits">
