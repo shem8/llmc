@@ -1,0 +1,91 @@
+{
+  "host": {
+    "displayName": "LLMC",
+    "documentationUrl": "https://llmc.shem.dev/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:llmc.shem.dev:home:site",
+      "displayName": "LLMC website",
+      "type": "text/html",
+      "url": "https://llmc.shem.dev/",
+      "description": "LLMC compiles plain-English Markdown specifications into TypeScript: React apps or command-line programs. The site has the install steps, examples and an online playground.",
+      "tags": [
+        "website",
+        "compiler",
+        "typescript"
+      ],
+      "trustManifest": {
+        "identity": "https://llmc.shem.dev",
+        "identityType": "https"
+      }
+    },
+    {
+      "identifier": "urn:air:llmc.shem.dev:io.github.shem8-llmc:mcp",
+      "displayName": "LLMC MCP server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://llmc.shem.dev/.well-known/mcp/server-card.json",
+      "description": "Read-only MCP server with the commands for an LLMC task, error code explanations, documentation search and project status. It runs nothing.",
+      "tags": [
+        "mcp",
+        "docs"
+      ],
+      "capabilities": [
+        "how_to",
+        "explain_diagnostic",
+        "search_docs",
+        "read_doc",
+        "get_status"
+      ],
+      "trustManifest": {
+        "identity": "https://llmc.shem.dev",
+        "identityType": "https"
+      }
+    },
+    {
+      "identifier": "urn:air:llmc.shem.dev:llms.txt:index",
+      "displayName": "LLMC llms.txt",
+      "type": "text/markdown",
+      "url": "https://llmc.shem.dev/llms.txt",
+      "description": "Plain-text index of LLMC for language models: what it is, how an agent uses it, and links to every document.",
+      "tags": [
+        "llms.txt",
+        "docs"
+      ],
+      "trustManifest": {
+        "identity": "https://llmc.shem.dev",
+        "identityType": "https"
+      }
+    },
+    {
+      "identifier": "urn:air:llmc.shem.dev:docs:llms.txt",
+      "displayName": "LLMC documentation index",
+      "type": "text/markdown",
+      "url": "https://llmc.shem.dev/docs/llms.txt",
+      "description": "Index of the LLMC documentation: the spec language, error codes, architecture, reproducibility and measurements.",
+      "tags": [
+        "llms.txt",
+        "docs"
+      ],
+      "trustManifest": {
+        "identity": "https://llmc.shem.dev",
+        "identityType": "https"
+      }
+    },
+    {
+      "identifier": "urn:air:llmc.shem.dev:skill:llmc",
+      "displayName": "LLMC agent skill",
+      "type": "text/markdown",
+      "url": "https://llmc.shem.dev/.well-known/agent-skills/llmc/SKILL.md",
+      "description": "Agent skill for writing LLMC specifications and running the compiler. Install with npx skills add shem8/llmc.",
+      "tags": [
+        "skill",
+        "agent-skills"
+      ],
+      "trustManifest": {
+        "identity": "https://llmc.shem.dev",
+        "identityType": "https"
+      }
+    }
+  ]
+}

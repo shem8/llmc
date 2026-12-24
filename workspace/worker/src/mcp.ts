@@ -40,7 +40,7 @@ const TOOLS = [
   {
     name: "how_to",
     title: "Commands for a task",
-    description: "The commands to run, in order, for a common LLMC task, with what each one does. Run them on your own machine; this server runs nothing.",
+    description: "The shell commands to run, in order, for a common LLMC task, with what each one does: installing, starting a project, changing a spec, fixing a rejected module and more. Use it when someone asks how to do something with LLMC. The commands run on their own machine; this server runs nothing.",
     inputSchema: {
       type: "object",
       properties: { task: { type: "string", enum: Object.keys(TASKS), description: Object.entries(TASKS).map(([k, v]) => `${k}: ${v}`).join("; ") } },
@@ -51,28 +51,28 @@ const TOOLS = [
   {
     name: "explain_diagnostic",
     title: "Explain an error code",
-    description: "What an LLMC error or warning code means and how to fix it. Accepts LLMC104, 104 or error[LLMC104].",
+    description: "What an LLMC error or warning code means and what to change to fix it, from the diagnostics reference. Use it when llmc check, build or test prints a code. Accepts LLMC104, 104 or error[LLMC104].",
     inputSchema: { type: "object", properties: { code: { type: "string", description: "The code, such as LLMC104" } }, required: ["code"] },
     annotations: readOnly,
   },
   {
     name: "search_docs",
     title: "Search the documentation",
-    description: "Find the sections of the LLMC documentation that match a question or keywords, with links.",
+    description: "Find the sections of the LLMC documentation that match a question or keywords, and return each with its text and a link. Use it for questions about the spec language, the compiler or the project that the other tools do not cover.",
     inputSchema: { type: "object", properties: { query: { type: "string", description: "Words to look for, such as \"exports\" or \"command-line program\"" } }, required: ["query"] },
     annotations: readOnly,
   },
   {
     name: "read_doc",
     title: "Read a document",
-    description: `Read one LLMC document in full, as Markdown. ${Object.entries(DOCS).map(([k, d]) => `${k}: ${d.about}`).join("; ")}.`,
-    inputSchema: { type: "object", properties: { name: { type: "string", enum: Object.keys(DOCS) } }, required: ["name"] },
+    description: `Read one LLMC document in full, as Markdown. Use it when a search result is not enough and the whole document is needed. ${Object.entries(DOCS).map(([k, d]) => `${k}: ${d.about}`).join("; ")}.`,
+    inputSchema: { type: "object", properties: { name: { type: "string", enum: Object.keys(DOCS), description: "Which document to read, such as language or diagnostics" } }, required: ["name"] },
     annotations: readOnly,
   },
   {
     name: "get_status",
     title: "Project status",
-    description: "The latest LLMC release and npm version, the version on main, whether the main branch's checks pass, and the state of the online playground.",
+    description: "The latest LLMC release and npm version, the version on main, whether the main branch's checks pass, and how much of today's model budget the online playground has left. Use it before suggesting an install or the playground.",
     inputSchema: { type: "object", properties: {} },
     annotations: { ...readOnly, idempotentHint: false },
   },
@@ -387,7 +387,17 @@ const CORS = {
 };
 
 // The Server Card (SEP-2127), served at <endpoint>/server-card.
-export const SERVER_CARD = {"name": "io.github.shem8/llmc", "title": "LLMC documentation and status", "description": "Read-only answers about LLMC, a compiler from plain-English Markdown specifications to TypeScript: the commands for a task, error codes, the documentation, and the project's status. It runs nothing.", "version": "1.0.0", "websiteUrl": "https://llmc.shem.dev", "repository": {"url": "https://github.com/shem8/llmc", "source": "github"}, "remotes": [{"type": "streamable-http", "url": "https://llmc-api.shem.dev/mcp"}]};
+export const SERVER_CARD = {
+  name: "io.github.shem8/llmc",
+  title: "LLMC documentation and status",
+  description: "Read-only answers about LLMC, a compiler from plain-English Markdown specifications to TypeScript: the commands for a task, error codes, the documentation, and the project's status. It runs nothing.",
+  version: "1.0.0",
+  websiteUrl: "https://llmc.shem.dev",
+  icons: [{ src: "https://llmc.shem.dev/icon.svg", mimeType: "image/svg+xml", sizes: ["any"] }],
+  repository: { url: "https://github.com/shem8/llmc", source: "github" },
+  remotes: [{ type: "streamable-http", url: "https://llmc-api.shem.dev/mcp" }],
+  tools: TOOLS.map(({ name, title, description }) => ({ name, title, description })),
+};
 
 export async function mcp(request: Request, env: McpEnv): Promise<Response> {
   if (new URL(request.url).pathname === "/mcp/server-card") {
