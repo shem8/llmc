@@ -36,7 +36,7 @@ const TASKS: Record<string, string> = {
 };
 
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
-const TOOLS = [
+export const TOOLS = [
   {
     name: "how_to",
     title: "Commands for a task",
@@ -339,7 +339,11 @@ async function call(name: string, args: Record<string, unknown>, env: McpEnv): P
 }
 
 class RpcError extends Error {
-  constructor(public code: number, message: string) { super(message); }
+  code: number;
+  constructor(code: number, message: string) {
+    super(message);
+    this.code = code;
+  }
 }
 
 async function handle(msg: Rpc, env: McpEnv): Promise<unknown> {

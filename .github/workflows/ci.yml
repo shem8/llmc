@@ -25,3 +25,5 @@ jobs:
       - run: target/release/llmc -p examples/task-manager --replay examples/task-manager/recordings build
       - run: target/release/llmc -p examples/game-of-life --replay examples/game-of-life/recordings test
       - run: git diff --exit-code examples
+      # The site's WebMCP tools and MCP server card are generated from the worker's tool list.
+      - run: node workspace/worker/scripts/agent-files.mjs && git diff --exit-code website
