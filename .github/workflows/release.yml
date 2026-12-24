@@ -13,8 +13,8 @@ jobs:
       fail-fast: true
       matrix:
         include:
-          - { platform: darwin-arm64, target: aarch64-apple-darwin, os: macos-14 }
-          - { platform: darwin-x64, target: x86_64-apple-darwin, os: macos-14 }
+          - { platform: darwin-arm64, target: aarch64-apple-darwin, os: macos-latest }
+          - { platform: darwin-x64, target: x86_64-apple-darwin, os: macos-latest }
           - { platform: linux-arm64, target: aarch64-unknown-linux-musl, os: ubuntu-24.04-arm }
           - { platform: linux-x64, target: x86_64-unknown-linux-musl, os: ubuntu-24.04 }
     runs-on: ${{ matrix.os }}
@@ -61,32 +61,35 @@ jobs:
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes *.tar.gz SHA256SUMS
 
   npm:
+    # Publishes with npm trusted publishing: npm trusts this workflow in shem8/llmc,
+    # so no token is stored anywhere. Set up per package with `npm trust github`.
     needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
-    env:
-      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
     steps:
-      - if: env.NODE_AUTH_TOKEN == ''
-        run: echo "::notice::NPM_TOKEN is not set, so nothing was published to npm."
-      - if: env.NODE_AUTH_TOKEN != ''
-        uses: actions/checkout@v4
-      - if: env.NODE_AUTH_TOKEN != ''
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # Trusted publishing needs npm 11.5.1 or later, which Node 24 ships.
+          node-version: 24
           registry-url: https://registry.npmjs.org
-      - if: env.NODE_AUTH_TOKEN != ''
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
           path: artifacts
           merge-multiple: true
-      - if: env.NODE_AUTH_TOKEN != ''
-        name: Publish
+      - name: Publish
         run: |
-          node npm/assemble.mjs "${GITHUB_REF_NAME#v}" artifacts packages
+          version="${GITHUB_REF_NAME#v}"
+          node npm/assemble.mjs "$version" artifacts packages
           # The platform packages first, so the main package never points at a missing one.
-          for dir in packages/llmc-cli-*; do npm publish "$dir" --access public --provenance; done
-          npm publish packages/llmc-cli --access public --provenance
+          # A version that is already on npm is skipped, so the job can be re-run.
+          for dir in packages/llmc-cli-* packages/llmc-cli; do
+            name=$(node -p "require('./$dir/package.json').name")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is already on npm"
+            else
+              npm publish "$dir" --access public
+            fi
+          done
