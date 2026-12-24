@@ -36,14 +36,18 @@ LLMC is early research. It has been measured on small projects and one computer.
 
 ## Quick start
 
-You need [Rust](https://rustup.rs), [Node.js 22](https://nodejs.org) and [pnpm](https://pnpm.io/installation).
+You need [Node.js 22](https://nodejs.org) and [pnpm](https://pnpm.io/installation).
 
 ```bash
+npm install --global llmc-cli
 git clone https://github.com/shem8/llmc.git
 cd llmc
-cargo install --path crates/llmc-cli
 pnpm install --frozen-lockfile --dir target-toolchains/react
 ```
+
+The npm package has builds for macOS and Linux, on arm64 and x64. On other
+systems, install [Rust](https://rustup.rs) and run `cargo install --path crates/llmc-cli`
+in the clone instead.
 
 ### Run it without a model
 

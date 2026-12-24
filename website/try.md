@@ -4,19 +4,21 @@ LLMC turns Markdown descriptions into TypeScript: a React app or a command-line 
 
 ## What you need
 
-- To start: [Rust](https://rustup.rs), [Node.js 22](https://nodejs.org) and [pnpm](https://pnpm.io/installation).
+- To start: [Node.js 22](https://nodejs.org) and [pnpm](https://pnpm.io/installation), on macOS or Linux.
 - To compile your own words: [Ollama](https://ollama.com/download) and a 9 GB model. We use a 32 GB Mac with an M1 Pro.
 
 ## Install it
 
-This builds the `llmc` command and installs the pinned TypeScript, React and Vite it checks your code with.
+This installs the `llmc` command, gets the examples, and installs the pinned TypeScript, React and Vite it checks your code with.
 
 ```bash
+npm install --global llmc-cli
 git clone https://github.com/shem8/llmc.git
 cd llmc
-cargo install --path crates/llmc-cli
 pnpm install --frozen-lockfile --dir target-toolchains/react
 ```
+
+On another system, install [Rust](https://rustup.rs) and run `cargo install --path crates/llmc-cli` in the clone instead of the first line.
 
 ## Run it without a model
 

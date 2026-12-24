@@ -12,7 +12,7 @@ LLMC is not a general code assistant and does not edit existing codebases. It wr
 
 ## How an agent uses it
 
-1. Install it from the repository (Rust, Node.js 22 and pnpm), then run `llmc -p my-app init` for a new project.
+1. Install it with `npm install --global llmc-cli` (macOS or Linux; it also needs Node.js 22 and pnpm), then run `llmc -p my-app init` for a new project.
 2. Write or edit the Markdown descriptions in `spec/`. Never edit `generated/`: it is rewritten from the descriptions.
 3. Run `llmc -p my-app check` (no model needed), then `llmc -p my-app test` or `build`.
 4. When a file is rejected, make its description more precise and compile again.

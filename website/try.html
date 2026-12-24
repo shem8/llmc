@@ -28,16 +28,16 @@
   <h1>Install LLMC on your machine</h1>
   <p class="lead">LLMC turns Markdown descriptions into a TypeScript and React app. Start with a recorded run that needs no model. Then compile with a local one and change a sentence yourself.</p>
   <div class="needs">
-    <div><h2>To start</h2><p><a href="https://rustup.rs">Rust</a>, <a href="https://nodejs.org">Node.js 22</a> and <a href="https://pnpm.io/installation">pnpm</a>.</p></div>
+    <div><h2>To start</h2><p><a href="https://nodejs.org">Node.js 22</a> and <a href="https://pnpm.io/installation">pnpm</a>, on macOS or Linux.</p></div>
     <div><h2>To compile your own words</h2><p><a href="https://ollama.com/download">Ollama</a> and a 9 GB model. We use a 32 GB Mac with an M1 Pro.</p></div>
   </div>
 </section>
 
 <ol class="steps">
-  <li><div><h2>Install it</h2><p>This builds the <code>llmc</code> command and installs the pinned TypeScript, React and Vite it checks your code with.</p></div>
-    <div><div class="term"><button type="button" class="copy">Copy</button><pre tabindex="0"><span class="cmd">git clone https://github.com/shem8/llmc.git
+  <li><div><h2>Install it</h2><p>This installs the <code>llmc</code> command, gets the examples, and installs the pinned TypeScript, React and Vite it checks your code with.</p><p>On another system, install <a href="https://rustup.rs">Rust</a> and run <code>cargo install --path crates/llmc-cli</code> in the clone instead of the first line.</p></div>
+    <div><div class="term"><button type="button" class="copy">Copy</button><pre tabindex="0"><span class="cmd">npm install --global llmc-cli
+git clone https://github.com/shem8/llmc.git
 cd llmc
-cargo install --path crates/llmc-cli
 pnpm install --frozen-lockfile --dir target-toolchains/react</span></pre></div></div></li>
   <li><div><h2>Run it without a model</h2><p>The retry policy comes with recorded model answers. Everything else is real: LLMC checks the code, builds it and runs its tests.</p></div>
     <div><div class="term"><button type="button" class="copy">Copy</button><pre tabindex="0"><span class="cmd">llmc -p examples/retry-policy \
