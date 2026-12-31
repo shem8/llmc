@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.shem8/llmc",
+  "title": "LLMC documentation and status",
+  "description": "Docs for LLMC, a compiler for plain English: Markdown specs to TypeScript with a local model.",
+  "version": "1.0.0",
+  "websiteUrl": "https://llmc.shem.dev/",
+  "repository": {
+    "url": "https://github.com/shem8/llmc",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://llmc-api.shem.dev/mcp"
+    }
+  ]
+}
